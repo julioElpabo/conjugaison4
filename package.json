@@ -64,6 +64,8 @@
     "data:verbs:pilot:restore": "node --env-file-if-exists=.env scripts/check-verb-pilot-import.mjs --restore",
     "data:verbs:fle:check": "node --env-file-if-exists=.env --import tsx scripts/import-fle-verbs.mjs",
     "data:verbs:fle:apply": "node --env-file-if-exists=.env --import tsx scripts/import-fle-verbs.mjs --apply",
+    "data:verbs:20261120:check": "node --env-file-if-exists=.env --import tsx scripts/import-pedagogical-verbs-2026-11-20.mjs",
+    "data:verbs:youth20261120:check": "node --env-file-if-exists=.env --import tsx scripts/import-youth-verbs-2026-11-20.mjs",
     "data:migrate-challenge-groups": "node --env-file-if-exists=.env scripts/migrate-challenge-group-criteria.mjs",
     "data:migrate-cif-near-future": "node --env-file-if-exists=.env scripts/migrate-cif-near-future.mjs",
     "data:migrate-cif-near-future:apply": "node --env-file-if-exists=.env scripts/migrate-cif-near-future.mjs --apply",

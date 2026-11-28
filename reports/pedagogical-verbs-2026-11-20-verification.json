@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-20",
+  "batchId": "pedagogical-verbs-2026-11-20",
+  "payloadSha256": "f5ed7202e3884e2cf00742abc28b5a2ac07cc2358ab907568a486b5626bf7ba9",
+  "prepared": {
+    "baseVerbs": 100,
+    "senses": 101,
+    "finiteCoordinates": 9600,
+    "objectConstructions": 88,
+    "codExamples": 324,
+    "coiExamples": 28
+  },
+  "sourceAudit": {
+    "comparedMorphologicalSlots": 4700,
+    "documentedHomographDiscrepancies": 4,
+    "errors": []
+  },
+  "isolatedDatabase": {
+    "testsPassed": 2,
+    "originalFleBatchPreserved": true,
+    "myisamFailureCompensated": true,
+    "objectsFailureRolledBack": true,
+    "resumeAndIdempotence": true,
+    "modifiedImportedDataRefused": true,
+    "verbs": 100,
+    "plans": 351,
+    "generatedQuestions": 1248,
+    "isolatedDatabase": true
+  },
+  "checks": {
+    "regressionTestsPassed": 597,
+    "browserRenders": 308,
+    "typecheck": "passed",
+    "productionBuild": "passed"
+  },
+  "siteDatabaseModified": false,
+  "deployed": false,
+  "editorialCorrections": [
+    "Antécédent avec h muet : l’hypothèse ; lot régénéré et audité avant import."
+  ]
+}

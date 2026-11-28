@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { conjugationOpeningReminder } from '../shared/utils/coach-learning-guidance.ts'
 
 const [classic, chat] = await Promise.all([
   readFile(new URL('../app/components/exercise/ClassicExercise.vue', import.meta.url), 'utf8'),
@@ -28,6 +29,8 @@ test('le chat répond avec un émoticône sans enregistrer une faute de pronom',
 })
 
 test('le chat ne demande pas d’écrire le pronom à l’impératif', () => {
-  assert.match(chat, /normalizedInfinitive\(currentQuestion\.value\?\.mode\) === 'imperatif'/u)
-  assert.match(chat, /À l'impératif, la personne est indiquée, mais n'écris pas le pronom\./u)
+  assert.match(chat, /conjugationOpeningReminder\(currentQuestion\.value\)/u)
+  assert.equal(conjugationOpeningReminder({ mode: 'impératif', pronom: 'tu' }), "À l'impératif, la personne est indiquée, mais n'écris pas le pronom.")
+  assert.equal(conjugationOpeningReminder({ mode: 'indicatif', pronom: 'tu' }), "N'oublie pas le pronom !")
+  assert.equal(conjugationOpeningReminder({ mode: 'participe' }), '')
 })

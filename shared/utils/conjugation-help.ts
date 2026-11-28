@@ -1588,6 +1588,11 @@ function answerFreeNonPersonalHelpHtml(question: ExerciseQuestion, verb?: Verb, 
  * réponse à la place de l’élève et retire les mises en évidence ciblées.
  */
 export function buildCompleteConjugationAdviceHtml(question: ExerciseQuestion, verb?: Verb, tense?: ConjugationTense) {
+  // Le participe passé demandé seul reste une forme non personnelle, même dans
+  // les anciens questionnaires dont le temps porte isCompound=true.
+  if (normalized(question.mode || tense?.mode?.name) === 'participe' && normalized(question.temps || tense?.name) === 'passe') {
+    return answerFreeNonPersonalHelpHtml(question, verb, tense)
+  }
   if (question.voice === 'passive') {
     return `${buildPassiveVoiceMethodHtml(question, verb, tense, false)}${buildPassiveVoiceHelpHtml(question, verb, tense, false)}`
   }

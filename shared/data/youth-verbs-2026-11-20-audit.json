@@ -1,0 +1,700 @@
+{
+  "batchId": "youth-verbs-2026-11-20",
+  "date": "2026-11-20",
+  "payloadSha256": "5d2c871b594ace40b47f21857725fa2be7f534dc35b27d63829790f16d79169b",
+  "baseVerbs": 100,
+  "finiteSlots": 9600,
+  "complementCount": 372,
+  "morphalouComparedSlots": 4700,
+  "morphalouSource": "https://repository.ortolang.fr/api/content/morphalou/4/Morphalou3.1_formatCSV_toutEnUn.zip",
+  "morphalouLicense": "LGPL-LR",
+  "homographs": [
+    {
+      "infinitive": "fleurir",
+      "tenseId": 2,
+      "personId": 4,
+      "officialForms": [
+        "fleurissais"
+      ],
+      "morphalouForms": [
+        "florissais"
+      ],
+      "corroboration": "https://www.larousse.fr/conjugaison/francais/fleurir/10567"
+    }
+  ],
+  "officialOnlyVariants": [
+    {
+      "infinitive": "alléger",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "allégerais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9A1211"
+    },
+    {
+      "infinitive": "compléter",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "compléterais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9C3255"
+    },
+    {
+      "infinitive": "énumérer",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "énumérerais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9E2020"
+    },
+    {
+      "infinitive": "étiqueter",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "étiquetterais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9E2924"
+    },
+    {
+      "infinitive": "feuilleter",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "feuilletterais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9F0611"
+    },
+    {
+      "infinitive": "fleurir",
+      "tenseId": 2,
+      "personId": 4,
+      "form": "fleurissais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9F0993"
+    },
+    {
+      "infinitive": "insérer",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "insérerais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9I1454"
+    }
+  ],
+  "scopedAuxiliaryForms": [
+    {
+      "infinitive": "embellir",
+      "tenseId": 5,
+      "personId": 4,
+      "retained": [
+        "ai embelli"
+      ],
+      "otherOfficialForms": [
+        "suis embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 5,
+      "personId": 5,
+      "retained": [
+        "as embelli"
+      ],
+      "otherOfficialForms": [
+        "es embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 5,
+      "personId": 6,
+      "retained": [
+        "a embelli"
+      ],
+      "otherOfficialForms": [
+        "est embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 5,
+      "personId": 7,
+      "retained": [
+        "avons embelli"
+      ],
+      "otherOfficialForms": [
+        "sommes embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 5,
+      "personId": 8,
+      "retained": [
+        "avez embelli"
+      ],
+      "otherOfficialForms": [
+        "êtes embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 5,
+      "personId": 9,
+      "retained": [
+        "ont embelli"
+      ],
+      "otherOfficialForms": [
+        "sont embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 7,
+      "personId": 4,
+      "retained": [
+        "avais embelli"
+      ],
+      "otherOfficialForms": [
+        "étais embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 7,
+      "personId": 5,
+      "retained": [
+        "avais embelli"
+      ],
+      "otherOfficialForms": [
+        "étais embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 7,
+      "personId": 6,
+      "retained": [
+        "avait embelli"
+      ],
+      "otherOfficialForms": [
+        "était embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 7,
+      "personId": 7,
+      "retained": [
+        "avions embelli"
+      ],
+      "otherOfficialForms": [
+        "étions embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 7,
+      "personId": 8,
+      "retained": [
+        "aviez embelli"
+      ],
+      "otherOfficialForms": [
+        "étiez embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 7,
+      "personId": 9,
+      "retained": [
+        "avaient embelli"
+      ],
+      "otherOfficialForms": [
+        "étaient embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 8,
+      "personId": 4,
+      "retained": [
+        "eus embelli"
+      ],
+      "otherOfficialForms": [
+        "fus embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 8,
+      "personId": 5,
+      "retained": [
+        "eus embelli"
+      ],
+      "otherOfficialForms": [
+        "fus embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 8,
+      "personId": 6,
+      "retained": [
+        "eut embelli"
+      ],
+      "otherOfficialForms": [
+        "fut embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 8,
+      "personId": 7,
+      "retained": [
+        "eûmes embelli"
+      ],
+      "otherOfficialForms": [
+        "fûmes embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 8,
+      "personId": 8,
+      "retained": [
+        "eûtes embelli"
+      ],
+      "otherOfficialForms": [
+        "fûtes embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 8,
+      "personId": 9,
+      "retained": [
+        "eurent embelli"
+      ],
+      "otherOfficialForms": [
+        "furent embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 6,
+      "personId": 4,
+      "retained": [
+        "aurai embelli"
+      ],
+      "otherOfficialForms": [
+        "serai embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 6,
+      "personId": 5,
+      "retained": [
+        "auras embelli"
+      ],
+      "otherOfficialForms": [
+        "seras embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 6,
+      "personId": 6,
+      "retained": [
+        "aura embelli"
+      ],
+      "otherOfficialForms": [
+        "sera embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 6,
+      "personId": 7,
+      "retained": [
+        "aurons embelli"
+      ],
+      "otherOfficialForms": [
+        "serons embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 6,
+      "personId": 8,
+      "retained": [
+        "aurez embelli"
+      ],
+      "otherOfficialForms": [
+        "serez embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 6,
+      "personId": 9,
+      "retained": [
+        "auront embelli"
+      ],
+      "otherOfficialForms": [
+        "seront embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 15,
+      "personId": 4,
+      "retained": [
+        "aurais embelli"
+      ],
+      "otherOfficialForms": [
+        "serais embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 15,
+      "personId": 5,
+      "retained": [
+        "aurais embelli"
+      ],
+      "otherOfficialForms": [
+        "serais embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 15,
+      "personId": 6,
+      "retained": [
+        "aurait embelli"
+      ],
+      "otherOfficialForms": [
+        "serait embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 15,
+      "personId": 7,
+      "retained": [
+        "aurions embelli"
+      ],
+      "otherOfficialForms": [
+        "serions embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 15,
+      "personId": 8,
+      "retained": [
+        "auriez embelli"
+      ],
+      "otherOfficialForms": [
+        "seriez embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 15,
+      "personId": 9,
+      "retained": [
+        "auraient embelli"
+      ],
+      "otherOfficialForms": [
+        "seraient embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 11,
+      "personId": 4,
+      "retained": [
+        "aie embelli"
+      ],
+      "otherOfficialForms": [
+        "sois embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 11,
+      "personId": 5,
+      "retained": [
+        "aies embelli"
+      ],
+      "otherOfficialForms": [
+        "sois embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 11,
+      "personId": 6,
+      "retained": [
+        "ait embelli"
+      ],
+      "otherOfficialForms": [
+        "soit embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 11,
+      "personId": 7,
+      "retained": [
+        "ayons embelli"
+      ],
+      "otherOfficialForms": [
+        "soyons embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 11,
+      "personId": 8,
+      "retained": [
+        "ayez embelli"
+      ],
+      "otherOfficialForms": [
+        "soyez embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 11,
+      "personId": 9,
+      "retained": [
+        "aient embelli"
+      ],
+      "otherOfficialForms": [
+        "soient embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 17,
+      "personId": 4,
+      "retained": [
+        "eusse embelli"
+      ],
+      "otherOfficialForms": [
+        "fusse embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 17,
+      "personId": 5,
+      "retained": [
+        "eusses embelli"
+      ],
+      "otherOfficialForms": [
+        "fusses embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 17,
+      "personId": 6,
+      "retained": [
+        "eût embelli"
+      ],
+      "otherOfficialForms": [
+        "fût embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 17,
+      "personId": 7,
+      "retained": [
+        "eussions embelli"
+      ],
+      "otherOfficialForms": [
+        "fussions embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 17,
+      "personId": 8,
+      "retained": [
+        "eussiez embelli"
+      ],
+      "otherOfficialForms": [
+        "fussiez embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 17,
+      "personId": 9,
+      "retained": [
+        "eussent embelli"
+      ],
+      "otherOfficialForms": [
+        "fussent embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 18,
+      "personId": 5,
+      "retained": [
+        "aie embelli"
+      ],
+      "otherOfficialForms": [
+        "sois embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 18,
+      "personId": 7,
+      "retained": [
+        "ayons embelli"
+      ],
+      "otherOfficialForms": [
+        "soyons embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 18,
+      "personId": 8,
+      "retained": [
+        "ayez embelli"
+      ],
+      "otherOfficialForms": [
+        "soyez embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 19,
+      "personId": 4,
+      "retained": [
+        "eusse embelli"
+      ],
+      "otherOfficialForms": [
+        "fusse embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 19,
+      "personId": 5,
+      "retained": [
+        "eusses embelli"
+      ],
+      "otherOfficialForms": [
+        "fusses embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 19,
+      "personId": 6,
+      "retained": [
+        "eût embelli"
+      ],
+      "otherOfficialForms": [
+        "fût embelli"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 19,
+      "personId": 7,
+      "retained": [
+        "eussions embelli"
+      ],
+      "otherOfficialForms": [
+        "fussions embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 19,
+      "personId": 8,
+      "retained": [
+        "eussiez embelli"
+      ],
+      "otherOfficialForms": [
+        "fussiez embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "embellir",
+      "tenseId": 19,
+      "personId": 9,
+      "retained": [
+        "eussent embelli"
+      ],
+      "otherOfficialForms": [
+        "fussent embellis"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    }
+  ],
+  "errors": [],
+  "editorialNotes": [
+    "Deuxième lot : aucun doublon avec le catalogue contrôlé ni le premier lot pédagogique de 100 verbes.",
+    "Sens ordinaires, sans grossièreté, violence, sexualité, humiliation ni activité illicite ; exemples scolaires, créatifs, naturels, culinaires, sportifs et numériques.",
+    "Définitions originales et niveaux CECRL estimatifs ; aucune certification externe de niveau ou de tranche d’âge.",
+    "Les pluriels sont conservés pour alterner, dénombrer, différencier, énumérer, espacer, regrouper, relier et trier : pas de singulier artificiel.",
+    "Associer et assortir conservent leur second argument après le verbe ; multiplier conserve le facteur introduit par par.",
+    "Dialoguer et jongler sont laissés sans objet : aucun complément avec avec n’est maquillé en COD ou COI en à/de.",
+    "Composter correspond aux déchets végétaux ; fleurir correspond à l’ornement avec des fleurs, sans mélange avec florir/prospérer."
+  ]
+}

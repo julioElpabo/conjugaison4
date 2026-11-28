@@ -76,7 +76,7 @@ function formatNonFiniteQuestion(verb, tense) {
     mode: tense.mode_name,
     ...tense.code ? { tenseCode: tense.code } : {},
     ...tense.mode_code ? { modeCode: tense.mode_code } : {},
-    isCompound: Boolean(tense.is_compound),
+    isCompound: Boolean(tense.is_compound) && !(mode === "participe" && tenseName === "pass\xE9"),
     ...variableAuxiliary ? { auxiliaryChoices: ["avoir", "\xEAtre"] } : {},
     conjugaison1: answers[0],
     conjugaison2: answers[1] || "",

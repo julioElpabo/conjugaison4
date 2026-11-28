@@ -50,9 +50,17 @@ function uniformChoice(items, random) {
   if (!items.length) return void 0;
   return items[Math.min(items.length - 1, Math.floor(random() * items.length))];
 }
+function coachMediaEvent(eventType) {
+  if (["correct-alternative", "streak", "finish"].includes(eventType)) return "correct";
+  if (["cod-before", "cod-after", "coi"].includes(eventType)) return "incorrect";
+  return eventType;
+}
+function coachMediaCooldownKey(eventType) {
+  return coachMediaEvent(eventType);
+}
 function coachMediaRule(coach, eventType) {
   var _a;
-  return (_a = coach.rules.find((item) => item.eventType === eventType)) != null ? _a : eventType === "correct-alternative" || eventType === "streak" ? coach.rules.find((item) => item.eventType === "correct") : void 0;
+  return (_a = coach.rules.find((item) => item.eventType === eventType)) != null ? _a : coach.rules.find((item) => item.eventType === coachMediaEvent(eventType));
 }
 function createCoachReaction(coach, eventType, context = {}, options = {}) {
   var _a, _b, _c, _d, _e;
@@ -67,7 +75,7 @@ function createCoachReaction(coach, eventType, context = {}, options = {}) {
   if (!reply) return result;
   const rule = coachMediaRule(coach, eventType);
   if (!options.mediaAllowed || !rule) return result;
-  const mediaEvent = eventType === "correct-alternative" || eventType === "streak" ? "correct" : eventType;
+  const mediaEvent = coachMediaEvent(eventType);
   const exactAssignments = coach.assignments.filter((item) => item.isActive && item.eventType === eventType);
   const assignments = exactAssignments.length ? exactAssignments : coach.assignments.filter((item) => item.isActive && item.eventType === mediaEvent);
   const candidates = assignments.flatMap((assignment) => {
@@ -135,5 +143,5 @@ function createVariedCoachReaction(coach, eventType, context = {}, state, option
   return reaction;
 }
 
-export { COACH_PLACEHOLDERS as C, createVariedCoachReaction as a, createCoachDialogueState as b, createCoachReaction as c, coachMediaRule as d, unknownCoachPlaceholders as u };
+export { COACH_PLACEHOLDERS as C, createVariedCoachReaction as a, createCoachDialogueState as b, createCoachReaction as c, coachMediaRule as d, coachMediaCooldownKey as e, unknownCoachPlaceholders as u };
 //# sourceMappingURL=coach-dialogue.mjs.map

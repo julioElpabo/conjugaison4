@@ -1,5 +1,5 @@
 import { createRenderer, getRequestDependencies, getPreloadLinks, getPrefetchLinks } from 'vue-bundle-renderer/runtime';
-import { bV as joinRelativeURL, y as useRuntimeConfig, bw as encodePath, bW as defineRenderHandler, a as getQuery, c as createError, bX as destr, bY as getRouteRules, bZ as getResponseStatusText, b_ as getResponseStatus, b$ as useNitroApp } from '../nitro/nitro.mjs';
+import { bV as joinRelativeURL, y as useRuntimeConfig, bv as encodePath, bW as defineRenderHandler, a as getQuery, c as createError, bX as destr, bY as getRouteRules, bZ as getResponseStatusText, b_ as getResponseStatus, b$ as useNitroApp } from '../nitro/nitro.mjs';
 import { renderToString } from 'vue/server-renderer';
 import { createHead as createHead$1, propsToString, renderSSRHead } from 'unhead/server';
 import { stringify, uneval } from 'devalue';
@@ -127,7 +127,7 @@ globalThis.__publicAssetsURL = publicAssetsURL;
 const APP_ROOT_OPEN_TAG = `<${appRootTag}${propsToString(appRootAttrs)}>`;
 const APP_ROOT_CLOSE_TAG = `</${appRootTag}>`;
 // @ts-expect-error file will be produced after app build
-const getServerEntry = () => import('../build/server.mjs').then(function (n) { return n.y; }).then((r) => r.default || r);
+const getServerEntry = () => import('../build/server.mjs').then(function (n) { return n.z; }).then((r) => r.default || r);
 // @ts-expect-error file will be produced after app build
 const getPrecomputedDependencies = () => import('../build/client.precomputed.mjs').then((r) => r.default || r).then((r) => typeof r === "function" ? r() : r);
 

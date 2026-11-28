@@ -1149,7 +1149,10 @@ function answerFreeNonPersonalHelpHtml(question, verb, tense) {
   return "";
 }
 function buildCompleteConjugationAdviceHtml(question, verb, tense) {
-  var _a, _b;
+  var _a, _b, _c;
+  if (normalized$1(question.mode || ((_a = tense == null ? void 0 : tense.mode) == null ? void 0 : _a.name)) === "participe" && normalized$1(question.temps || (tense == null ? void 0 : tense.name)) === "passe") {
+    return answerFreeNonPersonalHelpHtml(question, verb, tense);
+  }
   if (question.voice === "passive") {
     return `${buildPassiveVoiceMethodHtml(question, verb, tense, false)}${buildPassiveVoiceHelpHtml(question, verb, tense, false)}`;
   }
@@ -1159,11 +1162,11 @@ function buildCompleteConjugationAdviceHtml(question, verb, tense) {
   if (question.isCompound || (tense == null ? void 0 : tense.isCompound)) {
     return buildCompoundConjugationHtml(question, verb, tense, false).replace(/<mark>([\s\S]*?)<\/mark>/gu, "$1");
   }
-  const mode = normalized$1(question.mode || ((_a = tense == null ? void 0 : tense.mode) == null ? void 0 : _a.name));
+  const mode = normalized$1(question.mode || ((_b = tense == null ? void 0 : tense.mode) == null ? void 0 : _b.name));
   const time = normalized$1(question.temps || (tense == null ? void 0 : tense.name));
   const nonPersonalHelp = answerFreeNonPersonalHelpHtml(question, verb, tense);
   if (nonPersonalHelp) return nonPersonalHelp;
-  const reference = ((_b = question.radicalReference) == null ? void 0 : _b.validated) === false ? void 0 : question.radicalReference;
+  const reference = ((_c = question.radicalReference) == null ? void 0 : _c.validated) === false ? void 0 : question.radicalReference;
   if (mode === "conditionnel" && time === "present") {
     return conditionalPresentHelpHtml(question, verb, reference, false);
   }
@@ -1485,5 +1488,5 @@ function auditRenderedCoachHelp(input) {
   return { status, issues };
 }
 
-export { auditRenderedCoachHelp as a, automaticHelpErrorsForRecording as b, coachHelpProfile as c, buildTargetedConjugationHelp as d, decomposeConjugationForm as e, buildConjugationEndingsHtml as f, buildConjugationBaseHtml as g, buildPassiveVoiceHelpHtml as h, buildPassiveVoiceMethodHtml as i, inferCompoundAuxiliary as j, buildCompleteConjugationAdviceHtml as k, normalizeCoachHelpEngineKey as n };
+export { auditRenderedCoachHelp as a, automaticHelpErrorsForRecording as b, coachHelpProfile as c, buildTargetedConjugationHelp as d, decomposeConjugationForm as e, buildConjugationEndingsHtml as f, buildConjugationBaseHtml as g, buildPassiveVoiceHelpHtml as h, inferCompoundAuxiliary as i, buildPassiveVoiceMethodHtml as j, buildCompleteConjugationAdviceHtml as k, normalizeCoachHelpEngineKey as n };
 //# sourceMappingURL=coach-help-audit.mjs.map

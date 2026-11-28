@@ -1,5 +1,5 @@
 import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { computed, hasInjectionContext, inject, toRef, isRef, watch, getCurrentInstance, ref, customRef, defineComponent, createElementBlock, defineAsyncComponent, h, unref, shallowRef, provide, shallowReactive, Suspense, Fragment, useSSRContext, createApp, withCtx, createVNode, onErrorCaptured, onServerPrefetch, resolveDynamicComponent, reactive, effectScope, nextTick, mergeProps, getCurrentScope, isReadonly, isShallow, isReactive, toRaw } from 'vue';
-import { aF as SUPPORTED_LOCALES, w as withDutchVariants, bu as withSwissObjectAliases, bv as parseURL, bw as encodePath, bx as decodePath, by as localeFromPath, z as normalizeLocale, bz as getRequestHeaders, bA as klona, aL as hasProtocol, aN as isScriptProtocol, aM as joinURL, c as createError$1, bB as withQuery, L as getRequestURL, bC as DEFAULT_LANGUAGE_PREFERENCES, aJ as localizePath, bD as getRequestHeader, bE as isEqual, bF as sanitizeStatusCode, bG as getContext, t as setCookie, x as getCookie, v as deleteCookie, bH as $fetch, aG as localeLanguageTag, bI as defu, R as stripLocaleFromPath, aU as executeAsync, bJ as DEFAULT_INTERFACE_LOCALE } from '../nitro/nitro.mjs';
+import { aF as SUPPORTED_LOCALES, w as withDutchVariants, bt as withSwissObjectAliases, bu as parseURL, bv as encodePath, bw as decodePath, bx as localeFromPath, z as normalizeLocale, by as getRequestHeaders, bz as klona, aL as hasProtocol, aN as isScriptProtocol, aM as joinURL, c as createError$1, bA as withQuery, L as getRequestURL, bB as DEFAULT_LANGUAGE_PREFERENCES, aJ as localizePath, bC as getRequestHeader, bD as isEqual, bE as sanitizeStatusCode, bF as getContext, t as setCookie, x as getCookie, v as deleteCookie, bG as $fetch, aG as localeLanguageTag, bH as defu, R as stripLocaleFromPath, aU as executeAsync, bI as DEFAULT_INTERFACE_LOCALE } from '../nitro/nitro.mjs';
 import { u as useHead$1, a as useSeoMeta$1, h as headSymbol, b as baseURL } from '../routes/renderer.mjs';
 import { useRoute as useRoute$1, RouterView, createMemoryHistory, createRouter, START_LOCATION } from 'vue-router';
 import { ssrRenderComponent, ssrRenderSuspense, ssrRenderVNode } from 'vue/server-renderer';
@@ -422,6 +422,7 @@ const uiMessages = {
   "D\xE9sactiver le mode FALC": withDutchVariants({ de: "Einfachen Modus deaktivieren", en: "Disable easy-read mode", it: "Disattiva la modalit\xE0 facile da leggere", es: "Desactivar el modo de lectura f\xE1cil", nl: "Eenvoudige leesmodus uitschakelen" }),
   "FALC": withDutchVariants({ de: "Leichte Sprache", en: "Easy to read", it: "Facile lettura", es: "Lectura f\xE1cil", nl: "Gemakkelijk te lezen" }),
   "Mode FALC": withDutchVariants({ de: "Einfacher Modus", en: "Easy-read mode", it: "Modalit\xE0 facile da leggere", es: "Modo de lectura f\xE1cil", nl: "Eenvoudige leesmodus" }),
+  "Facile \xE0 lire et \xE0 comprendre": withDutchVariants({ de: "Leicht zu lesen und zu verstehen", en: "Easy to read and understand", it: "Facile da leggere e da capire", es: "F\xE1cil de leer y comprender", nl: "Gemakkelijk te lezen en te begrijpen" }),
   "Le mode FALC affiche seulement l\u2019essentiel. Les mots et les \xE9tapes sont plus simples.": withDutchVariants({ de: "Der einfache Modus zeigt nur das Wichtigste. W\xF6rter und Schritte sind einfacher.", en: "Easy-read mode shows only what matters. Words and steps are simpler.", it: "La modalit\xE0 facile mostra solo l\u2019essenziale. Le parole e i passaggi sono pi\xF9 semplici.", es: "El modo de lectura f\xE1cil muestra solo lo esencial. Las palabras y los pasos son m\xE1s sencillos.", nl: "De eenvoudige leesmodus toont alleen het belangrijkste. Woorden en stappen zijn eenvoudiger." }),
   "Entendre la r\xE9ponse": withDutchVariants({ de: "Antwort anh\xF6ren", en: "Hear the answer", it: "Ascolta la risposta", es: "Escuchar la respuesta", nl: "Het antwoord beluisteren" }),
   "\xC9couter la question": withDutchVariants({ de: "Frage anh\xF6ren", en: "Listen to the question", it: "Ascolta la domanda", es: "Escuchar la pregunta", nl: "De vraag beluisteren" }),
@@ -1726,7 +1727,7 @@ const _routes = [
   {
     name: "admin-users",
     path: "/admin/users",
-    component: () => import('./users-C1Ih2ajI.mjs')
+    component: () => import('./users-Dg8raNhB.mjs')
   },
   {
     name: "admin-verbes",
@@ -1746,12 +1747,12 @@ const _routes = [
   {
     name: "defi-code",
     path: "/defi/:code()",
-    component: () => import('./_code_-Bvkkp0bP.mjs')
+    component: () => import('./_code_-BFCA5i6x.mjs')
   },
   {
     name: "defis-slug",
     path: "/defis/:slug()",
-    component: () => import('./_slug_-CNvHIZ8K.mjs')
+    component: () => import('./_slug_-DL1RHyeE.mjs')
   },
   {
     name: "exercices-parcours",
@@ -1796,7 +1797,7 @@ const _routes = [
   {
     name: "exercices-de-conjugaison",
     path: "/exercices-de-conjugaison",
-    component: () => import('./exercices-de-conjugaison-rPYDSqQb.mjs')
+    component: () => import('./exercices-de-conjugaison-BcYi4zwt.mjs')
   },
   {
     name: "mon-compte",
@@ -1807,12 +1808,12 @@ const _routes = [
     name: "my-page",
     path: "/my-page",
     meta: { "middleware": "learner-auth" },
-    component: () => import('./my-page-9hzl0z5T.mjs')
+    component: () => import('./my-page-JMA7n5Y-.mjs')
   },
   {
     name: "nouveau-defi",
     path: "/nouveau-defi",
-    component: () => import('./nouveau-defi-DVsDCOVp.mjs')
+    component: () => import('./nouveau-defi-DQtf5Gnh.mjs')
   },
   {
     name: "signin",
@@ -1822,7 +1823,7 @@ const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import('./index-CjgGTZbu.mjs')
+    component: () => import('./index-DINzLvcW.mjs')
   },
   {
     name: "mode-tense",
@@ -1907,7 +1908,7 @@ const _routes = [
   {
     name: "localized-admin-users",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/users",
-    component: () => import('./users-C1Ih2ajI.mjs')
+    component: () => import('./users-Dg8raNhB.mjs')
   },
   {
     name: "localized-admin-verbes",
@@ -1927,12 +1928,12 @@ const _routes = [
   {
     name: "localized-defi-code",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/defi/:code()",
-    component: () => import('./_code_-Bvkkp0bP.mjs')
+    component: () => import('./_code_-BFCA5i6x.mjs')
   },
   {
     name: "localized-defis-slug",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/defis/:slug()",
-    component: () => import('./_slug_-CNvHIZ8K.mjs')
+    component: () => import('./_slug_-DL1RHyeE.mjs')
   },
   {
     name: "localized-exercices-parcours",
@@ -1977,7 +1978,7 @@ const _routes = [
   {
     name: "localized-exercices-de-conjugaison",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/exercices-de-conjugaison",
-    component: () => import('./exercices-de-conjugaison-rPYDSqQb.mjs')
+    component: () => import('./exercices-de-conjugaison-BcYi4zwt.mjs')
   },
   {
     name: "localized-mon-compte",
@@ -1988,12 +1989,12 @@ const _routes = [
     name: "localized-my-page",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/my-page",
     meta: { "middleware": "learner-auth" },
-    component: () => import('./my-page-9hzl0z5T.mjs')
+    component: () => import('./my-page-JMA7n5Y-.mjs')
   },
   {
     name: "localized-nouveau-defi",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/nouveau-defi",
-    component: () => import('./nouveau-defi-DVsDCOVp.mjs')
+    component: () => import('./nouveau-defi-DQtf5Gnh.mjs')
   },
   {
     name: "localized-signin",
@@ -2003,7 +2004,7 @@ const _routes = [
   {
     name: "localized-index",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/",
-    component: () => import('./index-CjgGTZbu.mjs')
+    component: () => import('./index-DINzLvcW.mjs')
   },
   {
     name: "localized-mode-tense",
@@ -2671,7 +2672,7 @@ const ServerPlaceholder = defineComponent({
   }
 });
 const layouts = {
-  default: defineAsyncComponent(() => import('./default-CLaSA1Kl.mjs').then((m) => m.default || m))
+  default: defineAsyncComponent(() => import('./default-CDBBQql0.mjs').then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
 const LayoutLoader = defineComponent({
@@ -3206,5 +3207,5 @@ const server = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
 	w: defineNuxtRouteMiddleware
 }, Symbol.toStringTag, { value: 'Module' }));
 
-export { useLanguagePreferences as a, useRoute as b, useState as c, useRouter as d, encodeRoutePath as e, useNuxtApp as f, useRuntimeConfig as g, nuxtLinkDefaults as h, useRequestHeaders as i, usePreferenceCookie as j, useRequestFetch as k, useCookie as l, asyncDataDefaults as m, navigateTo as n, createError as o, fetchDefaults as p, usePageSeoOverride as q, resolveRouteObject as r, useSeoMeta as s, defineNuxtRouteMiddleware as t, useHead as u, usePreferencePersistence as v, useRequestURL as w, translateUiMessage as x, server as y };
+export { useLanguagePreferences as a, useRoute as b, useState as c, useRouter as d, encodeRoutePath as e, useNuxtApp as f, useRuntimeConfig as g, nuxtLinkDefaults as h, useRequestHeaders as i, usePreferenceCookie as j, useRequestFetch as k, useCookie as l, asyncDataDefaults as m, navigateTo as n, createError as o, fetchDefaults as p, usePageSeoOverride as q, resolveRouteObject as r, useSeoMeta as s, defineNuxtRouteMiddleware as t, useHead as u, usePreferencePersistence as v, useRequestURL as w, isUiMessage as x, translateUiMessage as y, server as z };
 //# sourceMappingURL=server.mjs.map

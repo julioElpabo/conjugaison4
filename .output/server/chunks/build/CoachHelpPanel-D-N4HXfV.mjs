@@ -2,11 +2,11 @@ import { defineComponent, useTemplateRef, ref, computed, watch, createVNode, res
 import { ssrRenderVNode, ssrInterpolate, ssrRenderAttr, ssrRenderList, ssrRenderComponent, ssrRenderClass, ssrIncludeBooleanAttr, ssrRenderStyle, ssrRenderAttrs, ssrRenderSlot } from 'vue/server-renderer';
 import { faSpinner, faStop, faVolume, faChevronRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { x as translateUiMessage, a as useLanguagePreferences } from './server.mjs';
+import { y as translateUiMessage, a as useLanguagePreferences } from './server.mjs';
 import { _ as _export_sfc } from './_plugin-vue_export-helper-1tPrXgE0.mjs';
-import { w as withDutchVariants, bK as grammarModeCode, b4 as hasMultipleAuxiliaryModels, bL as auxiliaryLemmaForForm, bu as withSwissObjectAliases, b6 as VARIABLE_AUXILIARY_EXPLANATION } from '../nitro/nitro.mjs';
+import { w as withDutchVariants, bK as grammarModeCode, b7 as compoundSimpleTense, b5 as AUXILIARY_SIMPLE_TENSES, b4 as hasMultipleAuxiliaryModels, bL as auxiliaryLemmaForForm, bt as withSwissObjectAliases, b6 as VARIABLE_AUXILIARY_EXPLANATION } from '../nitro/nitro.mjs';
 import { b as COACH_EXPLANATION_APPROACHES, a as COACH_HELP_ENGINE_KEYS } from '../_/coach.mjs';
-import { c as coachHelpProfile, e as decomposeConjugationForm, f as buildConjugationEndingsHtml, g as buildConjugationBaseHtml, h as buildPassiveVoiceHelpHtml, i as buildPassiveVoiceMethodHtml, j as inferCompoundAuxiliary, k as buildCompleteConjugationAdviceHtml, n as normalizeCoachHelpEngineKey, a as auditRenderedCoachHelp } from '../_/coach-help-audit.mjs';
+import { c as coachHelpProfile, e as decomposeConjugationForm, f as buildConjugationEndingsHtml, g as buildConjugationBaseHtml, h as buildPassiveVoiceHelpHtml, j as buildPassiveVoiceMethodHtml, i as inferCompoundAuxiliary, k as buildCompleteConjugationAdviceHtml, n as normalizeCoachHelpEngineKey, a as auditRenderedCoachHelp } from '../_/coach-help-audit.mjs';
 import { a as bareNearFutureInfinitive, n as nearFutureReflexivePronoun, c as isPronominalNearFutureInfinitive, i as isNearFutureTense } from '../_/near-future.mjs';
 import { l as localizeCoachProfile, c as coachHelpApproachTitle, t as translateCoachUiText } from '../_/coach-ui.mjs';
 
@@ -247,7 +247,7 @@ const models = {
   tenir: { present: ["tiens", "tiens", "tient", "tenons", "tenez", "tiennent"], future: "tiendr", imperfect: "ten", group: 3 },
   venir: { present: ["viens", "viens", "vient", "venons", "venez", "viennent"], future: "viendr", imperfect: "ven", group: 3 }
 };
-function condensedConjugationExample(mode, tense, verb, requestedSubject) {
+function condensedConjugationExample(mode, tense, verb, requestedSubject, pastSimpleReference = "") {
   const infinitive = normalize(verb.infinitif);
   let model = verb.groupeConjugaison === 2 ? infinitive === "grandir" ? "finir" : "grandir" : verb.groupeConjugaison === 3 ? infinitive === "prendre" ? "apprendre" : "prendre" : infinitive === "chanter" ? "parler" : "chanter";
   if (["appeler", "rappeler"].includes(infinitive)) model = "jeter";
@@ -262,9 +262,51 @@ function condensedConjugationExample(mode, tense, verb, requestedSubject) {
   const key = `${normalize(mode)}:${normalize(tense)}`;
   let form = "";
   let example = "";
+  const phrase = (value) => `${subject === "je" && /^[aeiouyéèê]/u.test(value) ? "j\u2019" : `${subject} `}${value}`;
+  if (key === "indicatif:passe simple") {
+    const series = /int$/u.test(pastSimpleReference) || /(?:venir|tenir)$/u.test(infinitive) ? "in" : /ut$/u.test(pastSimpleReference) ? "u" : /a$/u.test(pastSimpleReference) || verb.groupeConjugaison === 1 || infinitive === "aller" ? "a" : "i";
+    const endings = {
+      a: ["ai", "as", "a", "\xE2mes", "\xE2tes", "\xE8rent"],
+      i: ["is", "is", "it", "\xEEmes", "\xEEtes", "irent"],
+      u: ["us", "us", "ut", "\xFBmes", "\xFBtes", "urent"],
+      in: ["ins", "ins", "int", "\xEEnmes", "\xEEntes", "inrent"]
+    }[series];
+    const [name, stem] = series === "a" ? infinitive === "chanter" ? ["parler", "parl"] : ["chanter", "chant"] : series === "u" ? infinitive === "courir" ? ["boire", "b"] : ["courir", "cour"] : series === "in" ? infinitive.endsWith("tenir") ? ["venir", "v"] : ["tenir", "t"] : infinitive === "finir" ? ["grandir", "grand"] : ["finir", "fin"];
+    const ending = endings[index];
+    return {
+      infinitive: name,
+      group: series === "a" ? 1 : series === "i" ? 2 : 3,
+      example: `il ${stem}${endings[2]} \u2192 ${stem}- + -${ending} = ${phrase(`${stem}${ending}`)}`
+    };
+  }
+  const simple = compoundSimpleTense(mode, tense);
+  if (simple && !["participe", "gerondif", "infinitif"].includes(normalize(mode))) {
+    const pronominal = /^(?:se\s|s['’])/u.test(infinitive) || Boolean(verb.typePronominal && verb.typePronominal !== "aucun");
+    if (pronominal && normalize(mode) === "imperatif") return null;
+    const auxiliary = pronominal || normalize(verb.auxiliaire || "") === "etre" ? "\xEAtre" : "avoir";
+    const table = AUXILIARY_SIMPLE_TENSES.find((item) => item.mode === simple.mode && item.tense === simple.tense);
+    const auxiliaryIndex = normalize(mode) === "imperatif" ? ["tu", "nous", "vous"].indexOf(subjectKey) : index;
+    const auxiliaryForm = table == null ? void 0 : table.forms[auxiliary][auxiliaryIndex];
+    if (!auxiliaryForm) return null;
+    const name = pronominal ? infinitive === "se laver" ? "se lever" : "se laver" : auxiliary === "\xEAtre" ? infinitive === "arriver" ? "partir" : "arriver" : infinitive === "chanter" ? "parler" : "chanter";
+    let participle = name === "partir" ? "parti" : name === "arriver" ? "arriv\xE9" : name === "parler" ? "parl\xE9" : name === "se laver" ? "lav\xE9" : name === "se lever" ? "lev\xE9" : "chant\xE9";
+    if (auxiliary === "\xEAtre") participle += /^(?:elle|elles)$/u.test(subject) ? "e" : "";
+    if (auxiliary === "\xEAtre" && ["nous", "vous", "ils"].includes(subjectKey)) participle += "s";
+    const reflexive = ["me", "te", "se", "nous", "vous", "se"][index];
+    const reflexiveForm = /^[aeiouyéèê]/u.test(auxiliaryForm) && ["me", "te", "se"].includes(reflexive) ? `${reflexive[0]}\u2019${auxiliaryForm}` : `${reflexive} ${auxiliaryForm}`;
+    const start = pronominal ? reflexiveForm : auxiliaryForm;
+    const result = normalize(mode) === "imperatif" ? `${auxiliaryForm}${pronominal ? `-${subjectKey === "tu" ? "toi" : subjectKey}` : ""} ${participle} !` : `${normalize(mode) === "subjonctif" ? /^[aeiouy]/u.test(subject) ? "qu\u2019" : "que " : ""}${phrase(`${start} ${participle}`)}`;
+    const exampleStart = normalize(mode) === "imperatif" ? auxiliaryForm : `${normalize(mode) === "subjonctif" ? /^[aeiouy]/u.test(subject) ? "qu\u2019" : "que " : ""}${phrase(start)}`;
+    return { infinitive: name, group: name === "partir" ? 3 : 1, example: `${exampleStart} + ${participle} = ${result}` };
+  }
   if (key === "indicatif:present") {
     form = source.present[index];
     example = `${subject === "je" && /^[aeiou]/u.test(form) ? "j\u2019" : `${subject} `}${form}`;
+    if (index === 3 || index === 4) {
+      const stem = source.present[3].slice(0, -3);
+      const ending = index === 3 ? "ons" : "ez";
+      example = `nous ${source.present[3]} \u2192 ${stem}- + -${ending} = ${phrase(form)}`;
+    }
   } else if (key === "indicatif:futur" || key === "conditionnel:present") {
     const ending = (key === "indicatif:futur" ? ["ai", "as", "a", "ons", "ez", "ont"] : ["ais", "ais", "ait", "ions", "iez", "aient"])[index];
     example = `${source.future}- + -${ending} = ${subject} ${source.future}${ending}`;
@@ -430,7 +472,7 @@ function concealedRequestedFormsHtml(html, question) {
     (_a = question.conjugaison1) == null ? void 0 : _a.trim(),
     (_b = question.conjugaison2) == null ? void 0 : _b.trim()
   ].filter((form) => Boolean(form)))];
-  return forms.reduce((rendered, form) => {
+  const concealed = forms.reduce((rendered, form) => {
     const escaped = escapedCoachText(form);
     const pattern = escaped.replace(/[.*+?^\${}()|[\]\\]/gu, "\\$&");
     if (!pattern) return rendered;
@@ -438,13 +480,20 @@ function concealedRequestedFormsHtml(html, question) {
     return rendered.replace(
       /<(strong|mark|samp|td)([^>]*)>([\s\S]*?)<\/\1>/giu,
       (element, tag, attributes, content) => {
-        const concealed = content.replace(exactForm, "<kbd>forme \xE0 trouver</kbd>");
-        return concealed === content ? element : `<${tag}${attributes}>${concealed}</${tag}>`;
+        const concealed2 = content.replace(exactForm, "<kbd>forme \xE0 trouver</kbd>");
+        return concealed2 === content ? element : `<${tag}${attributes}>${concealed2}</${tag}>`;
       }
     );
   }, html).replace(
     /<strong>(Tu|Nous|Vous)\s+<kbd>forme à trouver<\/kbd><\/strong>/gu,
     "<strong>$1</strong> : <kbd>forme \xE0 retrouver</kbd>"
+  );
+  return concealed.replace(
+    /<(p|li)>Apprends cette forme comme un modèle\s*:\s*(?:<br>\s*)?<strong><kbd>forme à trouver<\/kbd><\/strong><\/\1>/gu,
+    "<$1>Cette forme est \xE0 apprendre par c\u0153ur. Consulte le verbe pour la retrouver, puis essaie de l\u2019\xE9crire de m\xE9moire.</$1>"
+  ).replace(
+    /<p>Forme repère\s*:\s*<strong>[^<]*<kbd>forme à trouver<\/kbd><\/strong>\.<\/p>/gu,
+    "<p>Pour cette personne, la forme rep\xE8re est aussi la r\xE9ponse \xE0 retrouver. Consulte le verbe pour la m\xE9moriser.</p>"
   );
 }
 function bareHelpInfinitive(value = "") {
@@ -821,13 +870,14 @@ function contextualCondensedTenseRule(mode, tense, verb) {
   }
   return { ...source, rule, notes, example };
 }
-function buildCondensedTenseRuleHtml(mode, tense, verb, locale = "fr", subject) {
+function buildCondensedTenseRuleHtml(mode, tense, verb, locale = "fr", subject, pastSimpleReference) {
   const key = `${normalizedGrammar(mode || "")}:${normalizedGrammar(tense || "")}`;
   const rule = localizedCondensedTenseRule(locale, key, contextualCondensedTenseRule(mode, tense, verb));
-  const contextualExample = verb && subject ? condensedConjugationExample(mode || "", tense || "", verb, subject) : null;
+  const contextualExample = verb && subject ? condensedConjugationExample(mode || "", tense || "", verb, subject, pastSimpleReference) : null;
   if (contextualExample) rule.example = contextualExample.example;
   const notes = (rule.notes || []).map((note) => `<p>${escapedCoachText(note)}</p>`).join("");
-  const label = condensedExampleLabel[locale].replace("chanter", (contextualExample == null ? void 0 : contextualExample.infinitive) || "chanter");
+  const fallbackInfinitive = /arriv/u.test(rule.example) ? "arriver" : /parti/u.test(rule.example) ? "partir" : /parl/u.test(rule.example) ? "parler" : "chanter";
+  const label = condensedExampleLabel[locale].replace("chanter", (contextualExample == null ? void 0 : contextualExample.infinitive) || fallbackInfinitive);
   return `<p><strong>${escapedCoachText(rule.label)}</strong></p><p>${escapedCoachText(rule.rule)}</p>${notes}<p><strong>${escapedCoachText(label)}</strong><br><code>${escapedCoachText(rule.example)}</code></p>`;
 }
 function condensedReferenceFormExplanation(mode = "", tense = "", currentSubject = "", auxiliary = "avoir", pronominal = false) {
@@ -970,8 +1020,8 @@ function buildCondensedVerbGroupHtml(verb, context = {}, locale = "fr") {
     es: "<p>Para los verbos del 3.er grupo, usa las formas de referencia aprendidas para encontrar la ra\xEDz y la terminaci\xF3n correctas.</p>",
     nl: "<p>Gebruik bij werkwoorden van de derde groep de aangeleerde basisvormen om de juiste stam en uitgang te vinden.</p>"
   });
-  const contextualModel = context.subject && verb ? condensedConjugationExample(context.mode || "", context.tense || "", verb, context.subject) : null;
-  const referenceFormExplanation = group === 3 ? locale === "fr" ? contextualModel ? `<details><summary>Qu\u2019est-ce que c\u2019est ?</summary><p>Une forme rep\xE8re est une forme apprise qui aide \xE0 retrouver le radical.</p><p>Exemple avec <strong>${escapedCoachText(contextualModel.infinitive)}</strong> : <code>${escapedCoachText(contextualModel.example)}</code>.</p></details>` : condensedReferenceFormExplanation(context.mode, context.tense, context.subject, condensedVerbAuxiliary(verb) || "avoir", isCondensedPronominalVerb(verb)) : foreignThirdGroupAdvice[locale] : "";
+  const contextualModel = context.subject && verb ? condensedConjugationExample(context.mode || "", context.tense || "", verb, context.subject, context.pastSimpleReference) : null;
+  const referenceFormExplanation = group === 3 ? locale === "fr" ? contextualModel ? `<details><summary>Qu\u2019est-ce que c\u2019est ?</summary><p>Une forme rep\xE8re est une forme apprise qui aide \xE0 retrouver le radical.</p>${compoundSimpleTense(context.mode || "", context.tense || "") ? "<p>Dans un temps compos\xE9, la terminaison est port\xE9e par l\u2019auxiliaire.</p>" : ""}<p>Exemple avec <strong>${escapedCoachText(contextualModel.infinitive)}</strong> : <code>${escapedCoachText(contextualModel.example)}</code>.</p></details>` : condensedReferenceFormExplanation(context.mode, context.tense, context.subject, condensedVerbAuxiliary(verb) || "avoir", isCondensedPronominalVerb(verb)) : foreignThirdGroupAdvice[locale] : "";
   return `<p><strong>${escapedCoachText(infinitive)}</strong> ${membership[locale]} <strong>${groupLabels[locale]}</strong>.</p>${consequenceParagraphs}${referenceFormExplanation}`;
 }
 function renderCoachHelpContent(content, values, approach = "cif-falc") {
@@ -1168,7 +1218,7 @@ function auxiliaryPart(form, baseParticiple) {
   return trimmed.replace(new RegExp(`\\s+${escaped}(?:e|s|es)?$`, "iu"), "").trim();
 }
 function coachHelpQuestionVariables(question, verb, tense, locale = "fr") {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r;
   const complement = ((_a = question.agreementReminder) == null ? void 0 : _a.complement) || question.complement || "";
   const isCod = question.complementFunction === "cod" || ((_b = question.agreementReminder) == null ? void 0 : _b.kind) === "cod-before" || ((_c = question.agreementReminder) == null ? void 0 : _c.kind) === "cod-after";
   const isCoi = question.complementFunction === "coi" || ((_d = question.agreementReminder) == null ? void 0 : _d.kind) === "coi";
@@ -1201,6 +1251,9 @@ function coachHelpQuestionVariables(question, verb, tense, locale = "fr") {
   const variableAuxiliary = hasMultipleAuxiliaryModels(question);
   const contextualVerb = verb && question.isCompound ? { ...verb, auxiliaire: variableAuxiliary ? null : inferCompoundAuxiliary(question, verb) } : verb;
   const auxiliaryAnswers = variableAuxiliary ? [...new Set(question.reponsesPourCorrige.flatMap((answer) => answer.toLocaleLowerCase("fr").match(/\p{L}+/gu) || []).filter((word) => auxiliaryLemmaForForm(word)))].join(" ou ") : auxiliaryPart(question.conjugaison1 || "", baseParticiple);
+  const pastSimpleReference = ((_f = question.radicalReference) == null ? void 0 : _f.kind) === "past-simple-il" && question.radicalReference.validated !== false ? question.radicalReference.form : void 0;
+  const adviceExample = verb && question.radicalReference && question.radicalReference.validated !== false && !question.isCompound && question.voice !== "passive" ? condensedConjugationExample(question.mode || "", question.temps || "", verb, question.pronom, pastSimpleReference) : null;
+  const adviceExampleHtml = adviceExample ? `<p><strong>${escapedCoachText(condensedExampleLabel[locale].replace("chanter", adviceExample.infinitive))}</strong><br><code>${escapedCoachText(adviceExample.example)}</code></p>` : "";
   return {
     verb: infinitive,
     mode: question.mode || "",
@@ -1208,14 +1261,14 @@ function coachHelpQuestionVariables(question, verb, tense, locale = "fr") {
     subject: question.pronom || question.saisiePrefixe || "",
     correctAnswers: [...new Set(question.reponsesPourCorrige.map((answer) => answer.trim()).filter(Boolean))].join(" ou "),
     auxiliaryAnswer: question.isCompound ? auxiliaryAnswers : "",
-    pastParticipleAnswer: question.isCompound ? variableAuxiliary ? [...new Set(question.reponsesPourCorrige.map((answer) => agreedParticipleInAnswer(answer, baseParticiple)))].filter(Boolean).join(" ou ") : ((_f = question.agreementReminder) == null ? void 0 : _f.participle) || agreedParticipleInAnswer(firstCorrectAnswer, baseParticiple) : "",
+    pastParticipleAnswer: question.isCompound ? variableAuxiliary ? [...new Set(question.reponsesPourCorrige.map((answer) => agreedParticipleInAnswer(answer, baseParticiple)))].filter(Boolean).join(" ou ") : ((_g = question.agreementReminder) == null ? void 0 : _g.participle) || agreedParticipleInAnswer(firstCorrectAnswer, baseParticiple) : "",
     unagreedPastParticiple: baseParticiple,
     COD: isCod ? complement : "",
-    isCODplace_avant: isCod && (question.complementPosition === "before" || ((_g = question.agreementReminder) == null ? void 0 : _g.kind) === "cod-before") ? "oui" : "non",
+    isCODplace_avant: isCod && (question.complementPosition === "before" || ((_h = question.agreementReminder) == null ? void 0 : _h.kind) === "cod-before") ? "oui" : "non",
     COI: isCoi ? complement : "",
     isCOIplace_avant: isCoi && question.complementPosition === "before" ? "oui" : "non",
     isCompound: Boolean(question.isCompound || (tense == null ? void 0 : tense.isCompound)),
-    auxiliary: variableAuxiliary ? "avoir ou \xEAtre" : isCondensedPronominalVerb(verb) ? "\xEAtre" : ((_h = contextualVerb == null ? void 0 : contextualVerb.auxiliaire) == null ? void 0 : _h.trim()) || "",
+    auxiliary: variableAuxiliary ? "avoir ou \xEAtre" : isCondensedPronominalVerb(verb) ? "\xEAtre" : ((_i = contextualVerb == null ? void 0 : contextualVerb.auxiliaire) == null ? void 0 : _i.trim()) || "",
     endingsHelp: endingsHelpByApproach["cif-falc"],
     endingsHelpByApproach,
     contextualBaseHelp: contextualBaseHelpByApproach["cif-falc"],
@@ -1223,13 +1276,14 @@ function coachHelpQuestionVariables(question, verb, tense, locale = "fr") {
     completeAdviceHelp: concealedRequestedFormsHtml(
       buildCompleteConjugationAdviceHtml(question, verb, tense),
       question
-    ),
+    ) + adviceExampleHtml,
     condensedVerbGroupHelp: `<details><summary>${translateUiMessage(locale, "Groupe du verbe")}</summary>${buildCondensedVerbGroupHtml(verb, {
-      mode: question.mode || ((_i = tense == null ? void 0 : tense.mode) == null ? void 0 : _i.name),
+      mode: question.mode || ((_j = tense == null ? void 0 : tense.mode) == null ? void 0 : _j.name),
       tense: question.temps || (tense == null ? void 0 : tense.name),
-      subject: question.pronom || question.saisiePrefixe
+      subject: question.pronom || question.saisiePrefixe,
+      pastSimpleReference
     }, locale)}</details>`,
-    condensedTenseRuleHelp: buildCondensedTenseRuleHtml(question.mode || ((_j = tense == null ? void 0 : tense.mode) == null ? void 0 : _j.name), question.temps || (tense == null ? void 0 : tense.name), contextualVerb, locale, question.pronom) + (variableAuxiliary ? `<p>${escapedCoachText(VARIABLE_AUXILIARY_EXPLANATION)}</p>` : "") + orthographyNote,
+    condensedTenseRuleHelp: buildCondensedTenseRuleHtml(question.mode || ((_k = tense == null ? void 0 : tense.mode) == null ? void 0 : _k.name), question.temps || (tense == null ? void 0 : tense.name), contextualVerb, locale, question.pronom, pastSimpleReference) + (variableAuxiliary ? `<p>${escapedCoachText(VARIABLE_AUXILIARY_EXPLANATION)}</p>` : "") + orthographyNote,
     nearFutureHelp: buildNearFutureCoachHelpHtml(verb, locale),
     nearFutureAllerHelp: buildNearFutureAllerHelpHtml(locale),
     passiveVoiceHelp,
@@ -1243,12 +1297,12 @@ function coachHelpQuestionVariables(question, verb, tense, locale = "fr") {
     nousFormHelp: referenceFormHelp,
     conjugationBase: decomposition ? `${decomposition.base}-` : "",
     conjugationEnding: decomposition ? `-${decomposition.ending}` : "",
-    referenceMode: ((_k = question.radicalReference) == null ? void 0 : _k.referenceMode) || "",
-    referenceTense: ((_l = question.radicalReference) == null ? void 0 : _l.referenceTense) || "",
-    referenceSubject: ((_m = question.radicalReference) == null ? void 0 : _m.referenceSubject) || "",
-    referenceForm: ((_n = question.radicalReference) == null ? void 0 : _n.form) || "",
-    referenceRadical: ((_o = question.radicalReference) == null ? void 0 : _o.kind) !== "memorized-form" && ((_p = question.radicalReference) == null ? void 0 : _p.radical) ? `${question.radicalReference.radical}-` : "",
-    removedEnding: ((_q = question.radicalReference) == null ? void 0 : _q.removableEnding) ? `-${question.radicalReference.removableEnding}` : ""
+    referenceMode: ((_l = question.radicalReference) == null ? void 0 : _l.referenceMode) || "",
+    referenceTense: ((_m = question.radicalReference) == null ? void 0 : _m.referenceTense) || "",
+    referenceSubject: ((_n = question.radicalReference) == null ? void 0 : _n.referenceSubject) || "",
+    referenceForm: ((_o = question.radicalReference) == null ? void 0 : _o.form) || "",
+    referenceRadical: ((_p = question.radicalReference) == null ? void 0 : _p.kind) !== "memorized-form" && ((_q = question.radicalReference) == null ? void 0 : _q.radical) ? `${question.radicalReference.radical}-` : "",
+    removedEnding: ((_r = question.radicalReference) == null ? void 0 : _r.removableEnding) ? `-${question.radicalReference.removableEnding}` : ""
   };
 }
 
@@ -2273,5 +2327,5 @@ _sfc_main.setup = (props, ctx) => {
 };
 const __nuxt_component_0 = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main, [["__scopeId", "data-v-afd3891f"]]), { __name: "CoachHelpPanel" });
 
-export { CoachHelpBlockView as C, __nuxt_component_0 as _, automaticCoachHelpApproach as a, buildDefinitionHelpHtml as b, coachHelpQuestionVariables as c, defaultCoachHelpBlocks as d, conditionalCoachHelpBlocks as e, literaryIdentificationCoachHelpBlocks as f, areOnlyIndicativeTenses as g, localizedCoachVerbDefinition as l, renderCoachHelpContent as r, sanitizeCoachHtml as s, visibleCoachHelpBlocks as v, withoutIndicativeMode as w };
+export { CoachHelpBlockView as C, __nuxt_component_0 as _, automaticCoachHelpApproach as a, buildDefinitionHelpHtml as b, coachHelpQuestionVariables as c, defaultCoachHelpBlocks as d, conditionalCoachHelpBlocks as e, condensedConjugationExample as f, literaryIdentificationCoachHelpBlocks as g, areOnlyIndicativeTenses as h, localizedCoachVerbDefinition as l, renderCoachHelpContent as r, sanitizeCoachHtml as s, visibleCoachHelpBlocks as v, withoutIndicativeMode as w };
 //# sourceMappingURL=CoachHelpPanel-D-N4HXfV.mjs.map

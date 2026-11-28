@@ -8,6 +8,7 @@
 <script setup lang="ts">
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import { localeLanguageTag, localizePath, stripLocaleFromPath, SUPPORTED_LOCALES } from '~~/shared/i18n/locales'
+import { withSiteBrand } from '~~/shared/i18n/public-learning/copy'
 
 const { ui, interfaceLocale } = useLanguagePreferences()
 const route = useRoute()
@@ -33,7 +34,7 @@ function localizedPageKey(route: RouteLocationNormalizedLoaded) {
 }
 
 useHead(() => ({
-  titleTemplate: title => title ? `${title} · ${ui('Défis de conjugaison')}` : ui('Défis de conjugaison'),
+  titleTemplate: withSiteBrand,
   meta: [
     { name: 'theme-color', content: '#344758' },
     { name: 'robots', content: pageSeoOverride.value?.robots ?? (privatePath.value ? 'noindex, nofollow' : 'index, follow') },

@@ -62,9 +62,6 @@ const reviewRate = computed(() => (
 ))
 const testedLanguages = computed(() => count('language_tested'))
 const usedLanguages = computed(() => count('language_used'))
-const languageUseRate = computed(() => (
-  testedLanguages.value ? usedLanguages.value / testedLanguages.value * 100 : 0
-))
 const meaningfulVolume = computed(() => (
   local.value.exerciseStarted + local.value.submittedAnswers + props.usage.summary.activeFeatureSessions
 ))
@@ -134,11 +131,11 @@ const insights = computed<DashboardInsight[]>(() => {
       tone: 'attention',
     })
   }
-  if (testedLanguages.value) {
+  if (testedLanguages.value || usedLanguages.value) {
     values.push({
-      title: `${percentage(languageUseRate.value)} des essais de langue mènent à un usage`,
-      detail: `${number(testedLanguages.value)} changements testés et ${number(usedLanguages.value)} langues réellement utilisées ensuite.`,
-      tone: languageUseRate.value >= 50 ? 'positive' : 'neutral',
+      title: 'Choix et utilisation des langues',
+      detail: `${number(testedLanguages.value)} changement${testedLanguages.value === 1 ? '' : 's'} de langue et ${number(usedLanguages.value)} usage${usedLanguages.value === 1 ? '' : 's'} de langue enregistrés. Un usage peut être enregistré sans changement de langue, notamment avec la langue par défaut.`,
+      tone: 'neutral',
     })
   }
   const clientErrors = count('client_error')

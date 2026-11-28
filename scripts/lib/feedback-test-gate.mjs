@@ -41,6 +41,7 @@ export const FEEDBACK_REGRESSION_FILES = [
   'tests/success-media-frequency-migration.test.mjs',
   'tests/literary-identification-help.test.mjs',
   'tests/learn-mode-exercise.test.mjs',
+  'tests/public-learning-locales.test.mjs',
 ]
 
 /** Un code de sortie 0 ne suffit pas si Node a ignoré des tests ou n'a rien exécuté. */
@@ -80,7 +81,7 @@ export async function runFeedbackChecks(root, onOutput = chunk => process.stdout
   onOutput('\n[1/2] Non-régression des réponses, aides et commentaires\n')
   const regressions = await runSuite(root, FEEDBACK_REGRESSION_FILES, 'Non-régression', onOutput)
   onOutput('\n[2/2] Rendus Chrome obligatoires : langues, profils, clavier, mobile et thème sombre\n')
-  const browser = await runSuite(root, ['tests/learner-feedback-browser.test.mjs', 'tests/coach-help-browser.test.mjs'], 'Navigateur', onOutput)
+  const browser = await runSuite(root, ['tests/learner-feedback-browser.test.mjs', 'tests/coach-help-browser.test.mjs', 'tests/public-learning-browser.test.mjs'], 'Navigateur', onOutput)
   onOutput(`\nContrôle des feedbacks validé : ${regressions.pass} tests de non-régression et ${browser.pass} test navigateur, aucun test ignoré.\n`)
   return { regressions, browser }
 }

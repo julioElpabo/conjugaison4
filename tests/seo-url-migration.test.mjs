@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { describe, it } from 'node:test'
 import { permanentLegacyRedirect } from '../shared/seo/legacy-redirects.ts'
+import { publicLearningCopy } from '../shared/i18n/public-learning/copy.ts'
 
 describe('migration des anciennes URL pour le référencement', () => {
   it('redirige définitivement les anciennes pages françaises vers leur URL localisée', () => {
@@ -31,9 +32,11 @@ describe('migration des anciennes URL pour le référencement', () => {
     const page = await readFile(new URL('../app/pages/exercices-de-conjugaison.vue', import.meta.url), 'utf8')
     const sitemap = await readFile(new URL('../server/routes/sitemap.xml.get.ts', import.meta.url), 'utf8')
 
-    assert.match(page, /Exercices de conjugaison française gratuits \| TATITOTU/u)
+    assert.match(page, /copy\.value\.exercisesTitle/u)
+    assert.equal(publicLearningCopy('fr').exercisesTitle, 'Exercices de conjugaison personnalisés — TATITOTU')
     assert.match(page, /titleTemplate: null/u)
-    assert.match(page, /Exercices de conjugaison française gratuits, interactifs et personnalisables/u)
+    assert.match(page, /copy\.value\.exercisesDescription/u)
+    assert.match(publicLearningCopy('fr').exercisesDescription, /gratuit.*choisis les verbes et les temps.*aides et des corrections.*sans publicité/u)
     assert.match(page, /home-heading="ui\('Exercices de conjugaison française'\)"/u)
     assert.match(page, /'@type': 'LearningResource'/u)
     assert.match(sitemap, /'\/exercices-de-conjugaison'/u)
@@ -84,8 +87,9 @@ describe('migration des anciennes URL pour le référencement', () => {
   it('présente l’accueil comme une ressource internationale dans ses métadonnées', async () => {
     const home = await readFile(new URL('../app/pages/index.vue', import.meta.url), 'utf8')
 
-    assert.match(home, /outil gratuit et multilingue/u)
-    assert.match(home, /quel que soit le pays/u)
+    assert.match(home, /copy\.value\.homeDescription/u)
+    assert.match(publicLearningCopy('fr').homeDescription, /Apprends et enseigne.*gratuits et multilingues/u)
+    assert.doesNotMatch(publicLearningCopy('fr').homeDescription, /Suisse|Swiss/u)
     assert.match(home, /'@type': 'LearningResource'/u)
     assert.match(home, /isAccessibleForFree: true/u)
     assert.match(home, /inLanguage: localeLanguageTag\(interfaceLocale\.value\)/u)

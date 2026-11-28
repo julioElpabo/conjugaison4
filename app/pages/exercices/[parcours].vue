@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { relatedTenseExercisePages, tenseExercisePage } from '~~/shared/data/tense-exercise-pages'
+import { localeLanguageTag } from '~~/shared/i18n/locales'
+import { publicLearningCopy } from '~~/shared/i18n/public-learning/copy'
+import { localizedExercise } from '~~/shared/i18n/public-learning/content'
 
 const route = useRoute()
-const { localePath } = useLanguagePreferences()
+const { interfaceLocale, localePath } = useLanguagePreferences()
 const requestedSlug = String(route.params.parcours || '')
 const canonicalSlug = requestedSlug === 'present' ? 'present-indicatif' : requestedSlug
 
@@ -11,28 +14,27 @@ if (requestedSlug === 'present') {
   await navigateTo(localePath('/exercices/present-indicatif'), { redirectCode: 301, replace: true })
 }
 
-const page = tenseExercisePage(canonicalSlug)
-if (!page) {
+const sourcePage = tenseExercisePage(canonicalSlug)
+if (!sourcePage) {
   throw createError({ statusCode: 404, statusMessage: 'Temps introuvable' })
 }
 
-const relatedPages = relatedTenseExercisePages(page)
+const page = computed(() => localizedExercise(sourcePage, interfaceLocale.value))
+const copy = computed(() => publicLearningCopy(interfaceLocale.value))
+const relatedPages = computed(() => relatedTenseExercisePages(sourcePage).map(page => localizedExercise(page, interfaceLocale.value)))
 const generalExercisesUrl = computed(() => localePath('/exercices-de-conjugaison'))
-const startsWithVowel = /^[aeiouyéèêàâîïôöùûü]/iu.test(page.label)
-const practiceLabel = `${startsWithVowel ? 'à l’' : 'au '}${page.label}`
-const definiteLabel = `${startsWithVowel ? 'l’' : 'le '}${page.label}`
 const exerciseUrl = computed(() => ({
   path: generalExercisesUrl.value,
-  query: { mode: page.mode, temps: page.queryTense },
+  query: { mode: sourcePage.mode, temps: sourcePage.queryTense },
 }))
 
 useHead(() => ({
-  title: page.title,
+  title: page.value.title,
   titleTemplate: null,
   meta: [
-    { name: 'description', content: page.description },
-    { property: 'og:title', content: page.title },
-    { property: 'og:description', content: page.description },
+    { name: 'description', content: page.value.description },
+    { property: 'og:title', content: page.value.title },
+    { property: 'og:description', content: page.value.description },
     { property: 'og:type', content: 'website' },
   ],
   script: [{
@@ -41,12 +43,12 @@ useHead(() => ({
     textContent: JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'LearningResource',
-      name: page.h1,
-      description: page.description,
+      name: page.value.h1,
+      description: page.value.description,
       learningResourceType: 'Exercise',
       educationalUse: 'Practice',
-      inLanguage: 'fr',
-      teaches: `Conjugaison française : ${page.label}`,
+      inLanguage: localeLanguageTag(interfaceLocale.value),
+      teaches: `${copy.value.subject} : ${page.value.label}`,
       isAccessibleForFree: true,
     }),
   }],
@@ -58,36 +60,36 @@ useSeoMeta({ twitterCard: 'summary' })
 <template>
   <main class="tense-exercise-page">
     <header class="tense-exercise-page__hero">
-      <p>Exercices de conjugaison · {{ page.mode }}</p>
+      <p>{{ copy.subject }}</p>
       <h1>{{ page.h1 }}</h1>
       <p>{{ page.intro }}</p>
-      <NuxtLink class="exercise-landing__primary" :to="exerciseUrl">Commencer les exercices {{ practiceLabel }}</NuxtLink>
+      <NuxtLink class="exercise-landing__primary" :to="exerciseUrl">{{ copy.start(page.label) }}</NuxtLink>
     </header>
 
     <section class="tense-exercise-page__practice" aria-labelledby="practice-title">
       <div>
-        <p>Temps présélectionné</p>
-        <h2 id="practice-title">Créez votre exercice {{ practiceLabel }}</h2>
-        <span>Choisissez les verbes, le nombre de questions et le format de votre entraînement.</span>
+        <p>{{ copy.preselected }}</p>
+        <h2 id="practice-title">{{ copy.configureTitle(page.label) }}</h2>
+        <span>{{ copy.configure }}</span>
       </div>
-      <NuxtLink :to="exerciseUrl">Commencer les exercices {{ practiceLabel }} <span aria-hidden="true">→</span></NuxtLink>
+      <NuxtLink :to="exerciseUrl">{{ copy.start(page.label) }} <span aria-hidden="true">→</span></NuxtLink>
     </section>
 
     <section class="tense-exercise-page__explanation">
-      <h2>À quoi sert {{ definiteLabel }} ?</h2>
+      <h2>{{ copy.why(page.label) }}</h2>
       <p>{{ page.explanation }}</p>
     </section>
 
     <nav class="tense-exercise-page__related" aria-labelledby="related-title">
-      <h2 id="related-title">Autres exercices de conjugaison</h2>
+      <h2 id="related-title">{{ copy.related }}</h2>
       <ul>
         <li v-for="related in relatedPages" :key="related.slug">
-          <NuxtLink :to="localePath(`/exercices/${related.slug}`)">{{ related.label }}</NuxtLink>
+          <NuxtLink :to="localePath(`/exercices/${related.slug}`)">{{ related.linkLabel }}</NuxtLink>
         </li>
       </ul>
     </nav>
 
-    <NuxtLink class="tense-exercise-page__back" :to="generalExercisesUrl"><span aria-hidden="true">←</span> Retour aux exercices de conjugaison</NuxtLink>
+    <NuxtLink class="tense-exercise-page__back" :to="generalExercisesUrl"><span aria-hidden="true">←</span> {{ copy.back }}</NuxtLink>
   </main>
 </template>
 
@@ -96,7 +98,7 @@ useSeoMeta({ twitterCard: 'summary' })
 .tense-exercise-page h2 { margin: 0 0 12px; color: var(--brand-dark); font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: .015em; }
 .tense-exercise-page__hero { max-width: 820px; margin: 18px auto 30px; text-align: center; }
 .tense-exercise-page__hero > p:first-child, .tense-exercise-page__practice p { margin: 0 0 8px; color: var(--accent); font-size: .76rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
-.tense-exercise-page__hero h1 { margin: 0; color: #294c4b; font-size: clamp(2.3rem, 6vw, 4.5rem); letter-spacing: .015em; line-height: 1.06; }
+.tense-exercise-page__hero h1 { margin: 0; color: var(--brand-dark); font-size: clamp(2.3rem, 6vw, 4.5rem); letter-spacing: .015em; line-height: 1.06; }
 .tense-exercise-page__hero > p:nth-of-type(2) { max-width: 730px; margin: 22px auto 28px; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
 .exercise-landing__primary, .tense-exercise-page__practice a { display: inline-flex; max-width: 100%; padding: 13px 19px; align-items: center; justify-content: center; border-radius: 12px; color: white; background: var(--brand); font-weight: 820; text-align: center; text-decoration: none; box-shadow: 0 12px 28px rgb(41 76 75 / 18%); }
 .exercise-landing__primary:hover, .tense-exercise-page__practice a:hover { background: var(--brand-dark); transform: translateY(-1px); }

@@ -1,19 +1,23 @@
 <script setup lang="ts">
 import { localeLanguageTag } from '~~/shared/i18n/locales'
+import { publicLearningCopy } from '~~/shared/i18n/public-learning/copy'
 import WizardChallengeWorkspace from '~/components/challenge/WizardChallengeWorkspace.vue'
 const { ui, interfaceLocale } = useLanguagePreferences()
 const config = useRuntimeConfig()
 const route = useRoute()
-const description = computed(() => ui('TATITOTU est un outil gratuit et multilingue pour apprendre et enseigner la conjugaison française, quel que soit le pays.'))
+const copy = computed(() => publicLearningCopy(interfaceLocale.value))
+const description = computed(() => copy.value.homeDescription)
 const pageUrl = computed(() => `${String(config.public.siteUrl).replace(/\/$/u, '')}${route.path}`)
 
 useHead(() => ({
-  title: `TATITOTU · ${ui('Exercices de conjugaison française gratuits et sans publicité')}`,
+  title: copy.value.homeTitle,
+  titleTemplate: null,
   meta: [
     {
       name: 'description',
       content: description.value,
     },
+    { property: 'og:title', content: copy.value.homeTitle },
     { property: 'og:description', content: description.value },
   ],
   script: [{

@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { localeLanguageTag } from '~~/shared/i18n/locales'
+import { publicLearningCopy } from '~~/shared/i18n/public-learning/copy'
+import { localizedExercise } from '~~/shared/i18n/public-learning/content'
 import WizardChallengeWorkspace from '~/components/challenge/WizardChallengeWorkspace.vue'
 import { TENSE_EXERCISE_PAGES } from '~~/shared/data/tense-exercise-pages'
 
 const { ui, interfaceLocale, localePath } = useLanguagePreferences()
 const config = useRuntimeConfig()
 const route = useRoute()
-const description = computed(() => ui('Exercices de conjugaison française gratuits, interactifs et personnalisables. Entraînez-vous aux temps et aux verbes de votre choix, sans publicité.'))
-const pageTitle = computed(() => interfaceLocale.value === 'fr'
-  ? 'Exercices de conjugaison française gratuits | TATITOTU'
-  : `${ui('Exercices de conjugaison française gratuits et sans publicité')} | TATITOTU`)
+const copy = computed(() => publicLearningCopy(interfaceLocale.value))
+const description = computed(() => copy.value.exercisesDescription)
+const pageTitle = computed(() => copy.value.exercisesTitle)
+const tensePages = computed(() => TENSE_EXERCISE_PAGES.map(page => localizedExercise(page, interfaceLocale.value)))
 const pageUrl = computed(() => `${String(config.public.siteUrl).replace(/\/$/u, '')}${route.path}`)
 
 useHead(() => ({
@@ -17,6 +19,7 @@ useHead(() => ({
   titleTemplate: null,
   meta: [
     { name: 'description', content: description.value },
+    { property: 'og:title', content: pageTitle.value },
     { property: 'og:description', content: description.value },
   ],
   script: [{
@@ -42,9 +45,9 @@ useHead(() => ({
   <div>
     <WizardChallengeWorkspace :home-heading="ui('Exercices de conjugaison française')" />
     <section class="tense-links" aria-labelledby="tense-links-title">
-      <h2 id="tense-links-title">Exercices par temps</h2>
+      <h2 id="tense-links-title">{{ copy.tenseLinks }}</h2>
       <ul>
-        <li v-for="page in TENSE_EXERCISE_PAGES" :key="page.slug">
+        <li v-for="page in tensePages" :key="page.slug">
           <NuxtLink :to="localePath(`/exercices/${page.slug}`)">{{ page.linkLabel }}</NuxtLink>
         </li>
       </ul>

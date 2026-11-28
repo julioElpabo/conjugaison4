@@ -115,7 +115,12 @@ const worldRegionPointRequests = new Set<string>()
 const countryData = computed(() => new Map(props.countries
   .filter(country => country.code)
   .map(country => [country.code!.toLowerCase(), country])))
-const selectedCountry = computed(() => countryData.value.get(selectedCode.value))
+function countryForCode(code: string): AnalyticsBreakdownItem | undefined {
+  return countryData.value.get(code)
+    // Le cadrage local existe même avant GA4, ou sans visite suisse sur la période.
+    ?? (code === 'ch' && props.initialView === 'switzerland' ? { code: 'CH', label: 'Suisse', value: 0 } : undefined)
+}
+const selectedCountry = computed(() => countryForCode(selectedCode.value))
 const selectedLocation = computed(() => (worldMap.locations as WorldLocation[]).find(location => location.id === selectedCode.value))
 const selectedRegions = computed(() => {
   if (!selectedCountry.value) return []
@@ -437,6 +442,10 @@ function clusterSmallCountries(markers: MapMarker[]) {
 
 const worldMarkers = computed<MapMarker[]>(() => clusterSmallCountries(rawWorldMarkers.value))
 const countryMarkers = computed<MapMarker[]>(() => {
+  // Avant le fond cantonal, seul le contour suisse est disponible dans les
+  // coordonnées mondiales : attendre les vrais points plutôt qu'un marqueur
+  // national disproportionné (ou un zéro pendant le chargement de GA4).
+  if (props.initialView === 'switzerland' && isSwitzerland.value && !cantonMap.value) return []
   if (isSwitzerland.value && cantonMap.value) {
     const locatedCities = countryCities.value.flatMap((city): MapMarker[] => {
       const location = cityLocations.value[city.label]
@@ -744,7 +753,7 @@ function measureCountryCenters() {
 onMounted(() => {
   void nextTick(() => {
     measureCountryCenters()
-    if (props.initialView === 'switzerland' && countryData.value.has('ch')) void selectCountry('ch', false)
+    if (props.initialView === 'switzerland') void selectCountry('ch', false)
   })
   void loadVisibleWorldRegionPoints()
   void loadWorldCityLocations()
@@ -757,6 +766,10 @@ watch(
 watch(
   () => props.cities.slice(0, 5_000).map(cityLocationKey).join(','),
   () => { if (import.meta.client) void loadWorldCityLocations() },
+)
+watch(
+  () => countryCities.value.map(city => city.label).join('|'),
+  () => { if (import.meta.client && isSwitzerland.value) void loadSwissCityLocations() },
 )
 watch(level, () => {
   zoomLevel.value = MIN_ZOOM
@@ -881,7 +894,7 @@ async function loadVisibleWorldRegionPoints() {
 async function selectCountry(code: string, animate = true) {
   if (isZooming.value) return
   const normalizedCode = code.toLowerCase()
-  const country = countryData.value.get(normalizedCode)
+  const country = countryForCode(normalizedCode)
   if (!country) return
   const path = pathElements.get(normalizedCode)
   if (path) {
@@ -896,9 +909,6 @@ async function selectCountry(code: string, animate = true) {
     worldRegionMapLoading.value = false
     worldRegionMapError.value = ''
     void loadSwissCantons()
-    void loadSwissCityLocations(props.cities
-      .filter(city => city.country === country.label && city.label !== '(not set)')
-      .map(city => city.label))
   }
   else {
     void loadWorldRegions(normalizedCode, country.label)

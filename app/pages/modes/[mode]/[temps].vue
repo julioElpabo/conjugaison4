@@ -3,8 +3,9 @@ import { withDutchVariants } from '~~/shared/i18n/dutch-variants'
 
 import { isModeLandingSlug, modeLandingPage } from '~~/shared/data/mode-landing-pages'
 import { modeTensePage } from '~~/shared/data/mode-tense-pages'
-import { modeTensePedagogy } from '~~/shared/data/mode-tense-pedagogy'
-import { modeTenseEndings } from '~~/shared/data/mode-tense-endings'
+import { localeLanguageTag } from '~~/shared/i18n/locales'
+import { localizedLesson, localizedEndings } from '~~/shared/i18n/public-learning/content'
+import { publicLearningCopy } from '~~/shared/i18n/public-learning/copy'
 
 const route = useRoute()
 const { interfaceLocale, localePath } = useLanguagePreferences()
@@ -16,9 +17,10 @@ if (!isModeLandingSlug(modeSlug)) {
 }
 
 const tense = modeTensePage(modeSlug, tenseSlug)
-const pedagogy = modeTensePedagogy(modeSlug, tenseSlug)
-const endingsGuide = modeTenseEndings(modeSlug, tenseSlug)
-if (!tense || !pedagogy || !endingsGuide) {
+const pedagogy = computed(() => localizedLesson(modeSlug, tenseSlug, interfaceLocale.value))
+const endingsGuide = computed(() => localizedEndings(modeSlug, tenseSlug, interfaceLocale.value))
+const pageCopy = computed(() => publicLearningCopy(interfaceLocale.value))
+if (!tense || !pedagogy.value || !endingsGuide.value) {
   throw createError({ statusCode: 404, statusMessage: 'Temps introuvable' })
 }
 
@@ -32,8 +34,8 @@ const endingPronouns = computed(() => {
 function endingForms(endings: string) {
   return endings.split('·').map(ending => ending.trim())
 }
-const endingTableGroups = computed(() => endingsGuide.groups.filter(group => endingForms(group.endings).length === endingPronouns.value.length))
-const endingReferenceGroups = computed(() => endingsGuide.groups.filter(group => !endingTableGroups.value.includes(group)))
+const endingTableGroups = computed(() => endingsGuide.value!.groups.filter(group => endingForms(group.endings).length === endingPronouns.value.length))
+const endingReferenceGroups = computed(() => endingsGuide.value!.groups.filter(group => !endingTableGroups.value.includes(group)))
 const learnUrl = computed(() => localePath('/apprendre'))
 const frenchUseTitle = computed(() => {
   if (modeSlug === 'participe') {
@@ -61,7 +63,8 @@ const exerciseUrl = computed(() => ({
 }))
 
 useHead(() => ({
-  title: `${copy.value.title} : emplois, exemples et exercices`,
+  title: pageCopy.value.lessonSeo(copy.value.title),
+  titleTemplate: null,
   meta: [
     { name: 'description', content: copy.value.description },
     { property: 'og:title', content: copy.value.title },
@@ -78,8 +81,8 @@ useHead(() => ({
       description: copy.value.description,
       learningResourceType: 'Lesson',
       educationalUse: ['Instruction', 'Practice'],
-      inLanguage: 'fr',
-      teaches: `Conjugaison française : ${tense.label} — ${mode.value.modeName}`,
+      inLanguage: localeLanguageTag(interfaceLocale.value),
+      teaches: `${pageCopy.value.subject} : ${tense.label} — ${mode.value.modeName}`,
       isAccessibleForFree: true,
     }),
   }],
@@ -98,22 +101,22 @@ useHead(() => ({
     <div class="tense-page__content">
       <section class="tense-page__panel tense-page__panel--uses">
         <h2>{{ copy.uses }}</h2>
-        <ul><li v-for="use in pedagogy.uses" :key="use">{{ use }}</li></ul>
+        <ul><li v-for="use in pedagogy!.uses" :key="use">{{ use }}</li></ul>
       </section>
 
       <section class="tense-page__endings">
         <header>
           <h2>{{ copy.endings }}</h2>
-          <p>{{ endingsGuide.intro }}</p>
+          <p>{{ endingsGuide!.intro }}</p>
         </header>
         <div v-if="endingPronouns.length && endingTableGroups.length" class="tense-page__table-wrap">
           <table>
             <thead>
-              <tr><th scope="col">Pronom</th><th v-for="group in endingTableGroups" :key="group.label" scope="col">{{ group.label }}</th></tr>
+              <tr><th scope="col">{{ pageCopy.pronoun }}</th><th v-for="group in endingTableGroups" :key="group.label" scope="col">{{ group.label }}</th></tr>
             </thead>
             <tbody>
               <tr v-for="(pronoun, index) in endingPronouns" :key="pronoun">
-                <th scope="row">{{ pronoun }}</th>
+                <th scope="row" lang="fr">{{ pronoun }}</th>
                 <td v-for="group in endingTableGroups" :key="group.label"><strong>{{ endingForms(group.endings)[index] }}</strong></td>
               </tr>
             </tbody>
@@ -121,25 +124,25 @@ useHead(() => ({
         </div>
         <div v-if="endingReferenceGroups.length" class="tense-page__table-wrap tense-page__table-wrap--reference">
           <table>
-            <thead><tr><th scope="col">Groupe ou élément</th><th scope="col">Terminaison ou construction</th><th scope="col">Exemple</th></tr></thead>
+            <thead><tr><th scope="col">{{ pageCopy.group }}</th><th scope="col">{{ pageCopy.construction }}</th><th scope="col">{{ pageCopy.example }}</th></tr></thead>
             <tbody>
               <tr v-for="group in endingReferenceGroups" :key="group.label">
-                <th scope="row">{{ group.label }}</th><td><strong>{{ group.endings }}</strong></td><td>{{ group.example }}</td>
+                <th scope="row">{{ group.label }}</th><td><strong>{{ group.endings }}</strong></td><td lang="fr">{{ group.example }}</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="tense-page__ending-notes">
-          <p v-for="group in endingsGuide.groups.filter(item => item.note)" :key="group.label"><strong>{{ group.label }} :</strong> {{ group.note }}</p>
+          <p v-for="group in endingsGuide!.groups.filter(item => item.note)" :key="group.label"><strong>{{ group.label }} :</strong> {{ group.note }}</p>
         </div>
       </section>
 
       <section class="tense-page__examples" :aria-labelledby="`${modeSlug}-${tenseSlug}-examples`">
         <header><p>02</p><div><h2 :id="`${modeSlug}-${tenseSlug}-examples`">{{ copy.examples }}</h2><p>{{ copy.examplesIntro }}</p></div></header>
         <div>
-          <article v-for="(example, index) in pedagogy.examples" :key="example.sentence">
+          <article v-for="(example, index) in pedagogy!.examples" :key="example.sentence">
             <p class="tense-page__example-label">{{ copy.example }} {{ String(index + 1).padStart(2, '0') }}</p>
-            <blockquote>{{ example.sentence }}</blockquote>
+            <blockquote lang="fr">{{ example.sentence }}</blockquote>
             <dl>
               <div><dt>{{ copy.context }}</dt><dd>{{ example.context }}</dd></div>
               <div><dt>{{ copy.reason }}</dt><dd>{{ example.reason }}</dd></div>
@@ -164,7 +167,7 @@ useHead(() => ({
 .tense-page__back span { color: var(--accent); font-size: 1.15rem; }
 .tense-page__hero { max-width: 850px; margin: 34px auto 38px; text-align: center; }
 .tense-page__hero > p:first-child { margin: 0 0 8px; color: var(--accent); font-size: .76rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
-.tense-page__hero h1 { margin: 0; color: #294c4b; font-size: clamp(2.2rem, 6vw, 4.55rem); letter-spacing: .015em; line-height: 1.06; text-transform: capitalize; }
+.tense-page__hero h1 { margin: 0; color: var(--brand-dark); font-size: clamp(2.2rem, 6vw, 4.55rem); letter-spacing: .015em; line-height: 1.06; text-transform: capitalize; }
 .tense-page__content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .tense-page__panel { padding: 27px; border: 1px solid var(--line); border-radius: 21px; background: color-mix(in srgb, var(--surface) 92%, var(--brand)); }
 .tense-page__panel--uses { background: color-mix(in srgb, var(--surface) 91%, var(--accent)); }

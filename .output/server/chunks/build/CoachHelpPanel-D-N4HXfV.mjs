@@ -2,9 +2,9 @@ import { defineComponent, useTemplateRef, ref, computed, watch, createVNode, res
 import { ssrRenderVNode, ssrInterpolate, ssrRenderAttr, ssrRenderList, ssrRenderComponent, ssrRenderClass, ssrIncludeBooleanAttr, ssrRenderStyle, ssrRenderAttrs, ssrRenderSlot } from 'vue/server-renderer';
 import { faSpinner, faStop, faVolume, faChevronRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { y as translateUiMessage, a as useLanguagePreferences } from './server.mjs';
+import { z as translateUiMessage, a as useLanguagePreferences } from './server.mjs';
 import { _ as _export_sfc } from './_plugin-vue_export-helper-1tPrXgE0.mjs';
-import { w as withDutchVariants, bK as grammarModeCode, b7 as compoundSimpleTense, b5 as AUXILIARY_SIMPLE_TENSES, b4 as hasMultipleAuxiliaryModels, bL as auxiliaryLemmaForForm, bt as withSwissObjectAliases, b6 as VARIABLE_AUXILIARY_EXPLANATION } from '../nitro/nitro.mjs';
+import { w as withDutchVariants, bK as grammarModeCode, b7 as compoundSimpleTense, b5 as AUXILIARY_SIMPLE_TENSES, b4 as hasMultipleAuxiliaryModels, bL as auxiliaryLemmaForForm, bu as withSwissObjectAliases, b6 as VARIABLE_AUXILIARY_EXPLANATION } from '../nitro/nitro.mjs';
 import { b as COACH_EXPLANATION_APPROACHES, a as COACH_HELP_ENGINE_KEYS } from '../_/coach.mjs';
 import { c as coachHelpProfile, e as decomposeConjugationForm, f as buildConjugationEndingsHtml, g as buildConjugationBaseHtml, h as buildPassiveVoiceHelpHtml, j as buildPassiveVoiceMethodHtml, i as inferCompoundAuxiliary, k as buildCompleteConjugationAdviceHtml, n as normalizeCoachHelpEngineKey, a as auditRenderedCoachHelp } from '../_/coach-help-audit.mjs';
 import { a as bareNearFutureInfinitive, n as nearFutureReflexivePronoun, c as isPronominalNearFutureInfinitive, i as isNearFutureTense } from '../_/near-future.mjs';

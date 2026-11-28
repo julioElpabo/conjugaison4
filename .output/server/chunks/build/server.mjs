@@ -1,5 +1,5 @@
 import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { computed, hasInjectionContext, inject, toRef, isRef, watch, getCurrentInstance, ref, customRef, defineComponent, createElementBlock, defineAsyncComponent, h, unref, shallowRef, provide, shallowReactive, Suspense, Fragment, useSSRContext, createApp, withCtx, createVNode, onErrorCaptured, onServerPrefetch, resolveDynamicComponent, reactive, effectScope, nextTick, mergeProps, getCurrentScope, isReadonly, isShallow, isReactive, toRaw } from 'vue';
-import { aF as SUPPORTED_LOCALES, w as withDutchVariants, bt as withSwissObjectAliases, bu as parseURL, bv as encodePath, bw as decodePath, bx as localeFromPath, z as normalizeLocale, by as getRequestHeaders, bz as klona, aL as hasProtocol, aN as isScriptProtocol, aM as joinURL, c as createError$1, bA as withQuery, L as getRequestURL, bB as DEFAULT_LANGUAGE_PREFERENCES, aJ as localizePath, bC as getRequestHeader, bD as isEqual, bE as sanitizeStatusCode, bF as getContext, t as setCookie, x as getCookie, v as deleteCookie, bG as $fetch, aG as localeLanguageTag, bH as defu, R as stripLocaleFromPath, aU as executeAsync, bI as DEFAULT_INTERFACE_LOCALE } from '../nitro/nitro.mjs';
+import { aF as SUPPORTED_LOCALES, w as withDutchVariants, bu as withSwissObjectAliases, bv as parseURL, bw as encodePath, bx as decodePath, by as localeFromPath, z as normalizeLocale, bz as getRequestHeaders, bA as klona, aL as hasProtocol, aN as isScriptProtocol, aM as joinURL, c as createError$1, bB as withQuery, L as getRequestURL, bC as DEFAULT_LANGUAGE_PREFERENCES, aJ as localizePath, bD as getRequestHeader, bE as isEqual, bF as sanitizeStatusCode, bG as getContext, t as setCookie, x as getCookie, v as deleteCookie, bH as $fetch, aG as localeLanguageTag, bI as defu, R as stripLocaleFromPath, aU as executeAsync, bJ as DEFAULT_INTERFACE_LOCALE } from '../nitro/nitro.mjs';
 import { u as useHead$1, a as useSeoMeta$1, h as headSymbol, b as baseURL } from '../routes/renderer.mjs';
 import { useRoute as useRoute$1, RouterView, createMemoryHistory, createRouter, START_LOCATION } from 'vue-router';
 import { ssrRenderComponent, ssrRenderSuspense, ssrRenderVNode } from 'vue/server-renderer';
@@ -280,6 +280,147 @@ function decode(str) {
 	} catch {
 		return str;
 	}
+}
+
+const copy = withDutchVariants({
+  fr: {
+    homeTitle: "TATITOTU \u2014 Exercices de conjugaison gratuits",
+    homeDescription: "Apprends et enseigne la conjugaison fran\xE7aise avec Tatitotu : exercices gratuits et multilingues, verbes et temps au choix, aides et corrections, sans publicit\xE9.",
+    exercisesTitle: "Exercices de conjugaison personnalis\xE9s \u2014 TATITOTU",
+    exercisesDescription: "Cr\xE9e ton exercice de conjugaison fran\xE7aise gratuit : choisis les verbes et les temps, puis entra\xEEne-toi en ligne avec des aides et des corrections, sans publicit\xE9.",
+    tenseLinks: "Exercices par temps",
+    subject: "Conjugaison fran\xE7aise",
+    preselected: "Temps pr\xE9s\xE9lectionn\xE9",
+    configure: "Choisissez les verbes, le nombre de questions et le format de votre entra\xEEnement.",
+    related: "Autres exercices de conjugaison",
+    back: "Retour aux exercices de conjugaison",
+    exerciseHeading: (label) => `Exercices de conjugaison : ${label}`,
+    exerciseDescription: (label) => `Exercices de conjugaison gratuits et personnalisables : ${label}. Choisissez les verbes et entra\xEEnez-vous en ligne avec des aides et des corrections.`,
+    start: (label) => `Commencer les exercices : ${label}`,
+    configureTitle: (label) => `Cr\xE9ez votre exercice : ${label}`,
+    why: (label) => `\xC0 quoi sert ce temps : ${label} ?`,
+    lessonSeo: (label) => `${label} : emplois et exercices \u2014 TATITOTU`,
+    pronoun: "Pronom",
+    group: "Groupe ou \xE9l\xE9ment",
+    construction: "Terminaison ou construction",
+    example: "Exemple"
+  },
+  de: {
+    homeTitle: "TATITOTU \u2014 Kostenlose Franz\xF6sisch-Konjugations\xFCbungen",
+    homeDescription: "Lerne und unterrichte franz\xF6sische Konjugation mit Tatitotu: kostenlose mehrsprachige \xDCbungen, frei w\xE4hlbare Verben und Zeiten, Hilfen und Korrekturen, ohne Werbung.",
+    exercisesTitle: "Franz\xF6sisch-Konjugation nach Mass \xFCben \u2014 TATITOTU",
+    exercisesDescription: "Erstelle eine kostenlose \xDCbung zur franz\xF6sischen Konjugation: W\xE4hle Verben und Zeiten und \xFCbe online mit Hilfen und Korrekturen, ohne Werbung.",
+    tenseLinks: "\xDCbungen nach Zeitform",
+    subject: "Franz\xF6sische Konjugation",
+    preselected: "Vorausgew\xE4hlte Zeitform",
+    configure: "W\xE4hle die Verben, die Anzahl Fragen und das Format deiner \xDCbung.",
+    related: "Weitere Konjugations\xFCbungen",
+    back: "Zur\xFCck zu den Konjugations\xFCbungen",
+    exerciseHeading: (label) => `Franz\xF6sische Konjugation \xFCben: ${label}`,
+    exerciseDescription: (label) => `Kostenlose anpassbare Konjugations\xFCbungen: ${label}. W\xE4hle deine Verben und \xFCbe online mit Hilfen und Korrekturen.`,
+    start: (label) => `\xDCbungen starten: ${label}`,
+    configureTitle: (label) => `Deine \xDCbung erstellen: ${label}`,
+    why: (label) => `Wozu dient diese Zeitform: ${label}?`,
+    lessonSeo: (label) => `${label}: Verwendung und \xDCbungen \u2014 TATITOTU`,
+    pronoun: "Pronomen",
+    group: "Gruppe oder Bestandteil",
+    construction: "Endung oder Bildung",
+    example: "Beispiel"
+  },
+  en: {
+    homeTitle: "TATITOTU \u2014 Free French conjugation exercises",
+    homeDescription: "Learn and teach French conjugation with Tatitotu: free multilingual exercises, your choice of verbs and tenses, hints and corrections, without advertising.",
+    exercisesTitle: "Custom French conjugation exercises \u2014 TATITOTU",
+    exercisesDescription: "Create a free French conjugation exercise: choose the verbs and tenses, then practise online with hints and corrections, without advertising.",
+    tenseLinks: "Exercises by tense",
+    subject: "French conjugation",
+    preselected: "Preselected tense",
+    configure: "Choose the verbs, number of questions and practice format.",
+    related: "More conjugation exercises",
+    back: "Back to conjugation exercises",
+    exerciseHeading: (label) => `French conjugation exercises: ${label}`,
+    exerciseDescription: (label) => `Free, customisable conjugation exercises: ${label}. Choose your verbs and practise online with hints and corrections.`,
+    start: (label) => `Start exercises: ${label}`,
+    configureTitle: (label) => `Create your exercise: ${label}`,
+    why: (label) => `What is this tense used for: ${label}?`,
+    lessonSeo: (label) => `${label}: uses and exercises \u2014 TATITOTU`,
+    pronoun: "Pronoun",
+    group: "Group or element",
+    construction: "Ending or construction",
+    example: "Example"
+  },
+  it: {
+    homeTitle: "TATITOTU \u2014 Esercizi gratuiti di coniugazione francese",
+    homeDescription: "Impara e insegna la coniugazione francese con Tatitotu: esercizi gratuiti e multilingue, verbi e tempi a scelta, aiuti e correzioni, senza pubblicit\xE0.",
+    exercisesTitle: "Coniugazione francese: esercizi su misura \u2014 TATITOTU",
+    exercisesDescription: "Crea un esercizio gratuito di coniugazione francese: scegli verbi e tempi, poi allenati online con aiuti e correzioni, senza pubblicit\xE0.",
+    tenseLinks: "Esercizi per tempo verbale",
+    subject: "Coniugazione francese",
+    preselected: "Tempo preselezionato",
+    configure: "Scegli i verbi, il numero di domande e il formato dell\u2019allenamento.",
+    related: "Altri esercizi di coniugazione",
+    back: "Torna agli esercizi di coniugazione",
+    exerciseHeading: (label) => `Esercizi di coniugazione francese: ${label}`,
+    exerciseDescription: (label) => `Esercizi gratuiti e personalizzabili di coniugazione: ${label}. Scegli i verbi e allenati online con aiuti e correzioni.`,
+    start: (label) => `Inizia gli esercizi: ${label}`,
+    configureTitle: (label) => `Crea il tuo esercizio: ${label}`,
+    why: (label) => `A cosa serve questo tempo: ${label}?`,
+    lessonSeo: (label) => `${label}: usi ed esercizi \u2014 TATITOTU`,
+    pronoun: "Pronome",
+    group: "Gruppo o elemento",
+    construction: "Desinenza o costruzione",
+    example: "Esempio"
+  },
+  es: {
+    homeTitle: "TATITOTU \u2014 Ejercicios gratis de conjugaci\xF3n francesa",
+    homeDescription: "Aprende y ense\xF1a conjugaci\xF3n francesa con Tatitotu: ejercicios gratuitos y multiling\xFCes, verbos y tiempos a elecci\xF3n, ayudas y correcciones, sin publicidad.",
+    exercisesTitle: "Conjugaci\xF3n francesa: ejercicios a medida \u2014 TATITOTU",
+    exercisesDescription: "Crea un ejercicio gratuito de conjugaci\xF3n francesa: elige verbos y tiempos y practica online con ayudas y correcciones, sin publicidad.",
+    tenseLinks: "Ejercicios por tiempo verbal",
+    subject: "Conjugaci\xF3n francesa",
+    preselected: "Tiempo preseleccionado",
+    configure: "Elige los verbos, el n\xFAmero de preguntas y el formato de pr\xE1ctica.",
+    related: "Otros ejercicios de conjugaci\xF3n",
+    back: "Volver a los ejercicios de conjugaci\xF3n",
+    exerciseHeading: (label) => `Ejercicios de conjugaci\xF3n francesa: ${label}`,
+    exerciseDescription: (label) => `Ejercicios de conjugaci\xF3n gratuitos y personalizables: ${label}. Elige tus verbos y practica online con ayudas y correcciones.`,
+    start: (label) => `Empezar los ejercicios: ${label}`,
+    configureTitle: (label) => `Crea tu ejercicio: ${label}`,
+    why: (label) => `\xBFPara qu\xE9 sirve este tiempo: ${label}?`,
+    lessonSeo: (label) => `${label}: usos y ejercicios \u2014 TATITOTU`,
+    pronoun: "Pronombre",
+    group: "Grupo o elemento",
+    construction: "Terminaci\xF3n o construcci\xF3n",
+    example: "Ejemplo"
+  },
+  nl: {
+    homeTitle: "TATITOTU \u2014 Gratis Franse vervoegingsoefeningen",
+    homeDescription: "Leer en geef les in Franse vervoeging met Tatitotu: gratis meertalige oefeningen, werkwoorden en tijden naar keuze, hulp en correcties, zonder reclame.",
+    exercisesTitle: "Franse vervoegingsoefeningen op maat \u2014 TATITOTU",
+    exercisesDescription: "Maak een gratis oefening op Franse vervoeging: kies werkwoorden en tijden en oefen online met hulp en correcties, zonder reclame.",
+    tenseLinks: "Oefeningen per tijd",
+    subject: "Franse vervoeging",
+    preselected: "Vooraf geselecteerde tijd",
+    configure: "Kies de werkwoorden, het aantal vragen en de oefenvorm.",
+    related: "Andere vervoegingsoefeningen",
+    back: "Terug naar de vervoegingsoefeningen",
+    exerciseHeading: (label) => `Franse vervoegingsoefeningen: ${label}`,
+    exerciseDescription: (label) => `Gratis vervoegingsoefeningen op maat: ${label}. Kies je werkwoorden en oefen online met hulp en correcties.`,
+    start: (label) => `Start de oefeningen: ${label}`,
+    configureTitle: (label) => `Maak je oefening: ${label}`,
+    why: (label) => `Waarvoor dient deze tijd: ${label}?`,
+    lessonSeo: (label) => `${label}: gebruik en oefeningen \u2014 TATITOTU`,
+    pronoun: "Voornaamwoord",
+    group: "Groep of onderdeel",
+    construction: "Uitgang of constructie",
+    example: "Voorbeeld"
+  }
+});
+function publicLearningCopy(locale) {
+  return copy[locale];
+}
+function withSiteBrand(title) {
+  return title ? /\btatitotu\b/iu.test(title) ? title : `${title} \u2014 TATITOTU` : "TATITOTU";
 }
 
 const frenchMessages = {
@@ -1652,364 +1793,364 @@ const _routes = [
   {
     name: "admin-admins",
     path: "/admin/admins",
-    component: () => import('./admins-BhYnzN7b.mjs')
+    component: () => import('./admins-B9jbk-p8.mjs')
   },
   {
     name: "admin-caracteres",
     path: "/admin/caracteres",
-    component: () => import('./caracteres-Dr8QtA07.mjs')
+    component: () => import('./caracteres-DXpqjb7i.mjs')
   },
   {
     name: "admin-challenges",
     path: "/admin/challenges",
-    component: () => import('./challenges-yWgyoj58.mjs')
+    component: () => import('./challenges-DYKaNKnm.mjs')
   },
   {
     name: "admin-characters",
     path: "/admin/characters",
-    component: () => import('./characters-BDN6Apzv.mjs')
+    component: () => import('./characters-BchZrRCL.mjs')
   },
   {
     name: "admin-charts",
     path: "/admin/charts",
-    component: () => import('./charts-Dk4Hq0F1.mjs')
+    component: () => import('./charts-DG3j4IBH.mjs')
   },
   {
     name: "admin-coaches",
     path: "/admin/coaches",
-    component: () => import('./coaches-BctS588V.mjs')
+    component: () => import('./coaches-Cpjc_BcA.mjs')
   },
   {
     name: "admin-contact",
     path: "/admin/contact",
-    component: () => import('./contact-B3hjRscf.mjs')
+    component: () => import('./contact-qrZT35E0.mjs')
   },
   {
     name: "admin-errors",
     path: "/admin/errors",
-    component: () => import('./errors-D-Dt8878.mjs')
+    component: () => import('./errors-cK-7LeQe.mjs')
   },
   {
     name: "admin-feedbacks",
     path: "/admin/feedbacks",
-    component: () => import('./feedbacks-aqfvltfj.mjs')
+    component: () => import('./feedbacks-8CE4JO-0.mjs')
   },
   {
     name: "admin-help-verification",
     path: "/admin/help-verification",
-    component: () => import('./help-verification-YMj35AI4.mjs')
+    component: () => import('./help-verification-C_KwjZfY.mjs')
   },
   {
     name: "admin-helps",
     path: "/admin/helps",
-    component: () => import('./helps-swANAk_T.mjs')
+    component: () => import('./helps-BGC9fEiP.mjs')
   },
   {
     name: "admin-literary-corpus",
     path: "/admin/literary-corpus",
-    component: () => import('./literary-corpus-BVbZUk9l.mjs')
+    component: () => import('./literary-corpus-pcyP8seM.mjs')
   },
   {
     name: "admin-phrases",
     path: "/admin/phrases",
-    component: () => import('./phrases-DSAn6hff.mjs')
+    component: () => import('./phrases-DpbYMY9W.mjs')
   },
   {
     name: "admin-shared-summaries",
     path: "/admin/shared-summaries",
-    component: () => import('./shared-summaries-BXnUbTT5.mjs')
+    component: () => import('./shared-summaries-BhNVZeRB.mjs')
   },
   {
     name: "admin-tests",
     path: "/admin/tests",
-    component: () => import('./tests-DbEikvjU.mjs')
+    component: () => import('./tests-BHCAye1r.mjs')
   },
   {
     name: "admin-users",
     path: "/admin/users",
-    component: () => import('./users-Dg8raNhB.mjs')
+    component: () => import('./users-BcbwqPvB.mjs')
   },
   {
     name: "admin-verbes",
     path: "/admin/verbes",
-    component: () => import('./verbes-Cl-i40FO.mjs')
+    component: () => import('./verbes-DXt9jypf.mjs')
   },
   {
     name: "modes-mode-temps",
     path: "/modes/:mode()/:temps()",
-    component: () => import('./_temps_-DIwtr4NI.mjs')
+    component: () => import('./_temps_-BjGLfMDE.mjs')
   },
   {
     name: "bilan-token",
     path: "/bilan/:token()",
-    component: () => import('./_token_-CKW_EhNA.mjs')
+    component: () => import('./_token_-Cdgm7lSZ.mjs')
   },
   {
     name: "defi-code",
     path: "/defi/:code()",
-    component: () => import('./_code_-BFCA5i6x.mjs')
+    component: () => import('./_code_-BCF5RQq7.mjs')
   },
   {
     name: "defis-slug",
     path: "/defis/:slug()",
-    component: () => import('./_slug_-DL1RHyeE.mjs')
+    component: () => import('./_slug_-Dv6vVXOG.mjs')
   },
   {
     name: "exercices-parcours",
     path: "/exercices/:parcours()",
-    component: () => import('./_parcours_-BbPYq9X-.mjs')
+    component: () => import('./_parcours_-gaK5x3Kg.mjs')
   },
   {
     name: "modes-mode",
     path: "/modes/:mode()",
-    component: () => import('./index-Cma3w0Eh.mjs')
+    component: () => import('./index-DKZ87Z6A.mjs')
   },
   {
     name: "admin",
     path: "/admin",
-    component: () => import('./index-Dsuuoj1c.mjs')
+    component: () => import('./index-DhGd2qgq.mjs')
   },
   {
     name: "apprendre",
     path: "/apprendre",
-    component: () => import('./apprendre-DVnjPL1P.mjs')
+    component: () => import('./apprendre-B_Z8yhAw.mjs')
   },
   {
     name: "conjugaison-fle",
     path: "/conjugaison-fle",
-    component: () => import('./conjugaison-fle-VCylbVJ3.mjs')
+    component: () => import('./conjugaison-fle-Dt35WUiY.mjs')
   },
   {
     name: "consulter",
     path: "/consulter",
-    component: () => import('./consulter-CWyqCgXA.mjs')
+    component: () => import('./consulter-V_FsQmmS.mjs')
   },
   {
     name: "defis",
     path: "/defis",
-    component: () => import('./index-7RT6lYDR.mjs')
+    component: () => import('./index-DezXL2Hv.mjs')
   },
   {
     name: "exercices",
     path: "/exercices",
-    component: () => import('./index-CVI_LT5D.mjs')
+    component: () => import('./index-DunKBhTi.mjs')
   },
   {
     name: "exercices-de-conjugaison",
     path: "/exercices-de-conjugaison",
-    component: () => import('./exercices-de-conjugaison-BcYi4zwt.mjs')
+    component: () => import('./exercices-de-conjugaison-gMv9JiU4.mjs')
   },
   {
     name: "mon-compte",
     path: "/mon-compte",
-    component: () => import('./mon-compte-iBL6b7-T.mjs')
+    component: () => import('./mon-compte-CUP4xgwh.mjs')
   },
   {
     name: "my-page",
     path: "/my-page",
     meta: { "middleware": "learner-auth" },
-    component: () => import('./my-page-JMA7n5Y-.mjs')
+    component: () => import('./my-page-442xOoSm.mjs')
   },
   {
     name: "nouveau-defi",
     path: "/nouveau-defi",
-    component: () => import('./nouveau-defi-DQtf5Gnh.mjs')
+    component: () => import('./nouveau-defi-D0KM6mX7.mjs')
   },
   {
     name: "signin",
     path: "/signin",
-    component: () => import('./signin-CUJnGPOx.mjs')
+    component: () => import('./signin-_k-cZ61I.mjs')
   },
   {
     name: "index",
     path: "/",
-    component: () => import('./index-DINzLvcW.mjs')
+    component: () => import('./index-DT5SkMQ2.mjs')
   },
   {
     name: "mode-tense",
     path: "/:mode(indicatif|subjonctif|conditionnel|imperatif|participe)/:temps",
-    component: () => import('./_temps_-DIwtr4NI.mjs')
+    component: () => import('./_temps_-BjGLfMDE.mjs')
   },
   {
     name: "localized-admin-admins",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/admins",
-    component: () => import('./admins-BhYnzN7b.mjs')
+    component: () => import('./admins-B9jbk-p8.mjs')
   },
   {
     name: "localized-admin-caracteres",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/caracteres",
-    component: () => import('./caracteres-Dr8QtA07.mjs')
+    component: () => import('./caracteres-DXpqjb7i.mjs')
   },
   {
     name: "localized-admin-challenges",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/challenges",
-    component: () => import('./challenges-yWgyoj58.mjs')
+    component: () => import('./challenges-DYKaNKnm.mjs')
   },
   {
     name: "localized-admin-characters",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/characters",
-    component: () => import('./characters-BDN6Apzv.mjs')
+    component: () => import('./characters-BchZrRCL.mjs')
   },
   {
     name: "localized-admin-charts",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/charts",
-    component: () => import('./charts-Dk4Hq0F1.mjs')
+    component: () => import('./charts-DG3j4IBH.mjs')
   },
   {
     name: "localized-admin-coaches",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/coaches",
-    component: () => import('./coaches-BctS588V.mjs')
+    component: () => import('./coaches-Cpjc_BcA.mjs')
   },
   {
     name: "localized-admin-contact",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/contact",
-    component: () => import('./contact-B3hjRscf.mjs')
+    component: () => import('./contact-qrZT35E0.mjs')
   },
   {
     name: "localized-admin-errors",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/errors",
-    component: () => import('./errors-D-Dt8878.mjs')
+    component: () => import('./errors-cK-7LeQe.mjs')
   },
   {
     name: "localized-admin-feedbacks",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/feedbacks",
-    component: () => import('./feedbacks-aqfvltfj.mjs')
+    component: () => import('./feedbacks-8CE4JO-0.mjs')
   },
   {
     name: "localized-admin-help-verification",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/help-verification",
-    component: () => import('./help-verification-YMj35AI4.mjs')
+    component: () => import('./help-verification-C_KwjZfY.mjs')
   },
   {
     name: "localized-admin-helps",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/helps",
-    component: () => import('./helps-swANAk_T.mjs')
+    component: () => import('./helps-BGC9fEiP.mjs')
   },
   {
     name: "localized-admin-literary-corpus",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/literary-corpus",
-    component: () => import('./literary-corpus-BVbZUk9l.mjs')
+    component: () => import('./literary-corpus-pcyP8seM.mjs')
   },
   {
     name: "localized-admin-phrases",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/phrases",
-    component: () => import('./phrases-DSAn6hff.mjs')
+    component: () => import('./phrases-DpbYMY9W.mjs')
   },
   {
     name: "localized-admin-shared-summaries",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/shared-summaries",
-    component: () => import('./shared-summaries-BXnUbTT5.mjs')
+    component: () => import('./shared-summaries-BhNVZeRB.mjs')
   },
   {
     name: "localized-admin-tests",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/tests",
-    component: () => import('./tests-DbEikvjU.mjs')
+    component: () => import('./tests-BHCAye1r.mjs')
   },
   {
     name: "localized-admin-users",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/users",
-    component: () => import('./users-Dg8raNhB.mjs')
+    component: () => import('./users-BcbwqPvB.mjs')
   },
   {
     name: "localized-admin-verbes",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/verbes",
-    component: () => import('./verbes-Cl-i40FO.mjs')
+    component: () => import('./verbes-DXt9jypf.mjs')
   },
   {
     name: "localized-modes-mode-temps",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/modes/:mode()/:temps()",
-    component: () => import('./_temps_-DIwtr4NI.mjs')
+    component: () => import('./_temps_-BjGLfMDE.mjs')
   },
   {
     name: "localized-bilan-token",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/bilan/:token()",
-    component: () => import('./_token_-CKW_EhNA.mjs')
+    component: () => import('./_token_-Cdgm7lSZ.mjs')
   },
   {
     name: "localized-defi-code",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/defi/:code()",
-    component: () => import('./_code_-BFCA5i6x.mjs')
+    component: () => import('./_code_-BCF5RQq7.mjs')
   },
   {
     name: "localized-defis-slug",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/defis/:slug()",
-    component: () => import('./_slug_-DL1RHyeE.mjs')
+    component: () => import('./_slug_-Dv6vVXOG.mjs')
   },
   {
     name: "localized-exercices-parcours",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/exercices/:parcours()",
-    component: () => import('./_parcours_-BbPYq9X-.mjs')
+    component: () => import('./_parcours_-gaK5x3Kg.mjs')
   },
   {
     name: "localized-modes-mode",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/modes/:mode()",
-    component: () => import('./index-Cma3w0Eh.mjs')
+    component: () => import('./index-DKZ87Z6A.mjs')
   },
   {
     name: "localized-admin",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin",
-    component: () => import('./index-Dsuuoj1c.mjs')
+    component: () => import('./index-DhGd2qgq.mjs')
   },
   {
     name: "localized-apprendre",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/apprendre",
-    component: () => import('./apprendre-DVnjPL1P.mjs')
+    component: () => import('./apprendre-B_Z8yhAw.mjs')
   },
   {
     name: "localized-conjugaison-fle",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/conjugaison-fle",
-    component: () => import('./conjugaison-fle-VCylbVJ3.mjs')
+    component: () => import('./conjugaison-fle-Dt35WUiY.mjs')
   },
   {
     name: "localized-consulter",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/consulter",
-    component: () => import('./consulter-CWyqCgXA.mjs')
+    component: () => import('./consulter-V_FsQmmS.mjs')
   },
   {
     name: "localized-defis",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/defis",
-    component: () => import('./index-7RT6lYDR.mjs')
+    component: () => import('./index-DezXL2Hv.mjs')
   },
   {
     name: "localized-exercices",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/exercices",
-    component: () => import('./index-CVI_LT5D.mjs')
+    component: () => import('./index-DunKBhTi.mjs')
   },
   {
     name: "localized-exercices-de-conjugaison",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/exercices-de-conjugaison",
-    component: () => import('./exercices-de-conjugaison-BcYi4zwt.mjs')
+    component: () => import('./exercices-de-conjugaison-gMv9JiU4.mjs')
   },
   {
     name: "localized-mon-compte",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/mon-compte",
-    component: () => import('./mon-compte-iBL6b7-T.mjs')
+    component: () => import('./mon-compte-CUP4xgwh.mjs')
   },
   {
     name: "localized-my-page",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/my-page",
     meta: { "middleware": "learner-auth" },
-    component: () => import('./my-page-JMA7n5Y-.mjs')
+    component: () => import('./my-page-442xOoSm.mjs')
   },
   {
     name: "localized-nouveau-defi",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/nouveau-defi",
-    component: () => import('./nouveau-defi-DQtf5Gnh.mjs')
+    component: () => import('./nouveau-defi-D0KM6mX7.mjs')
   },
   {
     name: "localized-signin",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/signin",
-    component: () => import('./signin-CUJnGPOx.mjs')
+    component: () => import('./signin-_k-cZ61I.mjs')
   },
   {
     name: "localized-index",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/",
-    component: () => import('./index-DINzLvcW.mjs')
+    component: () => import('./index-DT5SkMQ2.mjs')
   },
   {
     name: "localized-mode-tense",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/:mode(indicatif|subjonctif|conditionnel|imperatif|participe)/:temps",
-    component: () => import('./_temps_-DIwtr4NI.mjs')
+    component: () => import('./_temps_-BjGLfMDE.mjs')
   }
 ];
 const _wrapInTransition = (props, children) => {
@@ -2394,7 +2535,7 @@ const globalMiddleware = [
   manifest_45route_45rule
 ];
 const namedMiddleware = {
-  "learner-auth": () => import('./learner-auth-CqJYhKWs.mjs')
+  "learner-auth": () => import('./learner-auth-Bygyi4cK.mjs')
 };
 Object.assign(/* @__PURE__ */ Object.create(null), {});
 const pageIslandRoutes = Object.assign(/* @__PURE__ */ Object.create(null), {});
@@ -2672,7 +2813,7 @@ const ServerPlaceholder = defineComponent({
   }
 });
 const layouts = {
-  default: defineAsyncComponent(() => import('./default-CDBBQql0.mjs').then((m) => m.default || m))
+  default: defineAsyncComponent(() => import('./default--SlzXcVA.mjs').then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
 const LayoutLoader = defineComponent({
@@ -3019,7 +3160,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
       return stripLocaleFromPath(route2.path);
     }
     useHead(() => ({
-      titleTemplate: (title) => title ? `${title} · ${ui("Défis de conjugaison")}` : ui("Défis de conjugaison"),
+      titleTemplate: withSiteBrand,
       meta: [
         { name: "theme-color", content: "#344758" },
         { name: "robots", content: pageSeoOverride.value?.robots ?? (privatePath.value ? "noindex, nofollow" : "index, follow") },
@@ -3086,8 +3227,8 @@ const _sfc_main$1 = {
     const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
     const description = _error.message || _error.toString();
     const stack = void 0;
-    const _Error404 = defineAsyncComponent(() => import('./error-404-dASE3DLq.mjs'));
-    const _Error = defineAsyncComponent(() => import('./error-500-BgWSn_z6.mjs'));
+    const _Error404 = defineAsyncComponent(() => import('./error-404-B4sKRvUy.mjs'));
+    const _Error = defineAsyncComponent(() => import('./error-500-Dj7v3BQ6.mjs'));
     const ErrorTemplate = is404 ? _Error404 : _Error;
     return (_ctx, _push, _parent, _attrs) => {
       _push(ssrRenderComponent(unref(ErrorTemplate), mergeProps({ status: unref(status), statusText: unref(statusText), statusCode: unref(status), statusMessage: unref(statusText), description: unref(description), stack: unref(stack) }, _attrs), null, _parent));
@@ -3207,5 +3348,5 @@ const server = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
 	w: defineNuxtRouteMiddleware
 }, Symbol.toStringTag, { value: 'Module' }));
 
-export { useLanguagePreferences as a, useRoute as b, useState as c, useRouter as d, encodeRoutePath as e, useNuxtApp as f, useRuntimeConfig as g, nuxtLinkDefaults as h, useRequestHeaders as i, usePreferenceCookie as j, useRequestFetch as k, useCookie as l, asyncDataDefaults as m, navigateTo as n, createError as o, fetchDefaults as p, usePageSeoOverride as q, resolveRouteObject as r, useSeoMeta as s, defineNuxtRouteMiddleware as t, useHead as u, usePreferencePersistence as v, useRequestURL as w, isUiMessage as x, translateUiMessage as y, server as z };
+export { withSiteBrand as A, server as B, useLanguagePreferences as a, useRoute as b, useState as c, useRouter as d, encodeRoutePath as e, useNuxtApp as f, useRuntimeConfig as g, nuxtLinkDefaults as h, useRequestHeaders as i, usePreferenceCookie as j, useRequestFetch as k, useCookie as l, asyncDataDefaults as m, navigateTo as n, createError as o, publicLearningCopy as p, fetchDefaults as q, resolveRouteObject as r, usePageSeoOverride as s, useSeoMeta as t, useHead as u, defineNuxtRouteMiddleware as v, usePreferencePersistence as w, useRequestURL as x, isUiMessage as y, translateUiMessage as z };
 //# sourceMappingURL=server.mjs.map

@@ -44,5 +44,5 @@ function modeTensePage(mode, tenseSlug) {
 }
 const MODE_TENSE_PATHS = Object.keys(tenseDefinitions).flatMap((mode) => modeTensePages(mode).map((tense) => tense.path));
 
-export { MODE_TENSE_PATHS as M, modeTensePage as a, modeTensePages as m };
+export { MODE_TENSE_PATHS as M, modeTensePages as a, modeTensePage as m };
 //# sourceMappingURL=mode-tense-pages.mjs.map

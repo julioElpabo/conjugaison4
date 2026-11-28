@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { conjugationOpeningReminder } from '../shared/utils/coach-learning-guidance.ts'
 
 const [learn, wizard, questionnaire, classic, chat] = await Promise.all([
   readFile(new URL('../app/pages/apprendre.vue', import.meta.url), 'utf8'),
@@ -40,13 +41,14 @@ test('le chat rappelle la règle du pronom adaptée au mode après la question',
   const welcome = chat.indexOf('await addCoachReaction(eventType, {})', openingStart)
   const mobileHint = chat.indexOf("text: ui('Glisse vers le bas pour voir l’aide.')", welcome)
   const question = chat.indexOf('await askCurrentQuestion()', mobileHint)
-  const reminder = chat.indexOf('const imperative =', question)
+  const reminder = chat.indexOf('const reminder = currentQuestion.value ? conjugationOpeningReminder', question)
 
   assert.ok(welcome >= 0 && welcome < mobileHint)
   assert.ok(mobileHint < question && question < reminder)
   assert.match(chat.slice(question), /eventType === 'introduction' && !isIdentificationExercise\.value[\s\S]*await enqueueCoachBubble/u)
-  assert.match(chat.slice(reminder), /À l'impératif, la personne est indiquée, mais n'écris pas le pronom\./u)
-  assert.match(chat.slice(reminder), /N'oublie pas le pronom !/u)
+  assert.equal(conjugationOpeningReminder({ mode: 'impératif', pronom: 'tu' }), "À l'impératif, la personne est indiquée, mais n'écris pas le pronom.")
+  assert.equal(conjugationOpeningReminder({ mode: 'indicatif', pronom: 'tu' }), "N'oublie pas le pronom !")
+  assert.match(chat.slice(reminder), /if \(reminder\) await enqueueCoachBubble\(\(\) => \(\{ text: ui\(reminder\) \}\)\)/u)
   assert.doesNotMatch(chat, /<label for="chat-answer">/u)
   assert.match(chat, /:aria-label="ui\('Ta réponse'\)"/u)
 })
@@ -64,8 +66,8 @@ test('les questions sont équilibrées par mode et les deux interfaces savent le
 test('le chat littéraire utilise une aide dédiée aux modes', () => {
   assert.match(chat, /const usesIdentificationHelp = computed\(\(\) => helpQuestion\.value\?\.exerciseKind/u)
   assert.match(chat, /literaryIdentificationCoachHelpBlocks/u)
-  assert.match(chat, /:include-automatic-orthography="!usesIdentificationHelp && !usesAllophoneHelp"/u)
-  assert.match(chat, /:enable-automatic-audit="!usesIdentificationHelp && !usesAllophoneHelp"/u)
+  assert.match(chat, /:include-automatic-orthography="!usesIdentificationHelp && !usesAllophoneHelp && !usesAllophoneAdvice"/u)
+  assert.match(chat, /:enable-automatic-audit="!usesIdentificationHelp && !usesAllophoneHelp && !usesAllophoneAdvice"/u)
 })
 
 test('le chat de reconnaissance propose les cinq modes après la citation', () => {

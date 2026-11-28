@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import {
   migrateSuccessMediaFrequency,
   SUCCESS_MEDIA_FREQUENCY_MIGRATION_KEY,
+  migrateFeedbackMediaFrequency,
+  FEEDBACK_MEDIA_FREQUENCY_MIGRATION_KEY,
 } from '../scripts/migrate-success-media-frequency.mjs'
 
 function connectionAlreadyApplied(applied) {
@@ -38,4 +40,17 @@ test('ne réapplique pas la synchronisation déjà enregistrée', async () => {
   const connection = connectionAlreadyApplied(true)
   assert.deepEqual(await migrateSuccessMediaFrequency(connection), { applied: false, updatedRuleCount: 0 })
   assert.equal(connection.calls.some(call => /UPDATE coach_character_reaction_rules/u.test(call.sql)), false)
+})
+
+test('renforce une seule fois les GIFs des réponses et du bilan au démarrage', async () => {
+  const connection = connectionAlreadyApplied(false)
+  assert.deepEqual(await migrateFeedbackMediaFrequency(connection), { applied: true, updatedRuleCount: 7 })
+  const update = connection.calls.find(call => /UPDATE coach_character_reaction_rules/u.test(call.sql))
+  assert.match(update.sql, /animation_probability=1/u)
+  assert.match(update.sql, /CASE WHEN event_type='incorrect' THEN 1 ELSE 0 END/u)
+  assert.match(update.sql, /'correct','correct-alternative','incorrect','finish'/u)
+  assert.ok(connection.calls.some(call => call.params.includes(FEEDBACK_MEDIA_FREQUENCY_MIGRATION_KEY)))
+  const alreadyApplied = connectionAlreadyApplied(true)
+  assert.deepEqual(await migrateFeedbackMediaFrequency(alreadyApplied), { applied: false, updatedRuleCount: 0 })
+  assert.equal(alreadyApplied.calls.some(call => /UPDATE coach_character_reaction_rules/u.test(call.sql)), false)
 })

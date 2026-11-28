@@ -59,11 +59,20 @@ function uniformChoice<T>(items: T[], random: () => number): T | undefined {
   return items[Math.min(items.length - 1, Math.floor(random() * items.length))]
 }
 
+export function coachMediaEvent(eventType: CoachEvent): CoachEvent {
+  if (['correct-alternative', 'streak', 'finish'].includes(eventType)) return 'correct'
+  if (['cod-before', 'cod-after', 'coi'].includes(eventType)) return 'incorrect'
+  return eventType
+}
+
+/** La fin de l’exercice a sa propre pause ; les séries partagent celle des réussites. */
+export function coachMediaCooldownKey(eventType: CoachEvent): CoachEvent {
+  return eventType === 'finish' ? 'finish' : coachMediaEvent(eventType)
+}
+
 export function coachMediaRule(coach: CoachProfile, eventType: CoachEvent) {
   return coach.rules.find(item => item.eventType === eventType)
-    ?? (eventType === 'correct-alternative' || eventType === 'streak'
-      ? coach.rules.find(item => item.eventType === 'correct')
-      : undefined)
+    ?? coach.rules.find(item => item.eventType === coachMediaEvent(eventType))
 }
 
 export function createCoachReaction(
@@ -88,7 +97,7 @@ export function createCoachReaction(
   const rule = coachMediaRule(coach, eventType)
   if (!options.mediaAllowed || !rule) return result
 
-  const mediaEvent = eventType === 'correct-alternative' || eventType === 'streak' ? 'correct' : eventType
+  const mediaEvent = coachMediaEvent(eventType)
   const exactAssignments = coach.assignments.filter(item => item.isActive && item.eventType === eventType)
   const assignments = exactAssignments.length
     ? exactAssignments

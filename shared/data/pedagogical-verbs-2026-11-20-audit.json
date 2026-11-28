@@ -1,0 +1,1381 @@
+{
+  "batchId": "pedagogical-verbs-2026-11-20",
+  "date": "2026-11-20",
+  "payloadSha256": "f5ed7202e3884e2cf00742abc28b5a2ac07cc2358ab907568a486b5626bf7ba9",
+  "baseVerbs": 100,
+  "finiteSlots": 9600,
+  "complementCount": 352,
+  "morphalouComparedSlots": 4700,
+  "morphalouSource": "https://repository.ortolang.fr/api/content/morphalou/4/Morphalou3.1_formatCSV_toutEnUn.zip",
+  "morphalouLicense": "LGPL-LR",
+  "homographs": [
+    {
+      "infinitive": "repartir",
+      "tenseId": 1,
+      "personId": 4,
+      "officialForms": [
+        "repars"
+      ],
+      "morphalouForms": [
+        "repartis"
+      ],
+      "corroboration": "https://www.larousse.fr/conjugaison/francais/repartir/10111"
+    },
+    {
+      "infinitive": "repartir",
+      "tenseId": 2,
+      "personId": 4,
+      "officialForms": [
+        "repartais"
+      ],
+      "morphalouForms": [
+        "repartissais"
+      ],
+      "corroboration": "https://www.larousse.fr/conjugaison/francais/repartir/10111"
+    },
+    {
+      "infinitive": "repartir",
+      "tenseId": 10,
+      "personId": 4,
+      "officialForms": [
+        "reparte"
+      ],
+      "morphalouForms": [
+        "repartisse"
+      ],
+      "corroboration": "https://www.larousse.fr/conjugaison/francais/repartir/10111"
+    },
+    {
+      "infinitive": "ressortir",
+      "tenseId": 1,
+      "personId": 4,
+      "officialForms": [
+        "ressors"
+      ],
+      "morphalouForms": [
+        "ressortis"
+      ],
+      "corroboration": "https://www.larousse.fr/conjugaison/francais/ressortir/8045"
+    }
+  ],
+  "officialOnlyVariants": [
+    {
+      "infinitive": "accéder",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "accéderais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9A0222"
+    },
+    {
+      "infinitive": "coopérer",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "coopérerais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9C4137"
+    },
+    {
+      "infinitive": "décéder",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "décéderais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9D0378"
+    },
+    {
+      "infinitive": "désespérer",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "désespérerais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9D1865"
+    },
+    {
+      "infinitive": "interpréter",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "interpréterais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9I1760"
+    },
+    {
+      "infinitive": "obséder",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "obséderais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9O0071"
+    },
+    {
+      "infinitive": "pénétrer",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "pénétrerais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9P1341"
+    },
+    {
+      "infinitive": "régner",
+      "tenseId": 14,
+      "personId": 4,
+      "form": "régnerais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9R1350"
+    },
+    {
+      "infinitive": "repartir",
+      "tenseId": 1,
+      "personId": 4,
+      "form": "repars",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9R1824"
+    },
+    {
+      "infinitive": "repartir",
+      "tenseId": 2,
+      "personId": 4,
+      "form": "repartais",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9R1824"
+    },
+    {
+      "infinitive": "repartir",
+      "tenseId": 10,
+      "personId": 4,
+      "form": "reparte",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9R1824"
+    },
+    {
+      "infinitive": "ressortir",
+      "tenseId": 1,
+      "personId": 4,
+      "form": "ressors",
+      "source": "https://www.dictionnaire-academie.fr/conjuguer/A9R2130"
+    }
+  ],
+  "scopedAuxiliaryForms": [
+    {
+      "infinitive": "accoucher",
+      "tenseId": 5,
+      "personId": 4,
+      "retained": [
+        "ai accouché"
+      ],
+      "otherOfficialForms": [
+        "suis accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 5,
+      "personId": 5,
+      "retained": [
+        "as accouché"
+      ],
+      "otherOfficialForms": [
+        "es accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 5,
+      "personId": 6,
+      "retained": [
+        "a accouché"
+      ],
+      "otherOfficialForms": [
+        "est accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 5,
+      "personId": 7,
+      "retained": [
+        "avons accouché"
+      ],
+      "otherOfficialForms": [
+        "sommes accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 5,
+      "personId": 8,
+      "retained": [
+        "avez accouché"
+      ],
+      "otherOfficialForms": [
+        "êtes accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 5,
+      "personId": 9,
+      "retained": [
+        "ont accouché"
+      ],
+      "otherOfficialForms": [
+        "sont accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 7,
+      "personId": 4,
+      "retained": [
+        "avais accouché"
+      ],
+      "otherOfficialForms": [
+        "étais accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 7,
+      "personId": 5,
+      "retained": [
+        "avais accouché"
+      ],
+      "otherOfficialForms": [
+        "étais accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 7,
+      "personId": 6,
+      "retained": [
+        "avait accouché"
+      ],
+      "otherOfficialForms": [
+        "était accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 7,
+      "personId": 7,
+      "retained": [
+        "avions accouché"
+      ],
+      "otherOfficialForms": [
+        "étions accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 7,
+      "personId": 8,
+      "retained": [
+        "aviez accouché"
+      ],
+      "otherOfficialForms": [
+        "étiez accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 7,
+      "personId": 9,
+      "retained": [
+        "avaient accouché"
+      ],
+      "otherOfficialForms": [
+        "étaient accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 8,
+      "personId": 4,
+      "retained": [
+        "eus accouché"
+      ],
+      "otherOfficialForms": [
+        "fus accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 8,
+      "personId": 5,
+      "retained": [
+        "eus accouché"
+      ],
+      "otherOfficialForms": [
+        "fus accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 8,
+      "personId": 6,
+      "retained": [
+        "eut accouché"
+      ],
+      "otherOfficialForms": [
+        "fut accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 8,
+      "personId": 7,
+      "retained": [
+        "eûmes accouché"
+      ],
+      "otherOfficialForms": [
+        "fûmes accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 8,
+      "personId": 8,
+      "retained": [
+        "eûtes accouché"
+      ],
+      "otherOfficialForms": [
+        "fûtes accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 8,
+      "personId": 9,
+      "retained": [
+        "eurent accouché"
+      ],
+      "otherOfficialForms": [
+        "furent accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 6,
+      "personId": 4,
+      "retained": [
+        "aurai accouché"
+      ],
+      "otherOfficialForms": [
+        "serai accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 6,
+      "personId": 5,
+      "retained": [
+        "auras accouché"
+      ],
+      "otherOfficialForms": [
+        "seras accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 6,
+      "personId": 6,
+      "retained": [
+        "aura accouché"
+      ],
+      "otherOfficialForms": [
+        "sera accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 6,
+      "personId": 7,
+      "retained": [
+        "aurons accouché"
+      ],
+      "otherOfficialForms": [
+        "serons accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 6,
+      "personId": 8,
+      "retained": [
+        "aurez accouché"
+      ],
+      "otherOfficialForms": [
+        "serez accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 6,
+      "personId": 9,
+      "retained": [
+        "auront accouché"
+      ],
+      "otherOfficialForms": [
+        "seront accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 15,
+      "personId": 4,
+      "retained": [
+        "aurais accouché"
+      ],
+      "otherOfficialForms": [
+        "serais accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 15,
+      "personId": 5,
+      "retained": [
+        "aurais accouché"
+      ],
+      "otherOfficialForms": [
+        "serais accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 15,
+      "personId": 6,
+      "retained": [
+        "aurait accouché"
+      ],
+      "otherOfficialForms": [
+        "serait accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 15,
+      "personId": 7,
+      "retained": [
+        "aurions accouché"
+      ],
+      "otherOfficialForms": [
+        "serions accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 15,
+      "personId": 8,
+      "retained": [
+        "auriez accouché"
+      ],
+      "otherOfficialForms": [
+        "seriez accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 15,
+      "personId": 9,
+      "retained": [
+        "auraient accouché"
+      ],
+      "otherOfficialForms": [
+        "seraient accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 11,
+      "personId": 4,
+      "retained": [
+        "aie accouché"
+      ],
+      "otherOfficialForms": [
+        "sois accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 11,
+      "personId": 5,
+      "retained": [
+        "aies accouché"
+      ],
+      "otherOfficialForms": [
+        "sois accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 11,
+      "personId": 6,
+      "retained": [
+        "ait accouché"
+      ],
+      "otherOfficialForms": [
+        "soit accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 11,
+      "personId": 7,
+      "retained": [
+        "ayons accouché"
+      ],
+      "otherOfficialForms": [
+        "soyons accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 11,
+      "personId": 8,
+      "retained": [
+        "ayez accouché"
+      ],
+      "otherOfficialForms": [
+        "soyez accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 11,
+      "personId": 9,
+      "retained": [
+        "aient accouché"
+      ],
+      "otherOfficialForms": [
+        "soient accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 17,
+      "personId": 4,
+      "retained": [
+        "eusse accouché"
+      ],
+      "otherOfficialForms": [
+        "fusse accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 17,
+      "personId": 5,
+      "retained": [
+        "eusses accouché"
+      ],
+      "otherOfficialForms": [
+        "fusses accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 17,
+      "personId": 6,
+      "retained": [
+        "eût accouché"
+      ],
+      "otherOfficialForms": [
+        "fût accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 17,
+      "personId": 7,
+      "retained": [
+        "eussions accouché"
+      ],
+      "otherOfficialForms": [
+        "fussions accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 17,
+      "personId": 8,
+      "retained": [
+        "eussiez accouché"
+      ],
+      "otherOfficialForms": [
+        "fussiez accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 17,
+      "personId": 9,
+      "retained": [
+        "eussent accouché"
+      ],
+      "otherOfficialForms": [
+        "fussent accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 18,
+      "personId": 5,
+      "retained": [
+        "aie accouché"
+      ],
+      "otherOfficialForms": [
+        "sois accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 18,
+      "personId": 7,
+      "retained": [
+        "ayons accouché"
+      ],
+      "otherOfficialForms": [
+        "soyons accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 18,
+      "personId": 8,
+      "retained": [
+        "ayez accouché"
+      ],
+      "otherOfficialForms": [
+        "soyez accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 19,
+      "personId": 4,
+      "retained": [
+        "eusse accouché"
+      ],
+      "otherOfficialForms": [
+        "fusse accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 19,
+      "personId": 5,
+      "retained": [
+        "eusses accouché"
+      ],
+      "otherOfficialForms": [
+        "fusses accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 19,
+      "personId": 6,
+      "retained": [
+        "eût accouché"
+      ],
+      "otherOfficialForms": [
+        "fût accouché"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 19,
+      "personId": 7,
+      "retained": [
+        "eussions accouché"
+      ],
+      "otherOfficialForms": [
+        "fussions accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 19,
+      "personId": 8,
+      "retained": [
+        "eussiez accouché"
+      ],
+      "otherOfficialForms": [
+        "fussiez accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "accoucher",
+      "tenseId": 19,
+      "personId": 9,
+      "retained": [
+        "eussent accouché"
+      ],
+      "otherOfficialForms": [
+        "fussent accouchés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 5,
+      "personId": 4,
+      "retained": [
+        "ai empiré"
+      ],
+      "otherOfficialForms": [
+        "suis empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 5,
+      "personId": 5,
+      "retained": [
+        "as empiré"
+      ],
+      "otherOfficialForms": [
+        "es empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 5,
+      "personId": 6,
+      "retained": [
+        "a empiré"
+      ],
+      "otherOfficialForms": [
+        "est empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 5,
+      "personId": 7,
+      "retained": [
+        "avons empiré"
+      ],
+      "otherOfficialForms": [
+        "sommes empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 5,
+      "personId": 8,
+      "retained": [
+        "avez empiré"
+      ],
+      "otherOfficialForms": [
+        "êtes empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 5,
+      "personId": 9,
+      "retained": [
+        "ont empiré"
+      ],
+      "otherOfficialForms": [
+        "sont empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 7,
+      "personId": 4,
+      "retained": [
+        "avais empiré"
+      ],
+      "otherOfficialForms": [
+        "étais empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 7,
+      "personId": 5,
+      "retained": [
+        "avais empiré"
+      ],
+      "otherOfficialForms": [
+        "étais empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 7,
+      "personId": 6,
+      "retained": [
+        "avait empiré"
+      ],
+      "otherOfficialForms": [
+        "était empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 7,
+      "personId": 7,
+      "retained": [
+        "avions empiré"
+      ],
+      "otherOfficialForms": [
+        "étions empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 7,
+      "personId": 8,
+      "retained": [
+        "aviez empiré"
+      ],
+      "otherOfficialForms": [
+        "étiez empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 7,
+      "personId": 9,
+      "retained": [
+        "avaient empiré"
+      ],
+      "otherOfficialForms": [
+        "étaient empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 8,
+      "personId": 4,
+      "retained": [
+        "eus empiré"
+      ],
+      "otherOfficialForms": [
+        "fus empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 8,
+      "personId": 5,
+      "retained": [
+        "eus empiré"
+      ],
+      "otherOfficialForms": [
+        "fus empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 8,
+      "personId": 6,
+      "retained": [
+        "eut empiré"
+      ],
+      "otherOfficialForms": [
+        "fut empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 8,
+      "personId": 7,
+      "retained": [
+        "eûmes empiré"
+      ],
+      "otherOfficialForms": [
+        "fûmes empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 8,
+      "personId": 8,
+      "retained": [
+        "eûtes empiré"
+      ],
+      "otherOfficialForms": [
+        "fûtes empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 8,
+      "personId": 9,
+      "retained": [
+        "eurent empiré"
+      ],
+      "otherOfficialForms": [
+        "furent empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 6,
+      "personId": 4,
+      "retained": [
+        "aurai empiré"
+      ],
+      "otherOfficialForms": [
+        "serai empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 6,
+      "personId": 5,
+      "retained": [
+        "auras empiré"
+      ],
+      "otherOfficialForms": [
+        "seras empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 6,
+      "personId": 6,
+      "retained": [
+        "aura empiré"
+      ],
+      "otherOfficialForms": [
+        "sera empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 6,
+      "personId": 7,
+      "retained": [
+        "aurons empiré"
+      ],
+      "otherOfficialForms": [
+        "serons empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 6,
+      "personId": 8,
+      "retained": [
+        "aurez empiré"
+      ],
+      "otherOfficialForms": [
+        "serez empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 6,
+      "personId": 9,
+      "retained": [
+        "auront empiré"
+      ],
+      "otherOfficialForms": [
+        "seront empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 15,
+      "personId": 4,
+      "retained": [
+        "aurais empiré"
+      ],
+      "otherOfficialForms": [
+        "serais empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 15,
+      "personId": 5,
+      "retained": [
+        "aurais empiré"
+      ],
+      "otherOfficialForms": [
+        "serais empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 15,
+      "personId": 6,
+      "retained": [
+        "aurait empiré"
+      ],
+      "otherOfficialForms": [
+        "serait empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 15,
+      "personId": 7,
+      "retained": [
+        "aurions empiré"
+      ],
+      "otherOfficialForms": [
+        "serions empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 15,
+      "personId": 8,
+      "retained": [
+        "auriez empiré"
+      ],
+      "otherOfficialForms": [
+        "seriez empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 15,
+      "personId": 9,
+      "retained": [
+        "auraient empiré"
+      ],
+      "otherOfficialForms": [
+        "seraient empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 11,
+      "personId": 4,
+      "retained": [
+        "aie empiré"
+      ],
+      "otherOfficialForms": [
+        "sois empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 11,
+      "personId": 5,
+      "retained": [
+        "aies empiré"
+      ],
+      "otherOfficialForms": [
+        "sois empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 11,
+      "personId": 6,
+      "retained": [
+        "ait empiré"
+      ],
+      "otherOfficialForms": [
+        "soit empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 11,
+      "personId": 7,
+      "retained": [
+        "ayons empiré"
+      ],
+      "otherOfficialForms": [
+        "soyons empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 11,
+      "personId": 8,
+      "retained": [
+        "ayez empiré"
+      ],
+      "otherOfficialForms": [
+        "soyez empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 11,
+      "personId": 9,
+      "retained": [
+        "aient empiré"
+      ],
+      "otherOfficialForms": [
+        "soient empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 17,
+      "personId": 4,
+      "retained": [
+        "eusse empiré"
+      ],
+      "otherOfficialForms": [
+        "fusse empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 17,
+      "personId": 5,
+      "retained": [
+        "eusses empiré"
+      ],
+      "otherOfficialForms": [
+        "fusses empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 17,
+      "personId": 6,
+      "retained": [
+        "eût empiré"
+      ],
+      "otherOfficialForms": [
+        "fût empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 17,
+      "personId": 7,
+      "retained": [
+        "eussions empiré"
+      ],
+      "otherOfficialForms": [
+        "fussions empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 17,
+      "personId": 8,
+      "retained": [
+        "eussiez empiré"
+      ],
+      "otherOfficialForms": [
+        "fussiez empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 17,
+      "personId": 9,
+      "retained": [
+        "eussent empiré"
+      ],
+      "otherOfficialForms": [
+        "fussent empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 18,
+      "personId": 5,
+      "retained": [
+        "aie empiré"
+      ],
+      "otherOfficialForms": [
+        "sois empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 18,
+      "personId": 7,
+      "retained": [
+        "ayons empiré"
+      ],
+      "otherOfficialForms": [
+        "soyons empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 18,
+      "personId": 8,
+      "retained": [
+        "ayez empiré"
+      ],
+      "otherOfficialForms": [
+        "soyez empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 19,
+      "personId": 4,
+      "retained": [
+        "eusse empiré"
+      ],
+      "otherOfficialForms": [
+        "fusse empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 19,
+      "personId": 5,
+      "retained": [
+        "eusses empiré"
+      ],
+      "otherOfficialForms": [
+        "fusses empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 19,
+      "personId": 6,
+      "retained": [
+        "eût empiré"
+      ],
+      "otherOfficialForms": [
+        "fût empiré"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 19,
+      "personId": 7,
+      "retained": [
+        "eussions empiré"
+      ],
+      "otherOfficialForms": [
+        "fussions empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 19,
+      "personId": 8,
+      "retained": [
+        "eussiez empiré"
+      ],
+      "otherOfficialForms": [
+        "fussiez empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    },
+    {
+      "infinitive": "empirer",
+      "tenseId": 19,
+      "personId": 9,
+      "retained": [
+        "eussent empiré"
+      ],
+      "otherOfficialForms": [
+        "fussent empirés"
+      ],
+      "reason": "Sens pédagogique courant exprimant l’action avec avoir ; les formes d’état avec être ne sont pas mélangées à ce modèle."
+    }
+  ],
+  "errors": [],
+  "editorialNotes": [
+    "Définitions originales et niveaux CECRL estimatifs du projet.",
+    "Les compléments de lieu ou de durée ne sont pas étiquetés comme objets.",
+    "Attribuer, confier et destiner conservent leurs deux arguments après le verbe ; aucune antéposition artificielle.",
+    "Repartir est le sens de déplacement de l’article A9R1824, avec être ; ressortir est le troisième groupe, non le sens juridique du deuxième groupe.",
+    "Accoucher et empirer utilisent le modèle courant de l’action avec avoir ; les variantes officielles d’état avec être restent documentées dans cet audit."
+  ]
+}

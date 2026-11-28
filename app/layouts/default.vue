@@ -575,7 +575,10 @@ const activeSection = computed(() => {
       <div v-if="falcConfirmationOpen" class="falc-confirmation" @click.self="closeFalcConfirmation">
         <section role="dialog" aria-modal="true" aria-labelledby="falc-confirmation-title" aria-describedby="falc-confirmation-description">
           <h2 id="falc-confirmation-title">{{ ui('Mode FALC') }}</h2>
-          <p id="falc-confirmation-description">{{ ui('Le mode FALC affiche seulement l’essentiel. Les mots et les étapes sont plus simples.') }}</p>
+          <p id="falc-confirmation-description">
+            <strong>{{ ui('Facile à lire et à comprendre') }}</strong><br>
+            {{ ui('Le mode FALC affiche seulement l’essentiel. Les mots et les étapes sont plus simples.') }}
+          </p>
           <div class="falc-confirmation__actions">
             <button ref="falcCancelButton" type="button" class="falc-confirmation__cancel" @click="closeFalcConfirmation">← {{ ui('Pas maintenant') }}</button>
             <button type="button" class="falc-confirmation__confirm" @click="setFalcMode(true)">{{ ui('Mode FALC') }} →</button>

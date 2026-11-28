@@ -1,0 +1,3103 @@
+{
+  "829": {
+    "currentQuestion": {
+      "id": "p-1580-48118",
+      "verbeId": 43,
+      "tenseId": 4,
+      "personId": 9,
+      "titre": "peler",
+      "instruction": "Conjugue le verbe à la voix passive.",
+      "consigne": "Les fruits … par quelqu’un | peler | passé simple (indicatif)",
+      "reponses": [
+        "furent pelés",
+        "furent pelés par quelqu’un",
+        "les fruits furent pelés",
+        "les fruits furent pelés par quelqu’un",
+        "Les fruits furent pelés par quelqu’un."
+      ],
+      "reponsesPourCorrige": [
+        "Les fruits furent pelés par quelqu’un."
+      ],
+      "infinitif": "peler",
+      "pronom": "les fruits",
+      "temps": "passé simple",
+      "mode": "indicatif",
+      "tenseCode": "simple-past",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "voice": "passive",
+      "passiveSubject": "les fruits",
+      "passiveAgent": "par quelqu’un",
+      "conjugaison1": "furent pelés",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "complement": "par quelqu’un",
+      "complementPosition": "after",
+      "saisiePrefixe": "Les fruits"
+    },
+    "currentVerb": {
+      "id": 43,
+      "infinitif": "peler",
+      "meaning": "Enlever la peau d’un fruit, d’un légume ou d’une autre chose.",
+      "participePresent": "pelant",
+      "participePasse": "pelé",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 1,
+      "familleConjugaison": "eler-eter",
+      "terminaison": "er",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 3,
+      "niveauCecrl": "A2",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "peler",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "7H",
+        "8H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "action-processus"
+      ],
+      "pronominalisable": true,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "un fruit",
+        "before": "le fruit"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 4,
+      "modeId": 2,
+      "code": "simple-past",
+      "name": "passé simple",
+      "isCompound": false,
+      "selected": true,
+      "example": "Il mangea une soupe.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "831": {
+    "currentQuestion": {
+      "id": "c-22562",
+      "verbeId": 2,
+      "tenseId": 4,
+      "personId": 7,
+      "titre": "aller",
+      "consigne": "nous | aller | passé simple (indicatif)",
+      "reponses": [
+        "nous allâmes"
+      ],
+      "reponsesPourCorrige": [
+        "nous allâmes"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "nous irions"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous fussions allés",
+            "nous fussions allés",
+            "que nous fussions allées",
+            "nous fussions allées"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous allassions",
+            "nous allassions"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous soyons allés",
+            "nous soyons allés",
+            "que nous soyons allées",
+            "nous soyons allées"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous allions",
+            "nous allions"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "nous serons allés",
+            "nous serons allées"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "nous irons"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "nous fûmes allés",
+            "nous fûmes allées"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "nous étions allés",
+            "nous étions allées"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "nous allions"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "nous sommes allés",
+            "nous sommes allées"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "nous allons"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "nous serions allés",
+            "nous serions allées"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "nous fussions allés",
+            "nous fussions allées"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "impératif",
+          "answers": [
+            "allons !",
+            "nous allons"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "impératif",
+          "answers": [
+            "soyons allés !",
+            "nous soyons allés",
+            "soyons allées !",
+            "nous soyons allées"
+          ]
+        }
+      ],
+      "infinitif": "aller",
+      "pronom": "nous",
+      "temps": "passé simple",
+      "mode": "indicatif",
+      "tenseCode": "simple-past",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "pastParticiple": "allé",
+      "voice": "active",
+      "conjugaison1": "allâmes",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "allâmes",
+      "radicalReference": {
+        "kind": "past-simple-il",
+        "label": "il au passé simple",
+        "form": "alla",
+        "removableEnding": "a",
+        "radical": "all",
+        "targetEnding": "âmes",
+        "referenceMode": "indicatif",
+        "referenceTense": "passé simple",
+        "referenceSubject": "il",
+        "strategy": "remove-ending",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "allai",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "allas",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "alla",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "allâmes",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "allâtes",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "allèrent",
+            "personId": 9
+          }
+        ]
+      },
+      "saisiePrefixe": "nous"
+    },
+    "currentVerb": {
+      "id": 2,
+      "infinitif": "aller",
+      "meaning": "Se déplacer vers un lieu.",
+      "participePresent": "allant",
+      "participePasse": "allé",
+      "auxiliaire": "être",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "irregulier",
+      "terminaison": "er",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "aller",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "5P",
+        "6P",
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [
+        "CIF1",
+        "CIF2"
+      ],
+      "categoriesSemantiques": [
+        "mouvement"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": null,
+      "complementFunctions": [],
+      "anteposableComplementFunctions": []
+    },
+    "currentTense": {
+      "id": 4,
+      "modeId": 2,
+      "code": "simple-past",
+      "name": "passé simple",
+      "isCompound": false,
+      "selected": true,
+      "example": "Tu mangeas des pâtes.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "832": {
+    "currentQuestion": {
+      "id": "c-1146",
+      "verbeId": 1,
+      "tenseId": 5,
+      "personId": 7,
+      "titre": "être",
+      "consigne": "nous | être | passé composé (indicatif)",
+      "reponses": [
+        "nous avons été"
+      ],
+      "reponsesPourCorrige": [
+        "nous avons été"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "nous sommes"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "nous étions"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "nous serons"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "nous fûmes"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "nous aurons été"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "nous avions été"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "nous eûmes été"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "impératif",
+          "answers": [
+            "soyons !",
+            "nous soyons"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous soyons",
+            "nous soyons"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous ayons été",
+            "nous ayons été"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "nous serions"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "nous aurions été"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "impératif",
+          "answers": [
+            "ayons été !",
+            "nous ayons été"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous fussions",
+            "nous fussions"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous eussions été",
+            "nous eussions été"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "nous eussions été"
+          ]
+        }
+      ],
+      "infinitif": "être",
+      "pronom": "nous",
+      "temps": "passé composé",
+      "mode": "indicatif",
+      "tenseCode": "compound-past",
+      "modeCode": "indicative",
+      "isCompound": true,
+      "pastParticiple": "été",
+      "voice": "active",
+      "conjugaison1": "avons été",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "avons été",
+      "saisiePrefixe": "nous"
+    },
+    "currentVerb": {
+      "id": 1,
+      "infinitif": "être",
+      "meaning": "Exister ou avoir une qualité ou un état.",
+      "participePresent": "étant",
+      "participePasse": "été",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "dre-tre",
+      "terminaison": "re",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "être",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "5P",
+        "6P",
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [
+        "CIF1",
+        "CIF2"
+      ],
+      "categoriesSemantiques": [
+        "etat-existence"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": null,
+      "complementFunctions": [],
+      "anteposableComplementFunctions": []
+    },
+    "currentTense": {
+      "id": 5,
+      "modeId": 2,
+      "code": "compound-past",
+      "name": "passé composé",
+      "isCompound": true,
+      "selected": true,
+      "example": "Il a mangé trois fraises.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "839": {
+    "currentQuestion": {
+      "id": "c-5887",
+      "verbeId": 58,
+      "tenseId": 1,
+      "personId": 8,
+      "titre": "mettre",
+      "consigne": "vous | mettre | présent (indicatif)",
+      "reponses": [
+        "vous mettez"
+      ],
+      "reponsesPourCorrige": [
+        "vous mettez"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "vous mettiez"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "vous mettrez"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "vous mîtes"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "vous avez mis"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "vous aurez mis"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "vous aviez mis"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "vous eûtes mis"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "impératif",
+          "answers": [
+            "mettez !",
+            "vous mettez"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que vous mettiez",
+            "vous mettiez"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que vous ayez mis",
+            "vous ayez mis"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "vous mettriez"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "vous auriez mis"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "impératif",
+          "answers": [
+            "ayez mis !",
+            "vous ayez mis"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que vous missiez",
+            "vous missiez"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que vous eussiez mis",
+            "vous eussiez mis"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "vous eussiez mis"
+          ]
+        }
+      ],
+      "infinitif": "mettre",
+      "pronom": "vous",
+      "temps": "présent",
+      "mode": "indicatif",
+      "tenseCode": "present",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "pastParticiple": "mis",
+      "voice": "active",
+      "conjugaison1": "mettez",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "mettons",
+      "radicalReference": {
+        "kind": "present-nous",
+        "label": "nous au présent",
+        "form": "mettons",
+        "removableEnding": "ons",
+        "radical": "mett",
+        "targetEnding": "ez",
+        "referenceMode": "indicatif",
+        "referenceTense": "présent",
+        "referenceSubject": "nous",
+        "strategy": "remove-ending",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "mets",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "mets",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "met",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "mettons",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "mettez",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "mettent",
+            "personId": 9
+          }
+        ]
+      },
+      "saisiePrefixe": "vous"
+    },
+    "currentVerb": {
+      "id": 58,
+      "infinitif": "mettre",
+      "meaning": "Placer une personne ou une chose quelque part.",
+      "participePresent": "mettant",
+      "participePasse": "mis",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "mettre-battre",
+      "terminaison": "re",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "mettre",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "6P",
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "manipulation"
+      ],
+      "pronominalisable": true,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "une veste",
+        "before": "la veste"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 1,
+      "modeId": 2,
+      "code": "present",
+      "name": "présent",
+      "isCompound": false,
+      "selected": true,
+      "example": "Il mange son goûter.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "855": {
+    "currentQuestion": {
+      "id": "c-5071",
+      "verbeId": 37,
+      "tenseId": 4,
+      "personId": 6,
+      "titre": "fuir",
+      "consigne": "elle … un problème | fuir | passé simple (indicatif)",
+      "reponses": [
+        "elle fuit",
+        "elle fuit un problème"
+      ],
+      "reponsesPourCorrige": [
+        "elle fuit un problème"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "elle fuit"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "elle fuyait"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "elle fuira"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "elle a fui"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elle aura fui"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "elle avait fui"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elle eut fui"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle fuie",
+            "elle fuie"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle ait fui",
+            "elle ait fui"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "elle fuirait"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "elle aurait fui"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle fuît",
+            "elle fuît"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle eût fui",
+            "elle eût fui"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "elle eût fui"
+          ]
+        }
+      ],
+      "infinitif": "fuir",
+      "pronom": "elle",
+      "temps": "passé simple",
+      "mode": "indicatif",
+      "tenseCode": "simple-past",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "pastParticiple": "fui",
+      "voice": "active",
+      "conjugaison1": "fuit",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "fuîmes",
+      "radicalReference": {
+        "kind": "past-simple-il",
+        "label": "il au passé simple",
+        "form": "fuit",
+        "removableEnding": "it",
+        "radical": "fu",
+        "targetEnding": "it",
+        "referenceMode": "indicatif",
+        "referenceTense": "passé simple",
+        "referenceSubject": "il",
+        "strategy": "remove-ending",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "fuis",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "fuis",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "fuit",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "fuîmes",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "fuîtes",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "fuirent",
+            "personId": 9
+          }
+        ]
+      },
+      "complement": "un problème",
+      "complementPosition": "after",
+      "complementFunction": "cod",
+      "saisiePrefixe": "elle"
+    },
+    "currentVerb": {
+      "id": 37,
+      "infinitif": "fuir",
+      "meaning": "Partir rapidement pour éviter un danger ou une personne.",
+      "participePresent": "fuyant",
+      "participePasse": "fui",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "troisieme-ir",
+      "terminaison": "ir",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A2",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "fuir",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "8H",
+        "11H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "mouvement"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "un problème",
+        "before": "le problème"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 4,
+      "modeId": 2,
+      "code": "simple-past",
+      "name": "passé simple",
+      "isCompound": false,
+      "selected": true,
+      "example": "Je mangeai un sandwich.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "879": {
+    "currentQuestion": {
+      "id": "n-49-21",
+      "verbeId": 49,
+      "tenseId": 21,
+      "personId": null,
+      "titre": "Finir",
+      "consigne": "Le participe passé de Finir",
+      "reponses": [
+        "Fini"
+      ],
+      "reponsesPourCorrige": [
+        "Fini"
+      ],
+      "infinitif": "finir",
+      "temps": "passé",
+      "mode": "participe",
+      "tenseCode": "past",
+      "modeCode": "participle",
+      "isCompound": true,
+      "conjugaison1": "Fini",
+      "conjugaison2": "",
+      "conjugaison3": ""
+    },
+    "currentVerb": {
+      "id": 49,
+      "infinitif": "finir",
+      "meaning": "Arriver à la fin d’une action.",
+      "participePresent": "finissant",
+      "participePasse": "fini",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 2,
+      "familleConjugaison": "ir-issant",
+      "terminaison": "ir",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 1,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "finir",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "5P",
+        "6P",
+        "7H",
+        "8H",
+        "10H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "action-processus"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "un travail",
+        "before": "le travail"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 21,
+      "modeId": 6,
+      "code": "past",
+      "name": "passé",
+      "isCompound": true,
+      "selected": false,
+      "example": "Ayant mangé un sandwich.",
+      "mode": {
+        "id": 6,
+        "code": "participle",
+        "name": "participe",
+        "order": 60
+      }
+    }
+  },
+  "883": {
+    "currentQuestion": {
+      "id": "c-3722",
+      "verbeId": 49,
+      "tenseId": 1,
+      "personId": 6,
+      "titre": "finir",
+      "consigne": "elle … mes travaux | finir | présent (indicatif)",
+      "reponses": [
+        "elle finit",
+        "elle finit mes travaux"
+      ],
+      "reponsesPourCorrige": [
+        "elle finit mes travaux"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "elle finissait"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "elle finira"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "elle finit"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "elle a fini"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elle aura fini"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "elle avait fini"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elle eut fini"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle finisse",
+            "elle finisse"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle ait fini",
+            "elle ait fini"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "elle finirait"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "elle aurait fini"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle finît",
+            "elle finît"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle eût fini",
+            "elle eût fini"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "elle eût fini"
+          ]
+        }
+      ],
+      "infinitif": "finir",
+      "pronom": "elle",
+      "temps": "présent",
+      "mode": "indicatif",
+      "tenseCode": "present",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "pastParticiple": "fini",
+      "voice": "active",
+      "conjugaison1": "finit",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "finissons",
+      "radicalReference": {
+        "kind": "present-nous",
+        "label": "nous au présent",
+        "form": "finissons",
+        "removableEnding": "issons",
+        "radical": "fin",
+        "targetEnding": "it",
+        "referenceMode": "indicatif",
+        "referenceTense": "présent",
+        "referenceSubject": "nous",
+        "strategy": "remove-ending",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "finis",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "finis",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "finit",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "finissons",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "finissez",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "finissent",
+            "personId": 9
+          }
+        ]
+      },
+      "complement": "mes travaux",
+      "complementPosition": "after",
+      "complementFunction": "cod",
+      "saisiePrefixe": "elle"
+    },
+    "currentVerb": {
+      "id": 49,
+      "infinitif": "finir",
+      "meaning": "Arriver à la fin d’une action.",
+      "participePresent": "finissant",
+      "participePasse": "fini",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 2,
+      "familleConjugaison": "ir-issant",
+      "terminaison": "ir",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 1,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "finir",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "5P",
+        "6P",
+        "7H",
+        "8H",
+        "10H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "action-processus"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "un travail",
+        "before": "le travail"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 1,
+      "modeId": 2,
+      "code": "present",
+      "name": "présent",
+      "isCompound": false,
+      "selected": true,
+      "example": "Tu manges trois fraises.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "887": {
+    "currentQuestion": {
+      "id": "c-5397",
+      "verbeId": 42,
+      "tenseId": 5,
+      "personId": 9,
+      "titre": "payer",
+      "consigne": "elles | payer | passé composé (indicatif)",
+      "reponses": [
+        "elles ont payé"
+      ],
+      "reponsesPourCorrige": [
+        "elles ont payé"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "elles paient",
+            "elles payent"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "elles payaient"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "elles paieront",
+            "elles payeront"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "elles payèrent"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elles auront payé"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "elles avaient payé"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elles eurent payé"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elles paient",
+            "elles paient",
+            "qu'elles payent",
+            "elles payent"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elles aient payé",
+            "elles aient payé"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "elles paieraient",
+            "elles payeraient"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "elles auraient payé"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elles payassent",
+            "elles payassent"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elles eussent payé",
+            "elles eussent payé"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "elles eussent payé"
+          ]
+        }
+      ],
+      "infinitif": "payer",
+      "pronom": "elles",
+      "temps": "passé composé",
+      "mode": "indicatif",
+      "tenseCode": "compound-past",
+      "modeCode": "indicative",
+      "isCompound": true,
+      "pastParticiple": "payé",
+      "voice": "active",
+      "conjugaison1": "ont payé",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "avons payé",
+      "saisiePrefixe": "elles"
+    },
+    "currentVerb": {
+      "id": 42,
+      "infinitif": "payer",
+      "meaning": "Donner de l’argent pour un achat ou une dette.",
+      "participePresent": "payant",
+      "participePasse": "payé",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 1,
+      "familleConjugaison": "yer",
+      "terminaison": "er",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A2",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "payer",
+      "statutValidation": "genere",
+      "particularites": [
+        "formes-alternatives"
+      ],
+      "niveauxScolaires": [
+        "7H",
+        "8H",
+        "10H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "echange"
+      ],
+      "pronominalisable": true,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "une facture",
+        "before": "la facture"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 5,
+      "modeId": 2,
+      "code": "compound-past",
+      "name": "passé composé",
+      "isCompound": true,
+      "selected": true,
+      "example": "Tu as mangé le dessert.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "891": {
+    "currentQuestion": {
+      "id": "c-3501",
+      "verbeId": 6,
+      "tenseId": 5,
+      "personId": 8,
+      "titre": "vouloir",
+      "consigne": "vous … cette réponse | vouloir | passé composé (indicatif)",
+      "reponses": [
+        "vous avez voulu",
+        "vous avez voulu cette réponse"
+      ],
+      "reponsesPourCorrige": [
+        "vous avez voulu cette réponse"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "vous voulez"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "vous vouliez"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "vous voudrez"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "vous voulûtes"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "vous aurez voulu"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "vous aviez voulu"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "vous eûtes voulu"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "impératif",
+          "answers": [
+            "veuillez !",
+            "vous veuillez",
+            "voulez !",
+            "vous voulez"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que vous vouliez",
+            "vous vouliez"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que vous ayez voulu",
+            "vous ayez voulu"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "vous voudriez"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "vous auriez voulu"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "impératif",
+          "answers": [
+            "ayez voulu !",
+            "vous ayez voulu"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que vous voulussiez",
+            "vous voulussiez"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que vous eussiez voulu",
+            "vous eussiez voulu"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "vous eussiez voulu"
+          ]
+        }
+      ],
+      "infinitif": "vouloir",
+      "pronom": "vous",
+      "temps": "passé composé",
+      "mode": "indicatif",
+      "tenseCode": "compound-past",
+      "modeCode": "indicative",
+      "isCompound": true,
+      "pastParticiple": "voulu",
+      "voice": "active",
+      "conjugaison1": "avez voulu",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "avons voulu",
+      "complement": "cette réponse",
+      "complementPosition": "after",
+      "complementFunction": "cod",
+      "saisiePrefixe": "vous",
+      "agreementReminder": {
+        "kind": "cod-after",
+        "infinitive": "vouloir",
+        "complement": "cette réponse",
+        "preposition": null,
+        "participle": "voulu",
+        "gender": null,
+        "number": null
+      }
+    },
+    "currentVerb": {
+      "id": 6,
+      "infinitif": "vouloir",
+      "meaning": "Avoir envie de faire ou d’obtenir quelque chose.",
+      "participePresent": "voulant",
+      "participePasse": "voulu",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "troisieme-oir",
+      "terminaison": "oir",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "vouloir",
+      "statutValidation": "genere",
+      "particularites": [
+        "formes-alternatives"
+      ],
+      "niveauxScolaires": [
+        "5P",
+        "6P",
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "modalite"
+      ],
+      "pronominalisable": true,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "une réponse",
+        "before": "la réponse"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 5,
+      "modeId": 2,
+      "code": "compound-past",
+      "name": "passé composé",
+      "isCompound": true,
+      "selected": true,
+      "example": "Tu as mangé une part de gâteau.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "895": {
+    "currentQuestion": {
+      "id": "c-7894",
+      "verbeId": 95,
+      "tenseId": 4,
+      "personId": 9,
+      "titre": "prendre",
+      "consigne": "ils … une douche | prendre | passé simple (indicatif)",
+      "reponses": [
+        "ils prirent",
+        "ils prirent une douche"
+      ],
+      "reponsesPourCorrige": [
+        "ils prirent une douche"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "ils prennent"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "ils prenaient"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "ils prendront"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "ils ont pris"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "ils auront pris"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "ils avaient pris"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "ils eurent pris"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'ils prennent",
+            "ils prennent"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'ils aient pris",
+            "ils aient pris"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "ils prendraient"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "ils auraient pris"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'ils prissent",
+            "ils prissent"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'ils eussent pris",
+            "ils eussent pris"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "ils eussent pris"
+          ]
+        }
+      ],
+      "infinitif": "prendre",
+      "pronom": "ils",
+      "temps": "passé simple",
+      "mode": "indicatif",
+      "tenseCode": "simple-past",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "pastParticiple": "pris",
+      "voice": "active",
+      "conjugaison1": "prirent",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "prîmes",
+      "radicalReference": {
+        "kind": "past-simple-il",
+        "label": "il au passé simple",
+        "form": "prit",
+        "removableEnding": "it",
+        "radical": "pr",
+        "targetEnding": "irent",
+        "referenceMode": "indicatif",
+        "referenceTense": "passé simple",
+        "referenceSubject": "il",
+        "strategy": "remove-ending",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "pris",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "pris",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "prit",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "prîmes",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "prîtes",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "prirent",
+            "personId": 9
+          }
+        ]
+      },
+      "complement": "une douche",
+      "complementPosition": "after",
+      "complementFunction": "cod",
+      "saisiePrefixe": "ils"
+    },
+    "currentVerb": {
+      "id": 95,
+      "infinitif": "prendre",
+      "meaning": "Saisir une personne ou une chose avec la main, ou choisir de l’utiliser.",
+      "participePresent": "prenant",
+      "participePasse": "pris",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "prendre",
+      "terminaison": "re",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "prendre",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "6P",
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "manipulation"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "le train",
+        "before": "le train"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 4,
+      "modeId": 2,
+      "code": "simple-past",
+      "name": "passé simple",
+      "isCompound": false,
+      "selected": true,
+      "example": "Vous mangeâtes une soupe.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "901": {
+    "currentQuestion": {
+      "id": "c-22554",
+      "verbeId": 2,
+      "tenseId": 7,
+      "personId": 5,
+      "titre": "aller",
+      "consigne": "tu | aller | plus-que-parfait (indicatif)",
+      "reponses": [
+        "tu étais allé",
+        "tu étais allée"
+      ],
+      "reponsesPourCorrige": [
+        "tu étais allé",
+        "tu étais allée"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "tu serais allé",
+            "tu serais allée"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "tu irais"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que tu fusses allé",
+            "tu fusses allé",
+            "que tu fusses allée",
+            "tu fusses allée"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que tu allasses",
+            "tu allasses"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que tu sois allé",
+            "tu sois allé",
+            "que tu sois allée",
+            "tu sois allée"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que tu ailles",
+            "tu ailles"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "tu seras allé",
+            "tu seras allée"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "tu iras"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "tu fus allé",
+            "tu fus allée"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "tu allas"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "tu allais"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "tu es allé",
+            "tu es allée"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "tu vas"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "tu fusses allé",
+            "tu fusses allée"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "impératif",
+          "answers": [
+            "va !",
+            "tu va"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "impératif",
+          "answers": [
+            "sois allé !",
+            "tu sois allé",
+            "sois allée !",
+            "tu sois allée"
+          ]
+        }
+      ],
+      "infinitif": "aller",
+      "pronom": "tu",
+      "temps": "plus-que-parfait",
+      "mode": "indicatif",
+      "tenseCode": "pluperfect",
+      "modeCode": "indicative",
+      "isCompound": true,
+      "pastParticiple": "allé",
+      "voice": "active",
+      "conjugaison1": "étais allé",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "étions allés",
+      "saisiePrefixe": "tu"
+    },
+    "currentVerb": {
+      "id": 2,
+      "infinitif": "aller",
+      "meaning": "Se déplacer vers un lieu.",
+      "participePresent": "allant",
+      "participePasse": "allé",
+      "auxiliaire": "être",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "irregulier",
+      "terminaison": "er",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "aller",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "5P",
+        "6P",
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [
+        "CIF1",
+        "CIF2"
+      ],
+      "categoriesSemantiques": [
+        "mouvement"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": null,
+      "complementFunctions": [],
+      "anteposableComplementFunctions": []
+    },
+    "currentTense": {
+      "id": 7,
+      "modeId": 2,
+      "code": "pluperfect",
+      "name": "plus-que-parfait",
+      "isCompound": true,
+      "selected": true,
+      "example": "Tu avais mangé un sandwich.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "904": {
+    "currentQuestion": {
+      "id": "c-723",
+      "verbeId": 20,
+      "tenseId": 2,
+      "personId": 4,
+      "titre": "connaître",
+      "consigne": "je | connaître | imparfait (indicatif)",
+      "reponses": [
+        "je connaissais"
+      ],
+      "reponsesPourCorrige": [
+        "je connaissais"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "je connais"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "je connaîtrai"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "je connus"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "j'ai connu"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "j'aurai connu"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "j'avais connu"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "j'eus connu"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que je connaisse",
+            "je connaisse"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que j'aie connu",
+            "j'aie connu"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "je connaîtrais"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "j'aurais connu"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que je connusse",
+            "je connusse"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que j'eusse connu",
+            "j'eusse connu"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "j'eusse connu"
+          ]
+        }
+      ],
+      "infinitif": "connaître",
+      "pronom": "je",
+      "temps": "imparfait",
+      "mode": "indicatif",
+      "tenseCode": "imperfect",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "pastParticiple": "connu",
+      "voice": "active",
+      "conjugaison1": "connaissais",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "connaissions",
+      "radicalReference": {
+        "kind": "present-nous",
+        "label": "nous au présent",
+        "form": "connaissons",
+        "removableEnding": "ons",
+        "radical": "connaiss",
+        "targetEnding": "ais",
+        "referenceMode": "indicatif",
+        "referenceTense": "présent",
+        "referenceSubject": "nous",
+        "strategy": "remove-ending",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "connaissais",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "connaissais",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "connaissait",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "connaissions",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "connaissiez",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "connaissaient",
+            "personId": 9
+          }
+        ]
+      },
+      "saisiePrefixe": "je"
+    },
+    "currentVerb": {
+      "id": 20,
+      "infinitif": "connaître",
+      "meaning": "Avoir des informations ou de l’expérience sur une personne ou une chose.",
+      "participePresent": "connaissant",
+      "participePasse": "connu",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "dre-tre",
+      "terminaison": "re",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "B1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "connaître",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "9H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "cognition"
+      ],
+      "pronominalisable": true,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "une ville",
+        "before": "la ville"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 2,
+      "modeId": 2,
+      "code": "imperfect",
+      "name": "imparfait",
+      "isCompound": false,
+      "selected": true,
+      "example": "Tu mangeais une soupe.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "905": {
+    "currentQuestion": {
+      "id": "c-3272",
+      "verbeId": 3,
+      "tenseId": 1,
+      "personId": 6,
+      "titre": "faire",
+      "consigne": "elle … des exercices | faire | présent (indicatif)",
+      "reponses": [
+        "elle fait",
+        "elle fait des exercices"
+      ],
+      "reponsesPourCorrige": [
+        "elle fait des exercices"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "elle faisait"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "elle fera"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "elle fit"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "elle a fait"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elle aura fait"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "elle avait fait"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elle eut fait"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle fasse",
+            "elle fasse"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle ait fait",
+            "elle ait fait"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "elle ferait"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "elle aurait fait"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle fît",
+            "elle fît"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle eût fait",
+            "elle eût fait"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "elle eût fait"
+          ]
+        }
+      ],
+      "infinitif": "faire",
+      "pronom": "elle",
+      "temps": "présent",
+      "mode": "indicatif",
+      "tenseCode": "present",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "pastParticiple": "fait",
+      "voice": "active",
+      "conjugaison1": "fait",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "faisons",
+      "complement": "des exercices",
+      "complementPosition": "after",
+      "complementFunction": "cod",
+      "saisiePrefixe": "elle"
+    },
+    "currentVerb": {
+      "id": 3,
+      "infinitif": "faire",
+      "meaning": "Réaliser une action ou créer une chose.",
+      "participePresent": "faisant",
+      "participePasse": "fait",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "irregulier",
+      "terminaison": "re",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "faire",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "5P",
+        "6P",
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [
+        "CIF1",
+        "CIF2"
+      ],
+      "categoriesSemantiques": [
+        "creation-travail"
+      ],
+      "pronominalisable": true,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "un exercice",
+        "before": "l’exercice"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 1,
+      "modeId": 2,
+      "code": "present",
+      "name": "présent",
+      "isCompound": false,
+      "selected": true,
+      "example": "Il mange le dessert.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "918": {
+    "currentQuestion": {
+      "id": "t-22612",
+      "verbeId": 2,
+      "tenseId": 14,
+      "personId": 9,
+      "titre": "aller",
+      "instruction": "Quel est le mode et le temps de cette forme conjuguée ?",
+      "consigne": "ils iraient",
+      "conjugationConfusions": [
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'ils fussent allés"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'ils allassent"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'ils soient allés"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'ils aillent"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "ils seront allés"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "ils iront"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "ils furent allés"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "ils allèrent"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "ils étaient allés"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "ils allaient"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "ils sont allés"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "ils vont"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "ils seraient allés"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "ils fussent allés"
+          ]
+        }
+      ],
+      "reponses": [
+        "présent conditionnel",
+        "conditionnel présent",
+        "Le présent du conditionnel",
+        "présent du conditionnel"
+      ],
+      "reponsesPourCorrige": [
+        "Le présent du conditionnel"
+      ],
+      "infinitif": "aller",
+      "pronom": "ils",
+      "temps": "présent",
+      "mode": "conditionnel",
+      "isCompound": false,
+      "tenseCode": "present",
+      "modeCode": "conditional",
+      "conjugaison1": "iraient",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "irions"
+    },
+    "currentVerb": {
+      "id": 2,
+      "infinitif": "aller",
+      "meaning": "Se déplacer vers un lieu.",
+      "participePresent": "allant",
+      "participePasse": "allé",
+      "auxiliaire": "être",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "irregulier",
+      "terminaison": "er",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "aller",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "5P",
+        "6P",
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [
+        "CIF1",
+        "CIF2"
+      ],
+      "categoriesSemantiques": [
+        "mouvement"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": null,
+      "complementFunctions": [],
+      "anteposableComplementFunctions": []
+    },
+    "currentTense": {
+      "id": 14,
+      "modeId": 5,
+      "code": "present",
+      "name": "présent",
+      "isCompound": false,
+      "selected": true,
+      "example": "Vous mangeriez une part de gâteau.",
+      "mode": {
+        "id": 5,
+        "code": "conditional",
+        "name": "conditionnel",
+        "order": 50
+      }
+    }
+  }
+}

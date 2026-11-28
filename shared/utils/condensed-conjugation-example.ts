@@ -1,4 +1,6 @@
-interface ExampleVerb { infinitif: string, groupeConjugaison?: 1 | 2 | 3 | null }
+import { AUXILIARY_SIMPLE_TENSES, compoundSimpleTense } from './compound-auxiliaries'
+
+interface ExampleVerb { infinitif: string, groupeConjugaison?: 1 | 2 | 3 | null, auxiliaire?: string | null, typePronominal?: string | null }
 
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('fr').trim()
 const pronouns = ['je', 'tu', 'il', 'nous', 'vous', 'ils']
@@ -16,7 +18,7 @@ const models = {
 } as const
 
 /** Un autre verbe sert de modèle : la réponse demandée n’est jamais donnée. */
-export function condensedConjugationExample(mode: string, tense: string, verb: ExampleVerb, requestedSubject?: string) {
+export function condensedConjugationExample(mode: string, tense: string, verb: ExampleVerb, requestedSubject?: string, pastSimpleReference = '') {
   const infinitive = normalize(verb.infinitif)
   let model: keyof typeof models = verb.groupeConjugaison === 2 ? (infinitive === 'grandir' ? 'finir' : 'grandir')
     : verb.groupeConjugaison === 3 ? (infinitive === 'prendre' ? 'apprendre' : 'prendre')
@@ -33,9 +35,60 @@ export function condensedConjugationExample(mode: string, tense: string, verb: E
   const key = `${normalize(mode)}:${normalize(tense)}`
   let form = ''
   let example = ''
+  const phrase = (value: string) => `${subject === 'je' && /^[aeiouyéèê]/u.test(value) ? 'j’' : `${subject} `}${value}`
+  if (key === 'indicatif:passe simple') {
+    const series = /int$/u.test(pastSimpleReference) || /(?:venir|tenir)$/u.test(infinitive) ? 'in'
+      : /ut$/u.test(pastSimpleReference) ? 'u'
+        : /a$/u.test(pastSimpleReference) || verb.groupeConjugaison === 1 || infinitive === 'aller' ? 'a' : 'i'
+    const endings = {
+      a: ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent'],
+      i: ['is', 'is', 'it', 'îmes', 'îtes', 'irent'],
+      u: ['us', 'us', 'ut', 'ûmes', 'ûtes', 'urent'],
+      in: ['ins', 'ins', 'int', 'înmes', 'întes', 'inrent'],
+    }[series]
+    const [name, stem] = series === 'a' ? (infinitive === 'chanter' ? ['parler', 'parl'] : ['chanter', 'chant'])
+      : series === 'u' ? (infinitive === 'courir' ? ['boire', 'b'] : ['courir', 'cour'])
+        : series === 'in' ? (infinitive.endsWith('tenir') ? ['venir', 'v'] : ['tenir', 't'])
+          : infinitive === 'finir' ? ['grandir', 'grand'] : ['finir', 'fin']
+    const ending = endings[index]!
+    return { infinitive: name!, group: series === 'a' ? 1 : series === 'i' ? 2 : 3,
+      example: `il ${stem}${endings[2]} → ${stem}- + -${ending} = ${phrase(`${stem}${ending}`)}` }
+  }
+  const simple = compoundSimpleTense(mode, tense)
+  if (simple && !['participe', 'gerondif', 'infinitif'].includes(normalize(mode))) {
+    const pronominal = /^(?:se\s|s['’])/u.test(infinitive) || Boolean(verb.typePronominal && verb.typePronominal !== 'aucun')
+    if (pronominal && normalize(mode) === 'imperatif') return null
+    const auxiliary = pronominal || normalize(verb.auxiliaire || '') === 'etre' ? 'être' : 'avoir'
+    const table = AUXILIARY_SIMPLE_TENSES.find(item => item.mode === simple.mode && item.tense === simple.tense)
+    const auxiliaryIndex = normalize(mode) === 'imperatif' ? ['tu', 'nous', 'vous'].indexOf(subjectKey) : index
+    const auxiliaryForm = table?.forms[auxiliary][auxiliaryIndex]
+    if (!auxiliaryForm) return null
+    const name = pronominal ? (infinitive === 'se laver' ? 'se lever' : 'se laver')
+      : auxiliary === 'être' ? (infinitive === 'arriver' ? 'partir' : 'arriver')
+        : infinitive === 'chanter' ? 'parler' : 'chanter'
+    let participle = name === 'partir' ? 'parti' : name === 'arriver' ? 'arrivé' : name === 'parler' ? 'parlé'
+      : name === 'se laver' ? 'lavé' : name === 'se lever' ? 'levé' : 'chanté'
+    if (auxiliary === 'être') participle += /^(?:elle|elles)$/u.test(subject) ? 'e' : ''
+    if (auxiliary === 'être' && ['nous', 'vous', 'ils'].includes(subjectKey)) participle += 's'
+    const reflexive = ['me', 'te', 'se', 'nous', 'vous', 'se'][index]!
+    const reflexiveForm = /^[aeiouyéèê]/u.test(auxiliaryForm) && ['me', 'te', 'se'].includes(reflexive)
+      ? `${reflexive[0]}’${auxiliaryForm}` : `${reflexive} ${auxiliaryForm}`
+    const start = pronominal ? reflexiveForm : auxiliaryForm
+    const result = normalize(mode) === 'imperatif'
+      ? `${auxiliaryForm}${pronominal ? `-${subjectKey === 'tu' ? 'toi' : subjectKey}` : ''} ${participle} !`
+      : `${normalize(mode) === 'subjonctif' ? (/^[aeiouy]/u.test(subject) ? 'qu’' : 'que ') : ''}${phrase(`${start} ${participle}`)}`
+    const exampleStart = normalize(mode) === 'imperatif' ? auxiliaryForm
+      : `${normalize(mode) === 'subjonctif' ? (/^[aeiouy]/u.test(subject) ? 'qu’' : 'que ') : ''}${phrase(start)}`
+    return { infinitive: name, group: name === 'partir' ? 3 : 1, example: `${exampleStart} + ${participle} = ${result}` }
+  }
   if (key === 'indicatif:present') {
     form = source.present[index]!
     example = `${subject === 'je' && /^[aeiou]/u.test(form) ? "j’" : `${subject} `}${form}`
+    if (index === 3 || index === 4) {
+      const stem = source.present[3].slice(0, -3)
+      const ending = index === 3 ? 'ons' : 'ez'
+      example = `nous ${source.present[3]} → ${stem}- + -${ending} = ${phrase(form)}`
+    }
   } else if (key === 'indicatif:futur' || key === 'conditionnel:present') {
     const ending = (key === 'indicatif:futur' ? ['ai', 'as', 'a', 'ons', 'ez', 'ont'] : ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'])[index]!
     example = `${source.future}- + -${ending} = ${subject} ${source.future}${ending}`

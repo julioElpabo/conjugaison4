@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-20",
+  "batchId": "youth-verbs-2026-11-20",
+  "payloadSha256": "5d2c871b594ace40b47f21857725fa2be7f534dc35b27d63829790f16d79169b",
+  "audience": "jeune-public",
+  "prepared": {
+    "baseVerbs": 100,
+    "senses": 100,
+    "finiteCoordinates": 9600,
+    "objectConstructions": 93,
+    "codExamples": 368,
+    "coiExamples": 4,
+    "anteposedCodExamples": 356
+  },
+  "sourceAudit": {
+    "comparedMorphologicalSlots": 4700,
+    "documentedSenseDiscrepancies": 1,
+    "errors": []
+  },
+  "catalogueAudit": {
+    "catalogueVerbs": 635,
+    "pronominalUses": 240,
+    "previousPendingVerbs": 100,
+    "newBatchVerbs": 100,
+    "duplicates": []
+  },
+  "isolatedDatabase": {
+    "testsPassed": 3,
+    "originalFleBatchPreserved": true,
+    "previous100VerbBatchPreserved": true,
+    "myisamFailureCompensated": true,
+    "objectsFailureRolledBack": true,
+    "resumeAndIdempotence": true,
+    "modifiedImportedDataRefused": true,
+    "verbs": 100,
+    "plans": 372,
+    "generatedQuestions": 1302,
+    "isolatedDatabase": true
+  },
+  "checks": {
+    "regressionTestsPassed": 597,
+    "browserTestsPassed": 1,
+    "browserRenders": 308,
+    "skippedTests": 0,
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "productionPluginPresent": true
+  },
+  "siteDatabaseModified": false,
+  "deployed": false
+}

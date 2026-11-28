@@ -27,7 +27,7 @@ import {
   validateConjugationAnswer,
 } from '~~/shared/utils/answer'
 import { buildAnswerComparison } from '~~/shared/utils/answer-difference'
-import { coachMediaRule, createCoachDialogueState, createVariedCoachReaction } from '~~/shared/utils/coach-dialogue'
+import { coachMediaCooldownKey, coachMediaRule, createCoachDialogueState, createVariedCoachReaction } from '~~/shared/utils/coach-dialogue'
 import {
   answerTurnPlan,
   CHAT_BUBBLE_DELAY_MS,
@@ -43,6 +43,7 @@ import {
 import { diagnoseCoachAgreement, diagnoseCoachAnswer } from '~~/shared/utils/coach-feedback'
 import { subjectPronounIssue, subjectPronounFeedback } from '~~/shared/utils/subject-pronoun-feedback'
 import { coachHelpProgressionNotice } from '~~/shared/utils/coach-help-progression'
+import { allophoneAdviceHelpBlocks, conjugationOpeningReminder, identificationHelpTitle, identificationTenseHelpBlock } from '~~/shared/utils/coach-learning-guidance'
 import {
   concealLearnerErrorDetail,
   learnerErrorDetailText,
@@ -60,6 +61,7 @@ import { withSentenceTerminalMark } from '~~/shared/utils/sentence-punctuation'
 import { areOnlyIndicativeTenses, withoutIndicativeMode } from '~~/shared/utils/chat-mode-display'
 import { shouldFollowChatAfterLearnerMessage, shouldFollowChatAfterUserScroll } from '~~/shared/utils/chat-scroll-follow'
 import { identificationFormParts, type IdentificationFormParts } from '~~/shared/utils/identification-form'
+import { isNearFutureTense } from '~~/shared/utils/near-future'
 
 
 const props = defineProps<{
@@ -224,7 +226,7 @@ const revealedQuestionIndexes = reactive(new Set<number>())
 const helpConsultationOfferedQuestions = new Set<number>()
 const tourDemoReady = ref(!props.tourDemo)
 const sequence = ref(0)
-const lastMediaQuestion = ref(-100)
+const lastMediaQuestion = new Map<CoachEvent, number>()
 const allowMotion = ref(true)
 const autoFollowThread = ref(true)
 const chatSessionId = ref('')
@@ -313,6 +315,13 @@ const usesAllophoneHelp = computed(() => (
   effectiveHelpApproach.value === 'allophone'
   && !usesIdentificationHelp.value
 ))
+const usesAllophoneAdvice = computed(() => props.coach.helpApproach === 'allophone'
+  && !helpAnswersRevealed.value && !usesIdentificationHelp.value
+  && !isNearFutureTense({ code: helpQuestion.value?.tenseCode, name: helpQuestion.value?.temps }))
+const helpIdentificationIncludesTense = computed(() => questionExerciseKind(helpQuestion.value, props.exerciseKind || props.trackingContext?.challenge.exerciseKind) === 'tense-identification'
+  || /mode et le temps/u.test(helpQuestion.value?.instruction || ''))
+const identificationTitle = computed(() => helpIdentificationIncludesTense.value
+  ? identificationHelpTitle(interfaceLocale.value) : ui('Reconnaître les modes'))
 const usesImmediateAnswerAudio = computed(() => (
   helpAnswersRevealed.value
   && (props.coach.helpApproach === 'complete-avec-reponses' || props.coach.helpApproach === 'allophone')
@@ -328,8 +337,10 @@ const targetedHelp = computed(() => helpQuestion.value
     })
   : null)
 const helpBlocks = computed(() => usesIdentificationHelp.value
-  ? literaryIdentificationCoachHelpBlocks()
-  : visibleCoachHelpBlocks(effectiveHelpApproach.value, helpQuestion.value))
+  ? [...literaryIdentificationCoachHelpBlocks(), ...(helpIdentificationIncludesTense.value ? [identificationTenseHelpBlock(interfaceLocale.value)] : [])]
+  : usesAllophoneAdvice.value && helpQuestion.value
+    ? allophoneAdviceHelpBlocks(helpQuestion.value, helpVerb.value, helpTense.value, interfaceLocale.value)
+    : visibleCoachHelpBlocks(effectiveHelpApproach.value, helpQuestion.value))
 
 function displayedChatAnswer(question: ExerciseQuestion, expectedAnswer: string) {
   return question.complementFunction === 'cod' || question.complementFunction === 'coi'
@@ -702,7 +713,7 @@ const helpValues = computed(() => {
       pastParticipleAnswer: '',
     } : {}),
     definition: localizedCoachVerbDefinition(helpVerb.value, interfaceLocale.value) || targetedHelp.value?.meaning || '',
-    helpTitle: usesIdentificationHelp.value ? ui('Reconnaître les modes') : targetedHelp.value?.title || '',
+    helpTitle: usesIdentificationHelp.value ? identificationTitle.value : targetedHelp.value?.title || '',
     omitIndicativeMode: omitIndicativeMode.value,
   }
 })
@@ -1180,7 +1191,8 @@ async function addCoachReaction(
   fallbackText = '',
 ) {
   const rule = coachMediaRule(props.coach, eventType)
-  const cooledDown = currentIndex.value - lastMediaQuestion.value >= (rule?.cooldownQuestions || 0)
+  const mediaKey = coachMediaCooldownKey(eventType)
+  const cooledDown = currentIndex.value - (lastMediaQuestion.get(mediaKey) ?? -100) >= (rule?.cooldownQuestions || 0)
   const reaction = createVariedCoachReaction(props.coach, eventType, context, dialogueState, {
     allowMotion: allowMotion.value,
     mediaAllowed: chatReactionAllowsMedia(eventType, cooledDown, hasIncorrectMedia.value),
@@ -1192,7 +1204,7 @@ async function addCoachReaction(
   const text = coachReactionText(reactionText, requiredText, fallbackText, context.expectedAnswer?.toString())
   if (!text.trim() && !reaction.media) return false
   if (reaction.media) {
-    lastMediaQuestion.value = currentIndex.value
+    lastMediaQuestion.set(mediaKey, currentIndex.value)
   }
   await enqueueCoachBubble(() => ({ text, ...(tone ? { tone } : {}), ...(reaction.media ? { media: reaction.media } : {}) }))
   return true
@@ -1290,12 +1302,8 @@ async function runChatOpening(eventType: Extract<CoachEvent, 'introduction' | 'r
   await askCurrentQuestion()
   if (version !== conversationVersion) return
   if (eventType === 'introduction' && !isIdentificationExercise.value) {
-    const imperative = normalizedInfinitive(currentQuestion.value?.mode) === 'imperatif'
-    await enqueueCoachBubble(() => ({
-      text: imperative
-        ? ui("À l'impératif, la personne est indiquée, mais n'écris pas le pronom.")
-        : ui("N'oublie pas le pronom !"),
-    }))
+    const reminder = currentQuestion.value ? conjugationOpeningReminder(currentQuestion.value) : ''
+    if (reminder) await enqueueCoachBubble(() => ({ text: ui(reminder) }))
   }
 }
 
@@ -1563,6 +1571,12 @@ async function continueChat() {
     scrollThreadToBottom()
     await wait(2000)
     if (version !== conversationVersion) return
+    await addCoachReaction('finish', {
+      score: score.value,
+      correctCount: correctCount.value,
+      questionCount: attempts.value.length,
+    }, 'success')
+    if (version !== conversationVersion) return
     finalSummaryPreparing.value = false
     finalSummaryVisible.value = true
     scrollThreadToSummary()
@@ -1615,7 +1629,7 @@ async function restart() {
   helpOpen.value = false
   helpQuestionIndex.value = null
   helpConsultationOfferedQuestions.clear()
-  lastMediaQuestion.value = -100
+  lastMediaQuestion.clear()
   await runChatOpening('restart')
 }
 
@@ -2072,8 +2086,8 @@ onBeforeUnmount(() => {
           :coach-color="coach.themeColor"
           :feedback-context="helpFeedbackContext"
           :revealed-answers="revealedHelpAnswers"
-          :include-automatic-orthography="!usesIdentificationHelp && !usesAllophoneHelp"
-          :enable-automatic-audit="!usesIdentificationHelp && !usesAllophoneHelp"
+          :include-automatic-orthography="!usesIdentificationHelp && !usesAllophoneHelp && !usesAllophoneAdvice"
+          :enable-automatic-audit="!usesIdentificationHelp && !usesAllophoneHelp && !usesAllophoneAdvice"
           :consult-verb-id="helpConsultVerbId"
           :consult-verb-label="helpConsultVerbLabel"
           :allophone-mode="usesAllophoneHelp"

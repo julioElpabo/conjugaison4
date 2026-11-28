@@ -11,6 +11,7 @@ import { buildCompleteConjugationAdviceHtml, buildConjugationBaseHtml, buildConj
 import { VARIABLE_AUXILIARY_EXPLANATION, hasMultipleAuxiliaryModels } from './variable-auxiliary'
 import { auxiliaryLemmaForForm } from './coach-feedback'
 import { condensedConjugationExample } from './condensed-conjugation-example'
+import { compoundSimpleTense } from './compound-auxiliaries'
 import { bareNearFutureInfinitive, isNearFutureTense, isPronominalNearFutureInfinitive, nearFutureReflexivePronoun } from './near-future'
 import type { AppLocale } from '../i18n/locales'
 import { withSwissObjectAliases } from './object-terminology'
@@ -206,7 +207,7 @@ function concealedRequestedFormsHtml(html: string, question: ExerciseQuestion): 
     question.conjugaison2?.trim(),
   ].filter((form): form is string => Boolean(form)))]
 
-  return forms.reduce((rendered, form) => {
+  const concealed = forms.reduce((rendered, form) => {
     const escaped = escapedCoachText(form)
     const pattern = escaped.replace(/[.*+?^\${}()|[\]\\]/gu, '\\$&')
     if (!pattern) return rendered
@@ -221,6 +222,13 @@ function concealedRequestedFormsHtml(html: string, question: ExerciseQuestion): 
   }, html).replace(
     /<strong>(Tu|Nous|Vous)\s+<kbd>forme à trouver<\/kbd><\/strong>/gu,
     '<strong>$1</strong> : <kbd>forme à retrouver</kbd>',
+  )
+  return concealed.replace(
+    /<(p|li)>Apprends cette forme comme un modèle\s*:\s*(?:<br>\s*)?<strong><kbd>forme à trouver<\/kbd><\/strong><\/\1>/gu,
+    '<$1>Cette forme est à apprendre par cœur. Consulte le verbe pour la retrouver, puis essaie de l’écrire de mémoire.</$1>',
+  ).replace(
+    /<p>Forme repère\s*:\s*<strong>[^<]*<kbd>forme à trouver<\/kbd><\/strong>\.<\/p>/gu,
+    '<p>Pour cette personne, la forme repère est aussi la réponse à retrouver. Consulte le verbe pour la mémoriser.</p>',
   )
 }
 
@@ -726,13 +734,15 @@ function contextualCondensedTenseRule(mode?: string, tense?: string, verb?: Cond
   return { ...source, rule, notes, example }
 }
 
-export function buildCondensedTenseRuleHtml(mode?: string, tense?: string, verb?: CondensedVerb, locale: AppLocale = 'fr', subject?: string) {
+export function buildCondensedTenseRuleHtml(mode?: string, tense?: string, verb?: CondensedVerb, locale: AppLocale = 'fr', subject?: string, pastSimpleReference?: string) {
   const key = `${normalizedGrammar(mode || '')}:${normalizedGrammar(tense || '')}`
   const rule = localizedCondensedTenseRule(locale, key, contextualCondensedTenseRule(mode, tense, verb))
-  const contextualExample = verb && subject ? condensedConjugationExample(mode || '', tense || '', verb, subject) : null
+  const contextualExample = verb && subject ? condensedConjugationExample(mode || '', tense || '', verb, subject, pastSimpleReference) : null
   if (contextualExample) rule.example = contextualExample.example
   const notes = (rule.notes || []).map(note => `<p>${escapedCoachText(note)}</p>`).join('')
-  const label = condensedExampleLabel[locale].replace('chanter', contextualExample?.infinitive || 'chanter')
+  const fallbackInfinitive = /arriv/u.test(rule.example) ? 'arriver' : /parti/u.test(rule.example) ? 'partir'
+    : /parl/u.test(rule.example) ? 'parler' : 'chanter'
+  const label = condensedExampleLabel[locale].replace('chanter', contextualExample?.infinitive || fallbackInfinitive)
   return `<p><strong>${escapedCoachText(rule.label)}</strong></p><p>${escapedCoachText(rule.rule)}</p>${notes}<p><strong>${escapedCoachText(label)}</strong><br><code>${escapedCoachText(rule.example)}</code></p>`
 }
 
@@ -806,7 +816,7 @@ function condensedReferenceFormExplanation(mode = '', tense = '', currentSubject
 
 export function buildCondensedVerbGroupHtml(
   verb?: CondensedVerb,
-  context: { mode?: string, tense?: string, subject?: string } = {},
+  context: { mode?: string, tense?: string, subject?: string, pastSimpleReference?: string } = {},
   locale: AppLocale = 'fr',
 ) {
   const infinitive = verb?.infinitif?.trim() || 'Ce verbe'
@@ -873,12 +883,12 @@ export function buildCondensedVerbGroupHtml(
     es: '<p>Para los verbos del 3.er grupo, usa las formas de referencia aprendidas para encontrar la raíz y la terminación correctas.</p>', nl: "<p>Gebruik bij werkwoorden van de derde groep de aangeleerde basisvormen om de juiste stam en uitgang te vinden.</p>",
   })
   const contextualModel = context.subject && verb
-    ? condensedConjugationExample(context.mode || '', context.tense || '', verb, context.subject)
+    ? condensedConjugationExample(context.mode || '', context.tense || '', verb, context.subject, context.pastSimpleReference)
     : null
   const referenceFormExplanation = group === 3
     ? locale === 'fr'
       ? contextualModel
-        ? `<details><summary>Qu’est-ce que c’est ?</summary><p>Une forme repère est une forme apprise qui aide à retrouver le radical.</p><p>Exemple avec <strong>${escapedCoachText(contextualModel.infinitive)}</strong> : <code>${escapedCoachText(contextualModel.example)}</code>.</p></details>`
+        ? `<details><summary>Qu’est-ce que c’est ?</summary><p>Une forme repère est une forme apprise qui aide à retrouver le radical.</p>${compoundSimpleTense(context.mode || '', context.tense || '') ? '<p>Dans un temps composé, la terminaison est portée par l’auxiliaire.</p>' : ''}<p>Exemple avec <strong>${escapedCoachText(contextualModel.infinitive)}</strong> : <code>${escapedCoachText(contextualModel.example)}</code>.</p></details>`
         : condensedReferenceFormExplanation(context.mode, context.tense, context.subject, condensedVerbAuxiliary(verb) || 'avoir', isCondensedPronominalVerb(verb))
       : foreignThirdGroupAdvice[locale]
     : ''
@@ -1156,6 +1166,13 @@ export function coachHelpQuestionVariables(
     ? [...new Set(question.reponsesPourCorrige.flatMap(answer => answer.toLocaleLowerCase('fr').match(/\p{L}+/gu) || [])
         .filter(word => auxiliaryLemmaForForm(word)))].join(' ou ')
     : auxiliaryPart(question.conjugaison1 || '', baseParticiple)
+  const pastSimpleReference = question.radicalReference?.kind === 'past-simple-il' && question.radicalReference.validated !== false
+    ? question.radicalReference.form : undefined
+  const adviceExample = verb && question.radicalReference && question.radicalReference.validated !== false
+    && !question.isCompound && question.voice !== 'passive'
+    ? condensedConjugationExample(question.mode || '', question.temps || '', verb, question.pronom, pastSimpleReference) : null
+  const adviceExampleHtml = adviceExample
+    ? `<p><strong>${escapedCoachText(condensedExampleLabel[locale].replace('chanter', adviceExample.infinitive))}</strong><br><code>${escapedCoachText(adviceExample.example)}</code></p>` : ''
   return {
     verb: infinitive,
     mode: question.mode || '',
@@ -1182,13 +1199,14 @@ export function coachHelpQuestionVariables(
     completeAdviceHelp: concealedRequestedFormsHtml(
       buildCompleteConjugationAdviceHtml(question, verb, tense),
       question,
-    ),
+    ) + adviceExampleHtml,
     condensedVerbGroupHelp: `<details><summary>${translateUiMessage(locale, 'Groupe du verbe')}</summary>${buildCondensedVerbGroupHtml(verb, {
       mode: question.mode || tense?.mode?.name,
       tense: question.temps || tense?.name,
       subject: question.pronom || question.saisiePrefixe,
+      pastSimpleReference,
     }, locale)}</details>`,
-    condensedTenseRuleHelp: buildCondensedTenseRuleHtml(question.mode || tense?.mode?.name, question.temps || tense?.name, contextualVerb, locale, question.pronom)
+    condensedTenseRuleHelp: buildCondensedTenseRuleHtml(question.mode || tense?.mode?.name, question.temps || tense?.name, contextualVerb, locale, question.pronom, pastSimpleReference)
       + (variableAuxiliary ? `<p>${escapedCoachText(VARIABLE_AUXILIARY_EXPLANATION)}</p>` : '') + orthographyNote,
     nearFutureHelp: buildNearFutureCoachHelpHtml(verb, locale),
     nearFutureAllerHelp: buildNearFutureAllerHelpHtml(locale),

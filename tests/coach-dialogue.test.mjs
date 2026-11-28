@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
   coachMediaRule,
+  coachMediaCooldownKey,
   createCoachDialogueState,
   createCoachReaction,
   createVariedCoachReaction,
@@ -44,6 +45,22 @@ function sequenceRandom(values) {
 }
 
 describe('fréquences séparées des médias du coach', () => {
+  it('anime les erreurs d’accord et le bilan avec les médias adaptés, sans attendre une réussite', () => {
+    const coach = coachWithRule({ animationProbability: 1, emojiProbability: 0 })
+    coach.media.push({ ...coach.media[0], id: 30, category: 'encouragement' })
+    coach.assignments.push({ mediaId: 30, eventType: 'incorrect', weight: 1, isActive: true })
+    coach.rules.push({ ...coach.rules[0], eventType: 'incorrect', cooldownQuestions: 1 })
+    for (const eventType of ['cod-before', 'cod-after', 'coi', 'finish']) {
+      coach.replies.push({ ...coach.replies[0], eventType })
+      const reaction = createCoachReaction(coach, eventType, {}, { mediaAllowed: true, random: () => 0 })
+      assert.equal(reaction.media?.id, eventType === 'finish' ? 10 : 30)
+    }
+    assert.notEqual(coachMediaCooldownKey('incorrect'), coachMediaCooldownKey('correct'))
+    assert.notEqual(coachMediaCooldownKey('finish'), coachMediaCooldownKey('correct'))
+    assert.equal(coachMediaCooldownKey('streak'), coachMediaCooldownKey('correct'))
+    assert.equal(coachMediaCooldownKey('coi'), coachMediaCooldownKey('incorrect'))
+  })
+
   it('respecte la fréquence des GIFs sur une conversation, même avec un seul GIF et des émojis toujours activés', () => {
     for (const probability of [0, 0.2, 0.5, 0.8, 1]) {
       const coach = coachWithRule({ animationProbability: probability, emojiProbability: 1 })

@@ -1813,7 +1813,7 @@ const _routes = [
   {
     name: "admin-charts",
     path: "/admin/charts",
-    component: () => import('./charts-DqmsOrSa.mjs')
+    component: () => import('./charts-BkQlUYv9.mjs')
   },
   {
     name: "admin-coaches",
@@ -1994,7 +1994,7 @@ const _routes = [
   {
     name: "localized-admin-charts",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/charts",
-    component: () => import('./charts-DqmsOrSa.mjs')
+    component: () => import('./charts-BkQlUYv9.mjs')
   },
   {
     name: "localized-admin-coaches",

@@ -8,9 +8,9 @@ import { join } from 'node:path'
 import { createError } from 'h3'
 import { ensureAnalyticsCronCredentials, readAnalyticsCronCredentials } from '../server/services/analytics-cron.ts'
 
-function php(script) {
+function php(script, args = []) {
   return new Promise((resolve, reject) => {
-    const child = spawn('php', [script], { stdio: ['ignore', 'pipe', 'pipe'] })
+    const child = spawn('php', [script, ...args], { stdio: ['ignore', 'pipe', 'pipe'] })
     let stdout = '', stderr = ''
     child.stdout.on('data', data => { stdout += data }); child.stderr.on('data', data => { stderr += data })
     child.on('error', reject); child.on('close', code => resolve({ code, stdout, stderr }))
@@ -21,10 +21,12 @@ test('le lanceur PHP appelle réellement le traitement avec un en-tête privé e
   const root = await mkdtemp(join(tmpdir(), 'analytics-php-test-'))
   const requests = []
   let status = 200
+  let responses = []
   const server = createServer((req, res) => {
     requests.push({ url: req.url, authorization: req.headers.authorization })
-    res.writeHead(status, { 'Content-Type': 'application/json' })
-    res.end(JSON.stringify({ ok: true, batches: 4, events: 8000, completedDays: 1, secretNotForOutput: 'internal' }))
+    const response = responses.shift() || { ok: true, batches: 4, events: 8000, completedDays: 1, secretNotForOutput: 'internal' }
+    res.writeHead(response.httpStatus || status, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify(response))
   })
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   try {
@@ -41,6 +43,33 @@ test('le lanceur PHP appelle réellement le traitement avec un en-tête privé e
     assert.deepEqual(JSON.parse(result.stdout), { ok: true, batches: 4, events: 8000, completedDays: 1 })
     assert.deepEqual(requests[0], { url: '/api/tasks/analytics', authorization: 'Bearer ' + token })
     assert.doesNotMatch(result.stdout + result.stderr, new RegExp(token + '|internal'))
+    responses = [
+      { ok: true, busy: false, batches: 4, events: 8000, completedDays: 0 },
+      { ok: true, busy: false, batches: 1, events: 12, completedDays: 1 },
+      { ok: true, busy: false, batches: 0, events: 0, completedDays: 0 },
+    ]
+    const daily = await php(script, ['--daily'])
+    assert.equal(daily.code, 0, daily.stderr)
+    assert.deepEqual(JSON.parse(daily.stdout), { ok: true, busy: false, passes: 3, batches: 5, events: 8012, completedDays: 1, moreWork: false })
+    responses = [{ ok: true, busy: true, batches: 0, events: 0, completedDays: 0 }]
+    const busy = await php(script, ['--daily'])
+    assert.equal(busy.code, 0, busy.stderr)
+    assert.equal(JSON.parse(busy.stdout).passes, 1, 'le mode quotidien ne boucle pas contre un travailleur occupé')
+    assert.equal(JSON.parse(busy.stdout).busy, true)
+    responses = [
+      { ok: true, busy: false, batches: 4, events: 8000, completedDays: 0 },
+      { httpStatus: 503 },
+    ]
+    const interrupted = await php(script, ['--daily'])
+    assert.equal(interrupted.code, 1)
+    assert.match(interrupted.stderr, /HTTP 503/)
+    assert.equal(interrupted.stdout, '', 'aucun succès global après un lot interrompu')
+    assert.equal(responses.length, 0)
+    assert.equal(requests.every(request => request.url === '/api/tasks/analytics' && request.authorization === 'Bearer ' + token), true)
+    assert.doesNotMatch(daily.stdout + busy.stdout + interrupted.stderr, new RegExp(token))
+    const invalid = await php(script, ['--unexpected'])
+    assert.equal(invalid.code, 1)
+    assert.match(invalid.stderr, /Argument accepté/)
     status = 503
     const failure = await php(script)
     assert.equal(failure.code, 1)

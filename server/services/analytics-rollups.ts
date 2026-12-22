@@ -204,7 +204,7 @@ export async function runAnalyticsRollupBatch(database: Pool, options: { budgetM
         SELECT DATE_FORMAT(day,'%Y-%m-%d') AS day, DATE_FORMAT(cursor_at,'%Y-%m-%d %H:%i:%s') AS cursorAt,
           CAST(cursor_id AS CHAR) AS cursorId
         FROM analytics_rollup_days WHERE status='pending' AND version=? AND day<CURRENT_DATE()
-        ORDER BY day DESC LIMIT 1`, [ROLLUP_VERSION])
+        ORDER BY (processed_events>0) DESC, day DESC LIMIT 1`, [ROLLUP_VERSION])
       if (!next) break
       day = String(next.day)
       const batch = await prepareDayBatch(connection, day, next.cursorAt ? String(next.cursorAt) : null, String(next.cursorId))

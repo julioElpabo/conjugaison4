@@ -18,13 +18,18 @@ source séparée. La collecte et les événements bruts ne sont ni effacés ni m
    Le plugin `zz-analytics-rollups-migration.ts` crée deux tables avec
    `CREATE TABLE IF NOT EXISTS` et le fichier privé du lanceur.
    Aucune migration à lancer depuis Run Script ou phpMyAdmin.
-3. Dans Plesk : **Websites & Domains → Scheduled Tasks → Add Task**.
+3. Dans Plesk, sélectionner l'abonnement **tatitotu.ch**, puis
+   **Websites & Domains → Scheduled Tasks → Add Task**. La tâche doit utiliser
+   l'utilisateur système **tatitotu-ch**. Si le sélecteur ne montre qu'une installation
+   WordPress sans `conjugaison-production`, vérifier l'abonnement et l'utilisateur
+   de la tâche : le planificateur n'est pas réservé à WordPress.
 4. Choisir **Run a PHP script**, PHP **8.3 ou plus récent**, avec l'extension cURL.
    Script relatif à la racine de l'abonnement :
    `conjugaison-production/scripts/run-analytics-cron.php`.
-   Si Plesk propose un sélecteur de fichier, sélectionner ce fichier dans le dossier
-   `conjugaison-production/scripts`.
-5. Choisir **Cron style** et saisir `* * * * *` : un passage chaque minute.
+   Utiliser l'icône dossier pour sélectionner le fichier réellement présent dans
+   `conjugaison-production/scripts`, au lieu de supposer un répertoire de départ.
+   Dans **with arguments**, saisir `--daily`.
+5. Choisir **Daily**, à **03:00** (fuseau Europe/Zurich).
    Activer les notifications **Errors only**, tester avec **Run Now**, puis enregistrer.
 6. Ouvrir `/admin/charts`, sélectionner la période souhaitée et développer
    **Préparation des statistiques**. Les journées demandées sont ajoutées à la file.
@@ -33,13 +38,21 @@ source séparée. La collecte et les événements bruts ne sont ni effacés ni m
 
 Le calcul est limité à quatre lots de 2 000 événements par passage, avec un budget
 souple de huit secondes vérifié entre les lots. Ce budget n'interrompt pas une requête
-SQL déjà commencée. Les journées récentes sont traitées en premier. Une journée
+SQL déjà commencée. Avec `--daily`, le lanceur PHP enchaîne ces appels courts
+pendant cinq minutes au maximum (et au plus mille appels). Il s'arrête plus tôt
+quand la file est vide, si un autre travailleur est occupé ou dès la première erreur.
+Les journées déjà commencées sont prioritaires pour éviter de les abandonner au
+profit de nouvelles journées chaque nuit. Sans argument, l'ancien fonctionnement
+en un seul appel court reste disponible pour une planification chaque minute. Une journée
 n'est publiée qu'après son traitement complet. Le rattrapage initial peut demander
 plusieurs passages. Les journées antérieures au premier événement ou postérieures
 au dernier sont reconnues vides grâce à l'index temporel et prêtes immédiatement ;
 une période incomplète est explicitement signalée comme en
 préparation, sans publier de totaux partiels ou nuls. Le Cron prépare aussi la journée
-de la veille à chaque passage, même si personne n'ouvre l'administration.
+de la veille à chaque passage, même si personne n'ouvre l'administration. Avec
+la fréquence quotidienne, une période incluant la veille peut donc rester en attente
+jusqu'au passage nocturne. Si les cinq minutes ne suffisent pas au rattrapage initial,
+la suite reprend à la prochaine exécution ou avec **Run Now**.
 
 ## Authentification et données
 
@@ -77,7 +90,9 @@ format de regroupement devra fournir une migration de version.
 - `npm run typecheck`, `npm run build`, `php -l scripts/run-analytics-cron.php`.
 
 Dans Plesk, **Run Now** doit renvoyer un JSON avec `ok`, `busy`, `batches`, `events`
-et `completedDays`. `busy: true` signifie qu'un autre passage travaille déjà.
+et `completedDays`. En mode quotidien, `passes` compte les appels courts enchaînés
+et `moreWork: true` indique que le budget est atteint avant de constater une file vide.
+`busy: true` signifie qu'un autre passage travaille déjà.
 Une erreur HTTP produit un échec du lanceur et une notification, sans afficher le
 secret. Le détail du lot est enregistré dans les journaux Node.js sous
 `[analytics-cron]`. Un changement d'adresse publique doit aussi mettre à jour l'URL

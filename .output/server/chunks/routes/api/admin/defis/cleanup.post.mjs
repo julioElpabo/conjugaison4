@@ -1,4 +1,4 @@
-import { d as defineEventHandler, s as setResponseHeader, H as parseCleanupRequest, c as createError, I as deleteInactiveDefis, u as useDatabase } from '../../../../nitro/nitro.mjs';
+import { d as defineEventHandler, s as setResponseHeader, K as parseCleanupRequest, c as createError, L as deleteInactiveDefis, u as useDatabase } from '../../../../nitro/nitro.mjs';
 import { r as requireAdministrator } from '../../../../_/session.mjs';
 import { r as readLimitedJsonBody } from '../../../../_/limited-json-body.mjs';
 import 'node:http';

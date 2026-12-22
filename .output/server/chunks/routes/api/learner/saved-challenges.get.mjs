@@ -1,4 +1,4 @@
-import { d as defineEventHandler, s as setResponseHeader, u as useDatabase, aw as ensureSavedChallengeMetadata, ax as listSavedChallengeFolders, a3 as parseDefiDefinition } from '../../../nitro/nitro.mjs';
+import { d as defineEventHandler, s as setResponseHeader, u as useDatabase, az as ensureSavedChallengeMetadata, aA as listSavedChallengeFolders, a6 as parseDefiDefinition } from '../../../nitro/nitro.mjs';
 import { r as requireLearnerDataSubject } from '../../../_/learner-data-subject.mjs';
 import 'node:http';
 import 'node:https';

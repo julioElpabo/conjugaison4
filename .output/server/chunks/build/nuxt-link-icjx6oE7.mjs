@@ -1,5 +1,5 @@
 import { defineComponent, shallowRef, h, resolveComponent, computed, unref } from 'vue';
-import { aK as parseQuery, aL as hasProtocol, aM as joinURL, aN as isScriptProtocol, aO as withTrailingSlash, aP as withoutTrailingSlash } from '../nitro/nitro.mjs';
+import { aP as parseQuery, aQ as hasProtocol, aR as joinURL, aS as isScriptProtocol, aT as withTrailingSlash, aU as withoutTrailingSlash } from '../nitro/nitro.mjs';
 import { d as useRouter, e as encodeRoutePath, r as resolveRouteObject, n as navigateTo, f as useNuxtApp, g as useRuntimeConfig, h as nuxtLinkDefaults } from './server.mjs';
 
 const firstNonUndefined = (...args) => args.find((arg) => arg !== void 0);

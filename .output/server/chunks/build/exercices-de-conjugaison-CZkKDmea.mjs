@@ -1,7 +1,7 @@
 import { _ as __nuxt_component_0 } from './nuxt-link-icjx6oE7.mjs';
 import { defineComponent, computed, unref, withCtx, createTextVNode, toDisplayString, useSSRContext } from 'vue';
 import { ssrRenderAttrs, ssrRenderComponent, ssrInterpolate, ssrRenderList } from 'vue/server-renderer';
-import { aG as localeLanguageTag } from '../nitro/nitro.mjs';
+import { aL as localeLanguageTag } from '../nitro/nitro.mjs';
 import { a as useLanguagePreferences, b as useRoute, p as publicLearningCopy, u as useHead, g as useRuntimeConfig } from './server.mjs';
 import { b as localizedExercise } from '../_/content.mjs';
 import { W as WizardChallengeWorkspace } from './WizardChallengeWorkspace-B1GrEYA9.mjs';

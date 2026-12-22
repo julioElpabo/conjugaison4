@@ -4,7 +4,7 @@ import { faSpinner, faStop, faVolume, faChevronRight, faChevronDown } from '@for
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { z as translateUiMessage, a as useLanguagePreferences } from './server.mjs';
 import { _ as _export_sfc } from './_plugin-vue_export-helper-1tPrXgE0.mjs';
-import { w as withDutchVariants, bK as grammarModeCode, b8 as compoundSimpleTense, b6 as AUXILIARY_SIMPLE_TENSES, b5 as hasMultipleAuxiliaryModels, bL as auxiliaryLemmaForForm, bu as withSwissObjectAliases, b7 as VARIABLE_AUXILIARY_EXPLANATION } from '../nitro/nitro.mjs';
+import { w as withDutchVariants, bP as grammarModeCode, bd as compoundSimpleTense, bb as AUXILIARY_SIMPLE_TENSES, ba as hasMultipleAuxiliaryModels, bQ as auxiliaryLemmaForForm, bz as withSwissObjectAliases, bc as VARIABLE_AUXILIARY_EXPLANATION } from '../nitro/nitro.mjs';
 import { b as COACH_EXPLANATION_APPROACHES, a as COACH_HELP_ENGINE_KEYS } from '../_/coach.mjs';
 import { c as coachHelpProfile, e as decomposeConjugationForm, f as buildConjugationEndingsHtml, g as buildConjugationBaseHtml, h as buildPassiveVoiceHelpHtml, j as buildPassiveVoiceMethodHtml, i as inferCompoundAuxiliary, k as buildCompleteConjugationAdviceHtml, n as normalizeCoachHelpEngineKey, a as auditRenderedCoachHelp } from '../_/coach-help-audit.mjs';
 import { a as bareNearFutureInfinitive, n as nearFutureReflexivePronoun, c as isPronominalNearFutureInfinitive, i as isNearFutureTense } from '../_/near-future.mjs';

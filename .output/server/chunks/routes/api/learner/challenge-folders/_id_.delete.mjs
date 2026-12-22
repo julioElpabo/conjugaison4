@@ -1,4 +1,4 @@
-import { d as defineEventHandler, s as setResponseHeader, c as createError, g as getRouterParam, ah as parseChallengeFolderId, ai as deleteChallengeFolder, u as useDatabase, a0 as PublicInputError, ag as SavedChallengeFolderError } from '../../../../nitro/nitro.mjs';
+import { d as defineEventHandler, s as setResponseHeader, c as createError, g as getRouterParam, ak as parseChallengeFolderId, al as deleteChallengeFolder, u as useDatabase, a3 as PublicInputError, aj as SavedChallengeFolderError } from '../../../../nitro/nitro.mjs';
 import { g as getLearnerSession } from '../../../../_/learner-session.mjs';
 import 'node:http';
 import 'node:https';

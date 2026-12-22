@@ -1,7 +1,7 @@
 import { f as condensedConjugationExample, w as withoutIndicativeMode, g as literaryIdentificationCoachHelpBlocks, v as visibleCoachHelpBlocks, h as areOnlyIndicativeTenses, c as coachHelpQuestionVariables, l as localizedCoachVerbDefinition, s as sanitizeCoachHtml, _ as __nuxt_component_0 } from './CoachHelpPanel-Cf5l2r2n.mjs';
 import { defineComponent, computed, ref, shallowRef, watch, markRaw, reactive, useTemplateRef, unref, createVNode, resolveDynamicComponent, nextTick, useSSRContext } from 'vue';
 import { ssrRenderTeleport, ssrRenderStyle, ssrRenderClass, ssrRenderAttr, ssrInterpolate, ssrRenderList, ssrRenderComponent, ssrIncludeBooleanAttr, ssrRenderVNode } from 'vue/server-renderer';
-import { b8 as compoundSimpleTense, b3 as conjugationRequiresSubjectPronoun, b5 as hasMultipleAuxiliaryModels, w as withDutchVariants, bt as SUBJECT_PRONOUN_PLACEHOLDER, aa as questionExerciseKind, be as providedSubjunctiveInputPrefix, bd as conjugationAnswerPlaceholder, as as learnerErrorDetailText } from '../nitro/nitro.mjs';
+import { bd as compoundSimpleTense, b8 as conjugationRequiresSubjectPronoun, ba as hasMultipleAuxiliaryModels, w as withDutchVariants, by as SUBJECT_PRONOUN_PLACEHOLDER, ad as questionExerciseKind, bj as providedSubjunctiveInputPrefix, bi as conjugationAnswerPlaceholder, av as learnerErrorDetailText } from '../nitro/nitro.mjs';
 import { c as conjugationInputGuidance, L as LearnerErrorFeedback, I as InfinitiveCoachHelp, S as ShareExerciseSummaryDialog, V as VerbConsultationModal } from '../_/conjugation-input-guidance.mjs';
 import { faStop, faBullhorn, faSpinner, faVolume, faArrowUpFromBracket, faPrint } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';

@@ -1,4 +1,4 @@
-import { d as defineEventHandler, a as getQuery, c as createError, u as useDatabase } from '../../../nitro/nitro.mjs';
+import { d as defineEventHandler, a as getQuery, c as createError, f as analyticsReportDatabase, u as useDatabase } from '../../../nitro/nitro.mjs';
 import { r as requireAdministrator } from '../../../_/session.mjs';
 import 'node:http';
 import 'node:https';
@@ -82,7 +82,7 @@ const analytics_get = defineEventHandler(async (event) => {
   const sessionParams = window === "range" ? [startDate, endDate] : [liveMinutes];
   const rangeDays = Math.max(1, Math.ceil((Date.parse(`${endDate}T12:00:00Z`) - Date.parse(`${startDate}T12:00:00Z`)) / 864e5) + 1);
   const seriesFormat = window !== "range" ? "%Y-%m-%d %H:%i:00" : rangeDays <= 2 ? "%Y-%m-%d %H:00:00" : "%Y-%m-%d";
-  const database = useDatabase();
+  const database = window === "range" ? await analyticsReportDatabase(useDatabase(), startDate, endDate) : useDatabase();
   let local = emptyOverview();
   try {
     const [[summary], [pageViewRows], [connectedAccountsRows], [eventRows], [devices], [languages], [activity], [eventSeries], [sessionSeries], [presentationSeries], [languageSeries], [featureUsageRows]] = await Promise.all([

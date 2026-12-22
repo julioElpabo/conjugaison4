@@ -1,4 +1,4 @@
-import { d as defineEventHandler, s as setResponseHeader, c as createError, $ as normalizeDefiCode, g as getRouterParam, az as parseSavedChallengeMetadata, aA as updateSavedChallengeMetadata, u as useDatabase, a0 as PublicInputError } from '../../../../nitro/nitro.mjs';
+import { d as defineEventHandler, s as setResponseHeader, c as createError, a2 as normalizeDefiCode, g as getRouterParam, aC as parseSavedChallengeMetadata, aD as updateSavedChallengeMetadata, u as useDatabase, a3 as PublicInputError } from '../../../../nitro/nitro.mjs';
 import { g as getLearnerSession } from '../../../../_/learner-session.mjs';
 import { r as readLimitedJsonBody } from '../../../../_/limited-json-body.mjs';
 import 'node:http';

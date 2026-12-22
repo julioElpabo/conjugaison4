@@ -1,4 +1,4 @@
-import { c as createError, ab as SELECTABLE_EXERCISE_KINDS, ac as exerciseKindFor, ad as parseChallengePersonIds, a0 as PublicInputError } from '../nitro/nitro.mjs';
+import { c as createError, ae as SELECTABLE_EXERCISE_KINDS, af as exerciseKindFor, ag as parseChallengePersonIds, a3 as PublicInputError } from '../nitro/nitro.mjs';
 import { r as restoreDiagnosticReference } from './learner-question-snapshot.mjs';
 import { createHash } from 'node:crypto';
 

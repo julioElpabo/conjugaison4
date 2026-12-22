@@ -1,6 +1,6 @@
 import { defineComponent, computed, useSSRContext } from 'vue';
 import { ssrRenderComponent } from 'vue/server-renderer';
-import { aG as localeLanguageTag } from '../nitro/nitro.mjs';
+import { aL as localeLanguageTag } from '../nitro/nitro.mjs';
 import { a as useLanguagePreferences, b as useRoute, p as publicLearningCopy, u as useHead, g as useRuntimeConfig } from './server.mjs';
 import { W as WizardChallengeWorkspace } from './WizardChallengeWorkspace-B1GrEYA9.mjs';
 import 'node:http';

@@ -1,0 +1,4 @@
+const AdminAnalyticsPreparation_vue_vue_type_style_index_0_scoped_5cf310a2_lang = ".analytics-preparation[data-v-5cf310a2]{padding:12px 16px}.analytics-preparation summary[data-v-5cf310a2]{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;cursor:pointer;color:var(--admin-navy)}.analytics-preparation summary span[data-v-5cf310a2]{font-size:.8rem;color:var(--admin-muted)}.analytics-preparation__body[data-v-5cf310a2]{display:grid;gap:10px;margin-top:14px;font-size:.85rem;line-height:1.6}.analytics-preparation__body p[data-v-5cf310a2]{margin:0}.analytics-preparation__body code[data-v-5cf310a2]{overflow-wrap:anywhere}.analytics-preparation__body button[data-v-5cf310a2]{justify-self:start}@media(max-width:450px){.analytics-preparation summary[data-v-5cf310a2]{align-items:flex-start;flex-direction:column}}";
+
+export { AdminAnalyticsPreparation_vue_vue_type_style_index_0_scoped_5cf310a2_lang as A };
+//# sourceMappingURL=charts-styles-1.mjs-DojHMnAN.mjs.map

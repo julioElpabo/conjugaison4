@@ -1,5 +1,5 @@
 import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { computed, hasInjectionContext, inject, toRef, isRef, watch, getCurrentInstance, ref, customRef, defineComponent, createElementBlock, defineAsyncComponent, h, unref, shallowRef, provide, shallowReactive, Suspense, Fragment, useSSRContext, createApp, withCtx, createVNode, onErrorCaptured, onServerPrefetch, resolveDynamicComponent, reactive, effectScope, nextTick, mergeProps, getCurrentScope, isReadonly, isShallow, isReactive, toRaw } from 'vue';
-import { aF as SUPPORTED_LOCALES, w as withDutchVariants, bu as withSwissObjectAliases, bv as parseURL, bw as encodePath, bx as decodePath, by as localeFromPath, z as normalizeLocale, bz as getRequestHeaders, bA as klona, aL as hasProtocol, aN as isScriptProtocol, aM as joinURL, c as createError$1, bB as withQuery, L as getRequestURL, bC as DEFAULT_LANGUAGE_PREFERENCES, aJ as localizePath, bD as getRequestHeader, bE as isEqual, bF as sanitizeStatusCode, bG as getContext, t as setCookie, x as getCookie, v as deleteCookie, bH as $fetch, aG as localeLanguageTag, bI as defu, R as stripLocaleFromPath, aR as executeAsync, bJ as DEFAULT_INTERFACE_LOCALE } from '../nitro/nitro.mjs';
+import { aK as SUPPORTED_LOCALES, w as withDutchVariants, bz as withSwissObjectAliases, bA as parseURL, bB as encodePath, bC as decodePath, bD as localeFromPath, D as normalizeLocale, bE as getRequestHeaders, bF as klona, aQ as hasProtocol, aS as isScriptProtocol, aR as joinURL, c as createError$1, bG as withQuery, O as getRequestURL, bH as DEFAULT_LANGUAGE_PREFERENCES, aO as localizePath, bI as getRequestHeader, bJ as isEqual, bK as sanitizeStatusCode, bL as getContext, y as setCookie, A as getCookie, z as deleteCookie, bM as $fetch, aL as localeLanguageTag, bN as defu, U as stripLocaleFromPath, aW as executeAsync, bO as DEFAULT_INTERFACE_LOCALE } from '../nitro/nitro.mjs';
 import { u as useHead$1, a as useSeoMeta$1, h as headSymbol, b as baseURL } from '../routes/renderer.mjs';
 import { useRoute as useRoute$1, RouterView, createMemoryHistory, createRouter, START_LOCATION } from 'vue-router';
 import { ssrRenderComponent, ssrRenderSuspense, ssrRenderVNode } from 'vue/server-renderer';
@@ -1813,7 +1813,7 @@ const _routes = [
   {
     name: "admin-charts",
     path: "/admin/charts",
-    component: () => import('./charts-DG3j4IBH.mjs')
+    component: () => import('./charts-DqmsOrSa.mjs')
   },
   {
     name: "admin-coaches",
@@ -1994,7 +1994,7 @@ const _routes = [
   {
     name: "localized-admin-charts",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/charts",
-    component: () => import('./charts-DG3j4IBH.mjs')
+    component: () => import('./charts-DqmsOrSa.mjs')
   },
   {
     name: "localized-admin-coaches",

@@ -1,4 +1,4 @@
-import { an as LEARNER_ERROR_TAXONOMY, d as defineEventHandler, s as setResponseHeader, z as normalizeLocale, a as getQuery, u as useDatabase, al as learnerErrorDetails, as as learnerErrorDetailText, a9 as applicableLearnerErrorTypes } from '../../../nitro/nitro.mjs';
+import { aq as LEARNER_ERROR_TAXONOMY, d as defineEventHandler, s as setResponseHeader, D as normalizeLocale, a as getQuery, u as useDatabase, ao as learnerErrorDetails, av as learnerErrorDetailText, ac as applicableLearnerErrorTypes } from '../../../nitro/nitro.mjs';
 import { r as requireLearnerDataSubject } from '../../../_/learner-data-subject.mjs';
 import 'node:http';
 import 'node:https';

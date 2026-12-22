@@ -1,4 +1,4 @@
-import { d as defineEventHandler, T as getExerciseSummary, g as getRouterParam, s as setResponseHeader, U as ExerciseSummaryInputError, c as createError, V as ExerciseSummaryNotFoundError } from '../../../nitro/nitro.mjs';
+import { d as defineEventHandler, W as getExerciseSummary, g as getRouterParam, s as setResponseHeader, X as ExerciseSummaryInputError, c as createError, Y as ExerciseSummaryNotFoundError } from '../../../nitro/nitro.mjs';
 import { a as assertPublicApiRateLimit, P as PUBLIC_RATE_LIMITS } from '../../../_/public-api-rate-limit.mjs';
 import 'node:http';
 import 'node:https';

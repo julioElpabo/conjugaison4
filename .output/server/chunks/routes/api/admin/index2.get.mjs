@@ -1,4 +1,4 @@
-import { d as defineEventHandler, u as useDatabase, n as getCatalogue, o as listChallengePresetCategories, q as listStoredChallengePresets } from '../../../nitro/nitro.mjs';
+import { d as defineEventHandler, u as useDatabase, t as getCatalogue, v as listChallengePresetCategories, x as listStoredChallengePresets } from '../../../nitro/nitro.mjs';
 import { r as requireAdministrator } from '../../../_/session.mjs';
 import 'node:http';
 import 'node:https';

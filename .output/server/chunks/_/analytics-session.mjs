@@ -1,4 +1,4 @@
-import { x as getCookie, t as setCookie, L as getRequestURL, R as stripLocaleFromPath } from '../nitro/nitro.mjs';
+import { A as getCookie, y as setCookie, O as getRequestURL, U as stripLocaleFromPath } from '../nitro/nitro.mjs';
 import { randomUUID } from 'node:crypto';
 
 const COOKIE_NAME = "tatitotu_session";

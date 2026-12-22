@@ -1,4 +1,4 @@
-import { d as defineEventHandler, a as getQuery, c as createError, u as useDatabase, aS as challengePresetDefinitions } from '../../../nitro/nitro.mjs';
+import { d as defineEventHandler, a as getQuery, c as createError, f as analyticsReportDatabase, u as useDatabase, aX as challengePresetDefinitions } from '../../../nitro/nitro.mjs';
 import { r as requireAdministrator } from '../../../_/session.mjs';
 import 'node:http';
 import 'node:https';
@@ -139,7 +139,7 @@ const analyticsUsage_get = defineEventHandler(async (event) => {
   const actorClause = actor === "all" ? "" : ` AND ${actorExpression}=?`;
   const parameters = [startDate, endDate];
   if (actor !== "all") parameters.push(actor);
-  const database = useDatabase();
+  const database = await analyticsReportDatabase(useDatabase(), startDate, endDate);
   const [events] = await database.execute(`
     SELECT event_name AS eventName, ${actorExpression} AS actorType, session_id AS sessionId,
            JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.feature')) AS feature,

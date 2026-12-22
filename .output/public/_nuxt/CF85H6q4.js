@@ -1,0 +1,1 @@
+import e from"./Dg6226at.js";import{e as o,g as r,o as t}from"./BqDm-OJ3.js";import"./FOl8D9E8.js";import"./B_tsrRgF.js";import"./B5mpAxFZ.js";import"./DlAUqK2U.js";const u=o({__name:"phrases",setup(p){return(a,m)=>(t(),r(e))}});export{u as default};

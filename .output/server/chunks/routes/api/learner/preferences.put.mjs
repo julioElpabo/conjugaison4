@@ -1,4 +1,4 @@
-import { d as defineEventHandler, s as setResponseHeader, c as createError, aq as parseLearnerPreferencesPatch, a0 as PublicInputError, ar as updateLearnerPreferences, u as useDatabase } from '../../../nitro/nitro.mjs';
+import { d as defineEventHandler, s as setResponseHeader, c as createError, at as parseLearnerPreferencesPatch, a3 as PublicInputError, au as updateLearnerPreferences, u as useDatabase } from '../../../nitro/nitro.mjs';
 import { g as getLearnerSession } from '../../../_/learner-session.mjs';
 import { r as readLimitedJsonBody } from '../../../_/limited-json-body.mjs';
 import 'node:http';

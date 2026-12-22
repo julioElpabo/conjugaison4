@@ -2,7 +2,7 @@ import { _ as __nuxt_component_0 } from './nuxt-link-icjx6oE7.mjs';
 import { defineComponent, withAsyncContext, computed, mergeProps, unref, withCtx, createTextVNode, toDisplayString, createVNode, useSSRContext } from 'vue';
 import { ssrRenderAttrs, ssrInterpolate, ssrRenderComponent, ssrRenderList } from 'vue/server-renderer';
 import { t as tenseExercisePage, r as relatedTenseExercisePages } from '../_/tense-exercise-pages.mjs';
-import { aG as localeLanguageTag } from '../nitro/nitro.mjs';
+import { aL as localeLanguageTag } from '../nitro/nitro.mjs';
 import { b as useRoute, a as useLanguagePreferences, n as navigateTo, o as createError, p as publicLearningCopy, u as useHead, t as useSeoMeta } from './server.mjs';
 import { b as localizedExercise } from '../_/content.mjs';
 import { _ as _export_sfc } from './_plugin-vue_export-helper-1tPrXgE0.mjs';

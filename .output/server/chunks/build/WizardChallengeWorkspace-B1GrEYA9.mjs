@@ -1,6 +1,6 @@
 import { defineComponent, defineAsyncComponent, ref, computed, shallowRef, useTemplateRef, watch, markRaw, withAsyncContext, mergeProps, unref, createVNode, resolveDynamicComponent, nextTick, reactive, withCtx, createTextVNode, toDisplayString, useSSRContext } from 'vue';
 import { ssrRenderAttrs, ssrRenderClass, ssrInterpolate, ssrRenderAttr, ssrIncludeBooleanAttr, ssrRenderStyle, ssrRenderComponent, ssrRenderList, ssrRenderVNode, ssrRenderTeleport } from 'vue/server-renderer';
-import { a$ as challengePresetGroupLabels, R as stripLocaleFromPath, b9 as exerciseKindsFor, bn as DEFAULT_SHARED_CHALLENGE_OPTIONS, bo as legacyComplementOptions, bp as CHALLENGE_PERSON_CHOICES, bq as legacyComplementConfig, ac as exerciseKindFor, a_ as challengePresetGroupOrder, br as ultimateChallengeId, bs as CHALLENGE_PERSON_IDS } from '../nitro/nitro.mjs';
+import { b4 as challengePresetGroupLabels, U as stripLocaleFromPath, be as exerciseKindsFor, bs as DEFAULT_SHARED_CHALLENGE_OPTIONS, bt as legacyComplementOptions, bu as CHALLENGE_PERSON_CHOICES, bv as legacyComplementConfig, af as exerciseKindFor, b3 as challengePresetGroupOrder, bw as ultimateChallengeId, bx as CHALLENGE_PERSON_IDS } from '../nitro/nitro.mjs';
 import { a as useZazizozuDiscovery, g as guidedTourCopy, _ as _imports_0$1 } from '../_/guided-tour.mjs';
 import { a as useLanguagePreferences, b as useRoute, x as useRequestURL, c as useState, i as useRequestHeaders, n as navigateTo } from './server.mjs';
 import { _ as _export_sfc } from './_plugin-vue_export-helper-1tPrXgE0.mjs';

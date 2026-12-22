@@ -1,7 +1,7 @@
 import { _ as __nuxt_component_0 } from './nuxt-link-icjx6oE7.mjs';
 import { defineComponent, computed, mergeProps, unref, withCtx, createVNode, createTextVNode, toDisplayString, useSSRContext } from 'vue';
 import { ssrRenderAttrs, ssrRenderComponent, ssrInterpolate, ssrRenderList, ssrRenderAttr } from 'vue/server-renderer';
-import { w as withDutchVariants, aG as localeLanguageTag } from '../nitro/nitro.mjs';
+import { w as withDutchVariants, aL as localeLanguageTag } from '../nitro/nitro.mjs';
 import { i as isModeLandingSlug, m as modeLandingPage } from '../_/mode-landing-pages.mjs';
 import { m as modeTensePage } from '../_/mode-tense-pages.mjs';
 import { l as localizedLesson, a as localizedEndings } from '../_/content.mjs';

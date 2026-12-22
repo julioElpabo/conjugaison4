@@ -1,4 +1,4 @@
-import { d as defineEventHandler, s as setResponseHeader, c as createError, g as getRouterParam, ah as parseChallengeFolderId, aj as parseChallengeFolderPatch, ak as updateChallengeFolder, u as useDatabase, a0 as PublicInputError, ag as SavedChallengeFolderError } from '../../../../nitro/nitro.mjs';
+import { d as defineEventHandler, s as setResponseHeader, c as createError, g as getRouterParam, ak as parseChallengeFolderId, am as parseChallengeFolderPatch, an as updateChallengeFolder, u as useDatabase, a3 as PublicInputError, aj as SavedChallengeFolderError } from '../../../../nitro/nitro.mjs';
 import { g as getLearnerSession } from '../../../../_/learner-session.mjs';
 import { r as readLimitedJsonBody } from '../../../../_/limited-json-body.mjs';
 import 'node:http';

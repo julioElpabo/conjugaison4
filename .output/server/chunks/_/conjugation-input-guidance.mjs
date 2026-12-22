@@ -5,7 +5,7 @@ import { c as coachHelpProfile } from './coach-help-audit.mjs';
 import { b as infinitiveHelpVerb, c as infinitiveIdentificationGroupHints, d as infinitiveIdentificationEndingHints, e as INFINITIVE_AMBIGUITY_NOTICE } from './infinitive-identification2.mjs';
 import { a as useLanguagePreferences, g as useRuntimeConfig } from '../build/server.mjs';
 import { _ as _export_sfc } from '../build/_plugin-vue_export-helper-1tPrXgE0.mjs';
-import { w as withDutchVariants, b0 as localizedLearnerErrorMessage, b1 as learnerErrorInsteadOf, b2 as learnerErrorMorePoints, b3 as conjugationRequiresSubjectPronoun } from '../nitro/nitro.mjs';
+import { w as withDutchVariants, b5 as localizedLearnerErrorMessage, b6 as learnerErrorInsteadOf, b7 as learnerErrorMorePoints, b8 as conjugationRequiresSubjectPronoun } from '../nitro/nitro.mjs';
 import { i as isFiniteConjugationMode, c as conjugationModeOrder, a as conjugationTenseOrder, d as conjugationTenseRow, b as conjugationTenseLabel } from './conjugation-display.mjs';
 
 const _sfc_main$4 = /* @__PURE__ */ defineComponent({

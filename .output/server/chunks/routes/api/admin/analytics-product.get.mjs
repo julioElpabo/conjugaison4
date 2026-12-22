@@ -1,4 +1,4 @@
-import { d as defineEventHandler, s as setResponseHeader, a as getQuery, c as createError, u as useDatabase } from '../../../nitro/nitro.mjs';
+import { d as defineEventHandler, s as setResponseHeader, a as getQuery, c as createError, f as analyticsReportDatabase, u as useDatabase } from '../../../nitro/nitro.mjs';
 import { r as requireAdministrator } from '../../../_/session.mjs';
 import 'node:http';
 import 'node:https';
@@ -82,7 +82,7 @@ const analyticsProduct_get = defineEventHandler(async (event) => {
   if (startDate > endDate) throw createError({ statusCode: 400, statusMessage: "La date de d\xE9but doit pr\xE9c\xE9der la date de fin." });
   const actorClause = actor === "all" ? "" : " AND COALESCE(actor_type, 'anonymous')=?";
   const parameters = actor === "all" ? [startDate, endDate] : [startDate, endDate, actor];
-  const database = useDatabase();
+  const database = await analyticsReportDatabase(useDatabase(), startDate, endDate);
   const [[rows], [coachRows]] = await Promise.all([
     database.execute(`
     SELECT event_name AS eventName, session_id AS sessionId,

@@ -53,9 +53,16 @@ test('MariaDB : reprise par lots, rollback, verrou, équivalence des totaux et s
     const [[pending]] = await db.query('SELECT status,processed_events FROM analytics_rollup_days WHERE day=?', [first])
     assert.equal(pending.status, 'pending'); assert.equal(Number(pending.processed_events), ROLLUP_BATCH_SIZE)
     await assert.rejects(analyticsReportDatabase(database, before(29), today), error => error.statusCode === 503)
-    const final = await runAnalyticsRollupBatch(database)
+    // Une journée plus récente redevient éligible (par exemple après invalidation).
+    // La journée ancienne déjà entamée doit finir avant celle qui n'a pas commencé.
+    await db.query('DELETE FROM analytics_event_daily WHERE day=?', [second])
+    await db.query("UPDATE analytics_rollup_days SET status='pending',processed_events=0,cursor_at=NULL,cursor_id=0,completed_at=NULL WHERE day=?", [second])
+    const final = await runAnalyticsRollupBatch(database, { maxBatches: 1 })
     assert.equal(final.events, 3)
     assert.equal(final.completedDays, 1)
+    const resumed = await runAnalyticsRollupBatch(database, { maxBatches: 1 })
+    assert.equal(resumed.events, 1)
+    assert.equal(resumed.completedDays, 1)
     assert.equal((await runAnalyticsRollupBatch(database)).events, 0, 'rejouer ne double pas les compteurs')
     assert.ok((await db.query('SELECT COUNT(*) AS n FROM analytics_event_daily'))[0][0].n < 10, 'plus de 2000 événements deviennent moins de dix groupes')
     await db.query("CREATE TEMPORARY TABLE analytics_sessions(session_id CHAR(36) PRIMARY KEY,interface_locale VARCHAR(8)) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci")

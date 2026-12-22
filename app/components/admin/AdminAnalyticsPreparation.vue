@@ -48,8 +48,9 @@ onBeforeUnmount(() => { version++; controller?.abort(); if (timer) clearTimeout(
       <p v-if="error" role="alert">{{ error }}</p>
       <p v-if="state?.lastActivity">Dernière activité : {{ new Date(state.lastActivity).toLocaleString('fr-CH') }}.</p>
       <p>Dans Plesk, ouvre <strong>Scheduled Tasks → Add Task → Run a PHP script</strong>. Choisis PHP 8.3 ou plus récent, puis renseigne :</p>
-      <p><strong>Script :</strong> <code>conjugaison-production/scripts/run-analytics-cron.php</code></p>
-      <p><strong>Fréquence :</strong> chaque minute, soit <code>* * * * *</code> en mode Cron. Active les notifications en cas d’erreur, puis teste avec <strong>Run Now</strong>.</p>
+      <p><strong>Script :</strong> sélectionne <code>conjugaison-production/scripts/run-analytics-cron.php</code> avec l’icône dossier. La tâche doit appartenir à l’abonnement <strong>tatitotu.ch</strong> et à l’utilisateur système <strong>tatitotu-ch</strong>.</p>
+      <p><strong>With arguments :</strong> <code>--daily</code>.</p>
+      <p><strong>Fréquence :</strong> <strong>Daily</strong>, à <strong>03:00</strong>. Le lanceur enchaîne les petits lots pendant cinq minutes au maximum et reprend au prochain passage s’il reste du travail. Active <strong>Errors only</strong>, puis teste avec <strong>Run Now</strong>.</p>
       <p>Le lanceur utilise sa configuration privée, créée au démarrage. Aucun mot de passe MySQL ni secret n’est à saisir dans la tâche.</p>
       <button class="admin-button admin-button--small" type="button" @click="refresh">Vérifier la préparation</button>
     </div>

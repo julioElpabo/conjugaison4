@@ -12,3 +12,6 @@ cle-google/
 /cloudflare/
 
 .nuxt-typecheck
+
+# Secrets locaux du lanceur de statistiques (hors racine publique).
+.private/

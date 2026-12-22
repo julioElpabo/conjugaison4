@@ -1,3 +1,4 @@
+import { analyticsReportDatabase } from '../../services/analytics-rollups'
 import type { RowDataPacket } from 'mysql2/promise'
 import type { AnalyticsBreakdownItem, AnalyticsOverview, AnalyticsResponse, AnalyticsSeriesPoint, AnalyticsWindow } from '../../../shared/types/analytics'
 import { ANALYTICS_EVENTS } from '../../../shared/types/analytics'
@@ -70,7 +71,9 @@ export default defineEventHandler(async (event) => {
   const sessionParams = window === 'range' ? [startDate, endDate] : [liveMinutes]
   const rangeDays = Math.max(1, Math.ceil((Date.parse(`${endDate}T12:00:00Z`) - Date.parse(`${startDate}T12:00:00Z`)) / 86400000) + 1)
   const seriesFormat = window !== 'range' ? '%Y-%m-%d %H:%i:00' : rangeDays <= 2 ? '%Y-%m-%d %H:00:00' : '%Y-%m-%d'
-  const database = useDatabase()
+  const database = window === 'range'
+    ? await analyticsReportDatabase(useDatabase(), startDate, endDate)
+    : useDatabase()
   let local = emptyOverview()
 
   try {

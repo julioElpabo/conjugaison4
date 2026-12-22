@@ -1,3 +1,4 @@
+import { analyticsReportDatabase } from '../../services/analytics-rollups'
 
 import type { RowDataPacket } from 'mysql2/promise'
 import type {
@@ -88,7 +89,7 @@ export default defineEventHandler(async (event): Promise<AnalyticsProductRespons
 
   const actorClause = actor === 'all' ? '' : ' AND COALESCE(actor_type, \'anonymous\')=?'
   const parameters = actor === 'all' ? [startDate, endDate] : [startDate, endDate, actor]
-  const database = useDatabase()
+  const database = await analyticsReportDatabase(useDatabase(), startDate, endDate)
   const [[rows], [coachRows]] = await Promise.all([
     database.execute<ProductEventRow[]>(`
     SELECT event_name AS eventName, session_id AS sessionId,

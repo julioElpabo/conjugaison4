@@ -5,10 +5,33 @@ import { w as withDutchVariants } from '../nitro/nitro.mjs';
 
 const ZAZIZOZU_CLICKED_KEY = "tatitotu.zazizozu.clicked";
 const ZAZIZOZU_ROTATION_KEY = "tatitotu.zazizozu.rotation";
-function nextZazizozuDiscoveryVisit(storage) {
+const ZAZIZOZU_DISCOVERY_PAUSE_MS = 21 * 24 * 60 * 60 * 1e3;
+function isZazizozuDiscoveryPaused(storage, now = Date.now()) {
+  try {
+    const saved = storage.getItem(ZAZIZOZU_CLICKED_KEY);
+    if (!saved) return false;
+    if (saved === "1") {
+      storage.setItem(ZAZIZOZU_CLICKED_KEY, String(now));
+      return true;
+    }
+    const clickedAt = Number(saved);
+    if (!Number.isSafeInteger(clickedAt) || clickedAt <= 0) return false;
+    if (clickedAt > now) {
+      storage.setItem(ZAZIZOZU_CLICKED_KEY, String(now));
+      return true;
+    }
+    if (now - clickedAt < ZAZIZOZU_DISCOVERY_PAUSE_MS) return true;
+    storage.setItem(ZAZIZOZU_CLICKED_KEY, "");
+    storage.setItem(ZAZIZOZU_ROTATION_KEY, "0");
+    return false;
+  } catch {
+    return true;
+  }
+}
+function nextZazizozuDiscoveryVisit(storage, now = Date.now()) {
   var _a;
   try {
-    if (storage.getItem(ZAZIZOZU_CLICKED_KEY) === "1") return false;
+    if (isZazizozuDiscoveryPaused(storage, now)) return false;
     const saved = (_a = storage.getItem(ZAZIZOZU_ROTATION_KEY)) != null ? _a : "0";
     const rotation = /^[0-3]$/u.test(saved) ? Number(saved) : 0;
     storage.setItem(ZAZIZOZU_ROTATION_KEY, String((rotation + 1) % 4));
@@ -17,9 +40,9 @@ function nextZazizozuDiscoveryVisit(storage) {
     return false;
   }
 }
-function rememberZazizozuDiscoveryClick(storage) {
+function rememberZazizozuDiscoveryClick(storage, now = Date.now()) {
   try {
-    storage.setItem(ZAZIZOZU_CLICKED_KEY, "1");
+    storage.setItem(ZAZIZOZU_CLICKED_KEY, String(now));
   } catch {
   }
 }
@@ -29,9 +52,9 @@ function useZazizozuDiscovery(eligible) {
   const mounted = ref(false);
   const selected = ref(false);
   const { clicked, rememberClick } = useZazizozuDiscoveryClick();
-  watch([mounted, eligible], ([ready, allowed]) => {
+  watch([mounted, eligible, clicked], ([ready, allowed, paused]) => {
     selected.value = false;
-    if (!ready || !allowed || clicked.value) return;
+    if (!ready || !allowed || paused) return;
     try {
       selected.value = nextZazizozuDiscoveryVisit((void 0).localStorage);
     } catch {

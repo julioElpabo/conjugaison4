@@ -1,5 +1,5 @@
 import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { computed, hasInjectionContext, inject, toRef, isRef, watch, getCurrentInstance, ref, customRef, defineComponent, createElementBlock, defineAsyncComponent, h, unref, shallowRef, provide, shallowReactive, Suspense, Fragment, useSSRContext, createApp, withCtx, createVNode, onErrorCaptured, onServerPrefetch, resolveDynamicComponent, reactive, effectScope, nextTick, mergeProps, getCurrentScope, isReadonly, isShallow, isReactive, toRaw } from 'vue';
-import { aF as SUPPORTED_LOCALES, w as withDutchVariants, bu as withSwissObjectAliases, bv as parseURL, bw as encodePath, bx as decodePath, by as localeFromPath, z as normalizeLocale, bz as getRequestHeaders, bA as klona, aL as hasProtocol, aN as isScriptProtocol, aM as joinURL, c as createError$1, bB as withQuery, L as getRequestURL, bC as DEFAULT_LANGUAGE_PREFERENCES, aJ as localizePath, bD as getRequestHeader, bE as isEqual, bF as sanitizeStatusCode, bG as getContext, t as setCookie, x as getCookie, v as deleteCookie, bH as $fetch, aG as localeLanguageTag, bI as defu, R as stripLocaleFromPath, aU as executeAsync, bJ as DEFAULT_INTERFACE_LOCALE } from '../nitro/nitro.mjs';
+import { aF as SUPPORTED_LOCALES, w as withDutchVariants, bu as withSwissObjectAliases, bv as parseURL, bw as encodePath, bx as decodePath, by as localeFromPath, z as normalizeLocale, bz as getRequestHeaders, bA as klona, aL as hasProtocol, aN as isScriptProtocol, aM as joinURL, c as createError$1, bB as withQuery, L as getRequestURL, bC as DEFAULT_LANGUAGE_PREFERENCES, aJ as localizePath, bD as getRequestHeader, bE as isEqual, bF as sanitizeStatusCode, bG as getContext, t as setCookie, x as getCookie, v as deleteCookie, bH as $fetch, aG as localeLanguageTag, bI as defu, R as stripLocaleFromPath, aR as executeAsync, bJ as DEFAULT_INTERFACE_LOCALE } from '../nitro/nitro.mjs';
 import { u as useHead$1, a as useSeoMeta$1, h as headSymbol, b as baseURL } from '../routes/renderer.mjs';
 import { useRoute as useRoute$1, RouterView, createMemoryHistory, createRouter, START_LOCATION } from 'vue-router';
 import { ssrRenderComponent, ssrRenderSuspense, ssrRenderVNode } from 'vue/server-renderer';
@@ -1833,17 +1833,17 @@ const _routes = [
   {
     name: "admin-feedbacks",
     path: "/admin/feedbacks",
-    component: () => import('./feedbacks-8CE4JO-0.mjs')
+    component: () => import('./feedbacks-CBCS1uyZ.mjs')
   },
   {
     name: "admin-help-verification",
     path: "/admin/help-verification",
-    component: () => import('./help-verification-C_KwjZfY.mjs')
+    component: () => import('./help-verification-D2Eqf0nA.mjs')
   },
   {
     name: "admin-helps",
     path: "/admin/helps",
-    component: () => import('./helps-BGC9fEiP.mjs')
+    component: () => import('./helps-OE9Gza7v.mjs')
   },
   {
     name: "admin-literary-corpus",
@@ -1868,7 +1868,7 @@ const _routes = [
   {
     name: "admin-users",
     path: "/admin/users",
-    component: () => import('./users-BcbwqPvB.mjs')
+    component: () => import('./users-CMCpZGHy.mjs')
   },
   {
     name: "admin-verbes",
@@ -1888,12 +1888,12 @@ const _routes = [
   {
     name: "defi-code",
     path: "/defi/:code()",
-    component: () => import('./_code_-BCF5RQq7.mjs')
+    component: () => import('./_code_-DEGo_lTM.mjs')
   },
   {
     name: "defis-slug",
     path: "/defis/:slug()",
-    component: () => import('./_slug_-Dv6vVXOG.mjs')
+    component: () => import('./_slug_-DuZN4SUl.mjs')
   },
   {
     name: "exercices-parcours",
@@ -1938,7 +1938,7 @@ const _routes = [
   {
     name: "exercices-de-conjugaison",
     path: "/exercices-de-conjugaison",
-    component: () => import('./exercices-de-conjugaison-gMv9JiU4.mjs')
+    component: () => import('./exercices-de-conjugaison-CZkKDmea.mjs')
   },
   {
     name: "mon-compte",
@@ -1949,12 +1949,12 @@ const _routes = [
     name: "my-page",
     path: "/my-page",
     meta: { "middleware": "learner-auth" },
-    component: () => import('./my-page-442xOoSm.mjs')
+    component: () => import('./my-page-CGFv3p8X.mjs')
   },
   {
     name: "nouveau-defi",
     path: "/nouveau-defi",
-    component: () => import('./nouveau-defi-D0KM6mX7.mjs')
+    component: () => import('./nouveau-defi-PGEXO0ex.mjs')
   },
   {
     name: "signin",
@@ -1964,7 +1964,7 @@ const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import('./index-DT5SkMQ2.mjs')
+    component: () => import('./index-BNT76bFz.mjs')
   },
   {
     name: "mode-tense",
@@ -2014,17 +2014,17 @@ const _routes = [
   {
     name: "localized-admin-feedbacks",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/feedbacks",
-    component: () => import('./feedbacks-8CE4JO-0.mjs')
+    component: () => import('./feedbacks-CBCS1uyZ.mjs')
   },
   {
     name: "localized-admin-help-verification",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/help-verification",
-    component: () => import('./help-verification-C_KwjZfY.mjs')
+    component: () => import('./help-verification-D2Eqf0nA.mjs')
   },
   {
     name: "localized-admin-helps",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/helps",
-    component: () => import('./helps-BGC9fEiP.mjs')
+    component: () => import('./helps-OE9Gza7v.mjs')
   },
   {
     name: "localized-admin-literary-corpus",
@@ -2049,7 +2049,7 @@ const _routes = [
   {
     name: "localized-admin-users",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/admin/users",
-    component: () => import('./users-BcbwqPvB.mjs')
+    component: () => import('./users-CMCpZGHy.mjs')
   },
   {
     name: "localized-admin-verbes",
@@ -2069,12 +2069,12 @@ const _routes = [
   {
     name: "localized-defi-code",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/defi/:code()",
-    component: () => import('./_code_-BCF5RQq7.mjs')
+    component: () => import('./_code_-DEGo_lTM.mjs')
   },
   {
     name: "localized-defis-slug",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/defis/:slug()",
-    component: () => import('./_slug_-Dv6vVXOG.mjs')
+    component: () => import('./_slug_-DuZN4SUl.mjs')
   },
   {
     name: "localized-exercices-parcours",
@@ -2119,7 +2119,7 @@ const _routes = [
   {
     name: "localized-exercices-de-conjugaison",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/exercices-de-conjugaison",
-    component: () => import('./exercices-de-conjugaison-gMv9JiU4.mjs')
+    component: () => import('./exercices-de-conjugaison-CZkKDmea.mjs')
   },
   {
     name: "localized-mon-compte",
@@ -2130,12 +2130,12 @@ const _routes = [
     name: "localized-my-page",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/my-page",
     meta: { "middleware": "learner-auth" },
-    component: () => import('./my-page-442xOoSm.mjs')
+    component: () => import('./my-page-CGFv3p8X.mjs')
   },
   {
     name: "localized-nouveau-defi",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/nouveau-defi",
-    component: () => import('./nouveau-defi-D0KM6mX7.mjs')
+    component: () => import('./nouveau-defi-PGEXO0ex.mjs')
   },
   {
     name: "localized-signin",
@@ -2145,7 +2145,7 @@ const _routes = [
   {
     name: "localized-index",
     path: "/:locale(fr|de|en|it|es|nl-NL|nl)/",
-    component: () => import('./index-DT5SkMQ2.mjs')
+    component: () => import('./index-BNT76bFz.mjs')
   },
   {
     name: "localized-mode-tense",
@@ -2813,7 +2813,7 @@ const ServerPlaceholder = defineComponent({
   }
 });
 const layouts = {
-  default: defineAsyncComponent(() => import('./default--SlzXcVA.mjs').then((m) => m.default || m))
+  default: defineAsyncComponent(() => import('./default-C0Z6V0M6.mjs').then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
 const LayoutLoader = defineComponent({

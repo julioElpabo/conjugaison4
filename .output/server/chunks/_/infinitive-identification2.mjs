@@ -60,5 +60,5 @@ function infinitiveIdentificationFeedback(question, answer, translate = french) 
   return translate("L\u2019infinitif est la forme du verbe donn\xE9e dans le dictionnaire.");
 }
 
-export { INFINITIVE_AMBIGUITY_NOTICE as I, infinitiveIdentificationGroupHints as a, infinitiveIdentificationEndingHints as b, infinitiveFormKey as c, INFINITIVE_IDENTIFICATION_INSTRUCTION as d, infinitiveAnswers as e, infinitiveIdentificationHint as f, infinitiveIdentificationFeedback as g, infinitiveHelpVerb as i };
+export { INFINITIVE_IDENTIFICATION_INSTRUCTION as I, infinitiveAnswers as a, infinitiveHelpVerb as b, infinitiveIdentificationGroupHints as c, infinitiveIdentificationEndingHints as d, INFINITIVE_AMBIGUITY_NOTICE as e, infinitiveIdentificationHint as f, infinitiveIdentificationFeedback as g, infinitiveFormKey as i };
 //# sourceMappingURL=infinitive-identification2.mjs.map

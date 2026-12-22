@@ -1,4 +1,4 @@
-import { aU as executeAsync } from '../nitro/nitro.mjs';
+import { aR as executeAsync } from '../nitro/nitro.mjs';
 import { v as defineNuxtRouteMiddleware, a as useLanguagePreferences, n as navigateTo } from './server.mjs';
 import { u as useLearnerAuth } from './useLearnerAuth-tqISusbB.mjs';
 import 'node:http';

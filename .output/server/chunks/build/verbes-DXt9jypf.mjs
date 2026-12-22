@@ -5,7 +5,7 @@ import { u as useAdminAuth, g as getAdminErrorMessage } from './useAdminAuth-Bdf
 import { _ as _export_sfc } from './_plugin-vue_export-helper-1tPrXgE0.mjs';
 import { m as matchingVerbs, n as normalizeVerbSearch } from '../_/verb-search.mjs';
 import { u as useHead } from './server.mjs';
-import { i as isFiniteConjugationMode, c as conjugationModeOrder, a as conjugationTenseOrder, d as conjugationTenseLabel } from '../_/conjugation-display.mjs';
+import { i as isFiniteConjugationMode, c as conjugationModeOrder, a as conjugationTenseOrder, b as conjugationTenseLabel } from '../_/conjugation-display.mjs';
 import { P as withComplementPreposition, O as normalizeComplementPreposition } from '../nitro/nitro.mjs';
 import './nuxt-link-icjx6oE7.mjs';
 import '../routes/renderer.mjs';

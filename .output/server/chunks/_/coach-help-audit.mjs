@@ -1,4 +1,4 @@
-import { b4 as hasMultipleAuxiliaryModels, b5 as AUXILIARY_SIMPLE_TENSES, b6 as VARIABLE_AUXILIARY_EXPLANATION, b7 as compoundSimpleTense } from '../nitro/nitro.mjs';
+import { b5 as hasMultipleAuxiliaryModels, b6 as AUXILIARY_SIMPLE_TENSES, b7 as VARIABLE_AUXILIARY_EXPLANATION, b8 as compoundSimpleTense } from '../nitro/nitro.mjs';
 import { i as isNearFutureTense, a as bareNearFutureInfinitive, c as isPronominalNearFutureInfinitive } from './near-future.mjs';
 import { a as COACH_HELP_ENGINE_KEYS } from './coach.mjs';
 

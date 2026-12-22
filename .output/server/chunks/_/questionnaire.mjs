@@ -1,4 +1,4 @@
-import { b8 as exerciseKindsFor, u as useDatabase, aZ as decodePronominalSelectionId, b9 as includesChallengePerson, aY as generatePronominalRow, a_ as hasVariableAuxiliary, ba as indirectRelative, bb as resolveVariableAuxiliary, b3 as formatConjugationQuestion, b0 as formatAnswer } from '../nitro/nitro.mjs';
+import { b9 as exerciseKindsFor, u as useDatabase, aW as decodePronominalSelectionId, ba as includesChallengePerson, aV as generatePronominalRow, aX as hasVariableAuxiliary, bb as indirectRelative, bc as resolveVariableAuxiliary, b4 as formatConjugationQuestion, aZ as formatAnswer } from '../nitro/nitro.mjs';
 import { i as identifyInfinitives, f as formatNonFiniteQuestion } from './infinitive-identification.mjs';
 import { M as MODE_IDENTIFICATION_INSTRUCTION, T as TENSE_IDENTIFICATION_INSTRUCTION } from './exercise-instructions.mjs';
 import { i as isPassivizableInfinitive } from './passive-voice.mjs';

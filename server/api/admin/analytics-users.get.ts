@@ -1,3 +1,4 @@
+import { analyticsReportDatabase } from '../../services/analytics-rollups'
 
 import { withDutchVariants } from '../../../shared/i18n/dutch-variants'
 import type { RowDataPacket } from 'mysql2/promise'
@@ -94,7 +95,7 @@ export default defineEventHandler(async (event): Promise<AnalyticsUsersResponse>
       ? 'DATE_FORMAT(DATE_SUB(DATE(a.created_at), INTERVAL WEEKDAY(a.created_at) DAY), \'%Y-%m-%d\')'
       : `DATE_FORMAT(a.created_at, '${registrationFormat}')`
   const registrationUnit = rangeDays <= 45 ? 'Jours' : rangeDays <= 210 ? 'Semaines' : 'Mois'
-  const database = useDatabase()
+  const database = await analyticsReportDatabase(useDatabase(), startDate, endDate)
 
   const [[[total]], [[initialTotal]], [[active]], [languageRows], [anonymousLanguageRows], [registrationRows], [[errorReviews]], [[loginSummary]], [[failedLogins]], [connectedFeatureRows]] = await Promise.all([
     database.execute<CountRow[]>(`

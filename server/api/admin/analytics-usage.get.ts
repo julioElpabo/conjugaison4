@@ -1,3 +1,4 @@
+import { analyticsReportDatabase } from '../../services/analytics-rollups'
 import type { RowDataPacket } from 'mysql2/promise'
 import type {
   AnalyticsActorFilter,
@@ -121,7 +122,7 @@ export default defineEventHandler(async (event): Promise<AnalyticsUsageResponse>
   const actorClause = actor === 'all' ? '' : ` AND ${actorExpression}=?`
   const parameters: Array<string> = [startDate, endDate]
   if (actor !== 'all') parameters.push(actor)
-  const database = useDatabase()
+  const database = await analyticsReportDatabase(useDatabase(), startDate, endDate)
   const [events] = await database.execute<UsageEventRow[]>(`
     SELECT event_name AS eventName, ${actorExpression} AS actorType, session_id AS sessionId,
            JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.feature')) AS feature,

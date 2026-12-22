@@ -108,10 +108,10 @@ async function loadActiveTab() {
     } else if (activeTab.value === 'overview') {
       const start = startDate.value
       const end = endDate.value
-      void loadOverviewSupplement(request, start, end)
       const response = await $fetch<AnalyticsResponse>('/api/admin/analytics', { credentials: 'same-origin', query: { window: 'range', start, end }, timeout: 20_000 })
       if (request === requestId) {
         stats.value = response
+        void loadOverviewSupplement(request, start, end)
         void loadGa4(request, 'range', start, end)
       }
     } else if (isProductTab(activeTab.value)) {
@@ -155,6 +155,7 @@ onBeforeUnmount(() => { if (refreshTimer) clearInterval(refreshTimer); document.
       <label><span>Du</span><input v-model="startDate" type="date" :max="endDate" @change="loadActiveTab"></label><label><span>Au</span><input v-model="endDate" type="date" :min="startDate" :max="today" @change="loadActiveTab"></label>
       <label v-if="isProductTab(activeTab) || activeTab === 'usage'"><span>Population</span><select v-model="actor"><option value="all">Tous</option><option value="anonymous">Anonymes</option><option value="learner">Connectés</option></select></label>
     </section>
+    <AdminAnalyticsPreparation v-if="user && activeTab !== 'now'" :start="startDate" :end="endDate" />
     <p v-if="error" class="admin-notice admin-notice--error" role="alert">{{ error }} <button class="admin-button admin-button--small" type="button" @click="loadActiveTab">Réessayer</button></p>
     <p v-if="(activeTab === 'now' || activeTab === 'overview') && ga4Loading" class="admin-notice" role="status">Chargement des données géographiques GA4 en arrière-plan…</p>
     <p v-else-if="(activeTab === 'now' || activeTab === 'overview') && ga4Error" class="admin-notice admin-notice--warning" role="status">{{ ga4Error }}</p>

@@ -1,0 +1,1595 @@
+{
+  "920": {
+    "currentQuestion": {
+      "id": "c-10862",
+      "verbeId": 87,
+      "tenseId": 18,
+      "personId": 7,
+      "titre": "aimer",
+      "consigne": "… les livres | aimer | passé (impératif)",
+      "reponses": [
+        "ayons aimé !",
+        "ayons aimé",
+        "ayons aimé les livres !",
+        "ayons aimé les livres"
+      ],
+      "reponsesPourCorrige": [
+        "ayons aimé les livres !"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "nous aimons"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "nous aimions"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "nous aimerons"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "nous aimâmes"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "nous avons aimé"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "nous aurons aimé"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "nous avions aimé"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "nous eûmes aimé"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "impératif",
+          "answers": [
+            "aimons !",
+            "nous aimons"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous aimions",
+            "nous aimions"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous ayons aimé",
+            "nous ayons aimé"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "nous aimerions"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "nous aurions aimé"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous aimassions",
+            "nous aimassions"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous eussions aimé",
+            "nous eussions aimé"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "nous eussions aimé"
+          ]
+        }
+      ],
+      "infinitif": "aimer",
+      "pronom": "nous",
+      "temps": "passé",
+      "mode": "impératif",
+      "tenseCode": "past",
+      "modeCode": "imperative",
+      "isCompound": true,
+      "pastParticiple": "aimé",
+      "voice": "active",
+      "conjugaison1": "ayons aimé",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "ayons aimé",
+      "complement": "les livres",
+      "complementPosition": "after",
+      "complementFunction": "cod",
+      "saisiePrefixe": "",
+      "agreementReminder": {
+        "kind": "cod-after",
+        "infinitive": "aimer",
+        "complement": "les livres",
+        "preposition": null,
+        "participle": "aimé",
+        "gender": null,
+        "number": null
+      }
+    },
+    "currentVerb": {
+      "id": 87,
+      "infinitif": "aimer",
+      "meaning": "Avoir de l’affection pour une personne ou trouver une chose agréable.",
+      "participePresent": "aimant",
+      "participePasse": "aimé",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 1,
+      "familleConjugaison": "er-regulier",
+      "terminaison": "er",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 1,
+      "niveauCecrl": "A1",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "aimer",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "6P",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [
+        "CIF2"
+      ],
+      "categoriesSemantiques": [
+        "emotion"
+      ],
+      "pronominalisable": true,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "sa famille",
+        "before": "la famille"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 18,
+      "modeId": 3,
+      "code": "past",
+      "name": "passé",
+      "isCompound": true,
+      "selected": false,
+      "example": "Ayons mangé des pâtes !",
+      "mode": {
+        "id": 3,
+        "code": "imperative",
+        "name": "impératif",
+        "order": 30
+      }
+    }
+  },
+  "924": {
+    "currentQuestion": {
+      "id": "c-7908",
+      "verbeId": 95,
+      "tenseId": 5,
+      "personId": 7,
+      "titre": "prendre",
+      "consigne": "nous … une canne | prendre | passé composé (indicatif)",
+      "reponses": [
+        "nous avons pris",
+        "nous avons pris une canne"
+      ],
+      "reponsesPourCorrige": [
+        "nous avons pris une canne"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "nous prenons"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "nous prenions"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "nous prendrons"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "nous prîmes"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "nous aurons pris"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "nous avions pris"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "nous eûmes pris"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "impératif",
+          "answers": [
+            "prenons !",
+            "nous prenons"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous prenions",
+            "nous prenions"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous ayons pris",
+            "nous ayons pris"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "nous prendrions"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "nous aurions pris"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "impératif",
+          "answers": [
+            "ayons pris !",
+            "nous ayons pris"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous prissions",
+            "nous prissions"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que nous eussions pris",
+            "nous eussions pris"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "nous eussions pris"
+          ]
+        }
+      ],
+      "infinitif": "prendre",
+      "pronom": "nous",
+      "temps": "passé composé",
+      "mode": "indicatif",
+      "tenseCode": "compound-past",
+      "modeCode": "indicative",
+      "isCompound": true,
+      "pastParticiple": "pris",
+      "voice": "active",
+      "conjugaison1": "avons pris",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "avons pris",
+      "complement": "une canne",
+      "complementPosition": "after",
+      "complementFunction": "cod",
+      "saisiePrefixe": "nous",
+      "agreementReminder": {
+        "kind": "cod-after",
+        "infinitive": "prendre",
+        "complement": "une canne",
+        "preposition": null,
+        "participle": "pris",
+        "gender": null,
+        "number": null
+      }
+    },
+    "currentVerb": {
+      "id": 95,
+      "infinitif": "prendre",
+      "meaning": "Saisir une personne ou une chose avec la main, ou choisir de l’utiliser.",
+      "auxiliaire": "avoir",
+      "participePasse": "pris",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "prendre",
+      "particularites": []
+    },
+    "currentTense": {
+      "id": 5,
+      "name": "passé composé",
+      "code": "compound-past",
+      "modeId": 2,
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      },
+      "isCompound": true,
+      "selected": true
+    }
+  },
+  "976": {
+    "currentQuestion": {
+      "id": "c-74963",
+      "verbeId": 705,
+      "tenseId": 10,
+      "personId": 6,
+      "titre": "douer",
+      "consigne": "qu'il | douer | présent (subjonctif)",
+      "reponses": [
+        "qu'il doue",
+        "il doue"
+      ],
+      "reponsesPourCorrige": [
+        "qu'il doue"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "il eût doué"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'il eût doué",
+            "il eût doué"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "il aurait doué"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'il ait doué",
+            "il ait doué"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "il eut doué"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "il avait doué"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "il aura doué"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "il a doué"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'il douât",
+            "il douât"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "il douerait"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "il doua"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "il douera"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "il douait"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "il doue"
+          ]
+        }
+      ],
+      "infinitif": "douer",
+      "pronom": "il",
+      "temps": "présent",
+      "mode": "subjonctif",
+      "tenseCode": "present",
+      "modeCode": "subjunctive",
+      "isCompound": false,
+      "pastParticiple": "doué",
+      "voice": "active",
+      "conjugaison1": "doue",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "douions",
+      "radicalReference": {
+        "kind": "present-ils",
+        "label": "ils au présent",
+        "form": "douent",
+        "removableEnding": "ent",
+        "radical": "dou",
+        "targetEnding": "e",
+        "referenceMode": "indicatif",
+        "referenceTense": "présent",
+        "referenceSubject": "ils",
+        "strategy": "remove-ending",
+        "validated": true,
+        "subjunctivePresentReferences": [
+          {
+            "subject": "ils",
+            "form": "douent"
+          },
+          {
+            "subject": "nous",
+            "form": "douons"
+          }
+        ],
+        "subjunctivePresentForms": [
+          {
+            "subject": "je",
+            "form": "doue",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "doues",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "doue",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "douions",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "douiez",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "douent",
+            "personId": 9
+          }
+        ],
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "doue",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "doues",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "doue",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "douions",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "douiez",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "douent",
+            "personId": 9
+          }
+        ]
+      },
+      "saisiePrefixe": "qu'il"
+    },
+    "currentVerb": {
+      "id": 705,
+      "infinitif": "douer",
+      "meaning": "Donner naturellement à une personne une qualité ou une capacité.",
+      "participePresent": "douant",
+      "participePasse": "doué",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 1,
+      "familleConjugaison": "er-regulier",
+      "terminaison": "er",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 1,
+      "niveauCecrl": "B2",
+      "rangFrequence": 45,
+      "registrePrincipal": "courant",
+      "formeCanonique": "douer",
+      "statutValidation": "valide",
+      "particularites": [
+        "source:lexique4",
+        "formes:morphalou-3.1",
+        "validation:academie-9e",
+        "pedagogie:pilot-2026-01"
+      ],
+      "niveauxScolaires": [
+        "10H"
+      ],
+      "parcoursCif": [],
+      "categoriesSemantiques": [
+        "etat-existence"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": null,
+      "complementFunctions": [],
+      "anteposableComplementFunctions": []
+    },
+    "currentTense": {
+      "id": 10,
+      "modeId": 4,
+      "code": "present",
+      "name": "présent",
+      "isCompound": false,
+      "selected": true,
+      "example": "Que nous mangions un sandwich.",
+      "mode": {
+        "id": 4,
+        "code": "subjunctive",
+        "name": "subjonctif",
+        "order": 40
+      }
+    }
+  },
+  "1007": {
+    "currentQuestion": {
+      "id": "c-3893",
+      "verbeId": 56,
+      "tenseId": 9,
+      "personId": 5,
+      "titre": "dormir",
+      "consigne": "tu | dormir | présent (impératif)",
+      "reponses": [
+        "dors !",
+        "dors"
+      ],
+      "reponsesPourCorrige": [
+        "dors !"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "tu dors"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "tu dormais"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "tu dormiras"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "tu dormis"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "tu as dormi"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "tu auras dormi"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "tu avais dormi"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que tu dormes",
+            "tu dormes"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que tu aies dormi",
+            "tu aies dormi"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "tu dormirais"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "tu aurais dormi"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "impératif",
+          "answers": [
+            "aie dormi !",
+            "tu aie dormi"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que tu dormisses",
+            "tu dormisses"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que tu eusses dormi",
+            "tu eusses dormi"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "tu eusses dormi"
+          ]
+        }
+      ],
+      "infinitif": "dormir",
+      "pronom": "tu",
+      "temps": "présent",
+      "mode": "impératif",
+      "tenseCode": "present",
+      "modeCode": "imperative",
+      "isCompound": false,
+      "pastParticiple": "dormi",
+      "voice": "active",
+      "conjugaison1": "dors",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "dormons",
+      "radicalReference": {
+        "kind": "present-same-person",
+        "label": "tu à l’indicatif présent",
+        "form": "dors",
+        "removableEnding": "",
+        "radical": "dors",
+        "referenceMode": "indicatif",
+        "referenceTense": "présent",
+        "referenceSubject": "tu",
+        "strategy": "reuse-form",
+        "imperativePresentReferences": [
+          {
+            "subject": "tu",
+            "form": "dors"
+          },
+          {
+            "subject": "nous",
+            "form": "dormons"
+          },
+          {
+            "subject": "vous",
+            "form": "dormez"
+          }
+        ],
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "tu",
+            "form": "dors",
+            "personId": 5
+          },
+          {
+            "subject": "nous",
+            "form": "dormons",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "dormez",
+            "personId": 8
+          }
+        ]
+      },
+      "saisiePrefixe": ""
+    },
+    "currentVerb": {
+      "id": 56,
+      "infinitif": "dormir",
+      "meaning": "Être au repos avec les yeux fermés pendant un certain temps.",
+      "auxiliaire": "avoir",
+      "participePasse": "dormi",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "troisieme-ir",
+      "particularites": []
+    },
+    "currentTense": {
+      "id": 9,
+      "name": "présent",
+      "code": "present",
+      "modeId": 3,
+      "mode": {
+        "id": 3,
+        "code": "imperative",
+        "name": "impératif",
+        "order": 30
+      },
+      "isCompound": false,
+      "selected": true
+    }
+  },
+  "1041": {
+    "currentQuestion": {
+      "id": "c-3952",
+      "verbeId": 32,
+      "tenseId": 3,
+      "personId": 4,
+      "titre": "acheter",
+      "consigne": "je | acheter | futur (indicatif)",
+      "reponses": [
+        "j'achèterai"
+      ],
+      "reponsesPourCorrige": [
+        "j'achèterai"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "j'achète"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "j'achetais"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "j'achetai"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "j'ai acheté"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "j'aurai acheté"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "j'avais acheté"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "j'eus acheté"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "que j'achète",
+            "j'achète"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "que j'aie acheté",
+            "j'aie acheté"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "j'achèterais"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "j'aurais acheté"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que j'achetasse",
+            "j'achetasse"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "que j'eusse acheté",
+            "j'eusse acheté"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "j'eusse acheté"
+          ]
+        }
+      ],
+      "infinitif": "acheter",
+      "pronom": "je",
+      "temps": "futur",
+      "mode": "indicatif",
+      "tenseCode": "future",
+      "modeCode": "indicative",
+      "isCompound": false,
+      "pastParticiple": "acheté",
+      "voice": "active",
+      "conjugaison1": "achèterai",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "achèterons",
+      "radicalReference": {
+        "kind": "future-stem",
+        "label": "je au futur",
+        "form": "achèterai",
+        "removableEnding": "ai",
+        "radical": "achèter",
+        "targetEnding": "ai",
+        "referenceMode": "indicatif",
+        "referenceTense": "futur",
+        "referenceSubject": "je",
+        "strategy": "remove-ending",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "achèterai",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "achèteras",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "achètera",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "achèterons",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "achèterez",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "achèteront",
+            "personId": 9
+          }
+        ]
+      },
+      "saisiePrefixe": "j'"
+    },
+    "currentVerb": {
+      "id": 32,
+      "infinitif": "acheter",
+      "meaning": "Donner de l’argent pour recevoir quelque chose.",
+      "participePresent": "achetant",
+      "participePasse": "acheté",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 1,
+      "familleConjugaison": "eler-eter",
+      "terminaison": "er",
+      "typePronominal": "aucun",
+      "estImpersonnel": false,
+      "estDefectif": false,
+      "personnesDisponibles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 1,
+      "niveauCecrl": "A2",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "acheter",
+      "statutValidation": "genere",
+      "particularites": [],
+      "niveauxScolaires": [
+        "7H",
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [
+        "CIF2"
+      ],
+      "categoriesSemantiques": [
+        "echange"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": {
+        "functionObject": "cod",
+        "after": "un livre",
+        "before": "le livre"
+      },
+      "complementFunctions": [
+        "cod"
+      ],
+      "anteposableComplementFunctions": [
+        "cod"
+      ]
+    },
+    "currentTense": {
+      "id": 3,
+      "modeId": 2,
+      "code": "future",
+      "name": "futur",
+      "isCompound": false,
+      "selected": true,
+      "example": "Je mangerai son goûter.",
+      "mode": {
+        "id": 2,
+        "code": "indicative",
+        "name": "indicatif",
+        "order": 20
+      }
+    }
+  },
+  "1045": {
+    "currentQuestion": {
+      "id": "c-10115",
+      "verbeId": 56,
+      "tenseId": 16,
+      "personId": 6,
+      "titre": "dormir",
+      "consigne": "qu'elle | dormir | imparfait (subjonctif)",
+      "reponses": [
+        "qu'elle dormît",
+        "elle dormît"
+      ],
+      "reponsesPourCorrige": [
+        "qu'elle dormît"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "elle dort"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "elle dormait"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "elle dormira"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "elle dormit"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "elle a dormi"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "elle aura dormi"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "elle avait dormi"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle dorme",
+            "elle dorme"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle ait dormi",
+            "elle ait dormi"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "conditionnel",
+          "answers": [
+            "elle dormirait"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "elle aurait dormi"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'elle eût dormi",
+            "elle eût dormi"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "elle eût dormi"
+          ]
+        }
+      ],
+      "infinitif": "dormir",
+      "pronom": "elle",
+      "temps": "imparfait",
+      "mode": "subjonctif",
+      "tenseCode": "imperfect",
+      "modeCode": "subjunctive",
+      "isCompound": false,
+      "pastParticiple": "dormi",
+      "voice": "active",
+      "conjugaison1": "dormît",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": "dormissions",
+      "radicalReference": {
+        "kind": "past-simple-il",
+        "label": "il au passé simple",
+        "form": "dormit",
+        "removableEnding": "it",
+        "radical": "dorm",
+        "targetEnding": "ît",
+        "referenceMode": "indicatif",
+        "referenceTense": "passé simple",
+        "referenceSubject": "il",
+        "strategy": "remove-ending",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "je",
+            "form": "dormisse",
+            "personId": 4
+          },
+          {
+            "subject": "tu",
+            "form": "dormisses",
+            "personId": 5
+          },
+          {
+            "subject": "il",
+            "form": "dormît",
+            "personId": 6
+          },
+          {
+            "subject": "nous",
+            "form": "dormissions",
+            "personId": 7
+          },
+          {
+            "subject": "vous",
+            "form": "dormissiez",
+            "personId": 8
+          },
+          {
+            "subject": "ils",
+            "form": "dormissent",
+            "personId": 9
+          }
+        ]
+      },
+      "saisiePrefixe": "qu'elle"
+    },
+    "currentVerb": {
+      "id": 56,
+      "infinitif": "dormir",
+      "meaning": "Être au repos avec les yeux fermés pendant un certain temps.",
+      "auxiliaire": "avoir",
+      "participePasse": "dormi",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "troisieme-ir",
+      "particularites": []
+    },
+    "currentTense": {
+      "id": 16,
+      "name": "imparfait",
+      "code": "imperfect",
+      "modeId": 4,
+      "mode": {
+        "id": 4,
+        "code": "subjunctive",
+        "name": "subjonctif",
+        "order": 40
+      },
+      "isCompound": false,
+      "selected": false
+    }
+  },
+  "1087": {
+    "currentQuestion": {
+      "id": "c-125",
+      "verbeId": 11,
+      "tenseId": 14,
+      "personId": 6,
+      "titre": "falloir",
+      "consigne": "il | falloir | présent (conditionnel)",
+      "reponses": [
+        "il faudrait"
+      ],
+      "reponsesPourCorrige": [
+        "il faudrait"
+      ],
+      "conjugationConfusions": [
+        {
+          "tense": "présent",
+          "mode": "indicatif",
+          "answers": [
+            "il faut"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "indicatif",
+          "answers": [
+            "il fallait"
+          ]
+        },
+        {
+          "tense": "futur",
+          "mode": "indicatif",
+          "answers": [
+            "il faudra"
+          ]
+        },
+        {
+          "tense": "passé simple",
+          "mode": "indicatif",
+          "answers": [
+            "il fallut"
+          ]
+        },
+        {
+          "tense": "passé composé",
+          "mode": "indicatif",
+          "answers": [
+            "il a fallu"
+          ]
+        },
+        {
+          "tense": "futur antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "il aura fallu"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "indicatif",
+          "answers": [
+            "il avait fallu"
+          ]
+        },
+        {
+          "tense": "passé antérieur",
+          "mode": "indicatif",
+          "answers": [
+            "il eut fallu"
+          ]
+        },
+        {
+          "tense": "présent",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'il faille",
+            "il faille"
+          ]
+        },
+        {
+          "tense": "passé",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'il ait fallu",
+            "il ait fallu"
+          ]
+        },
+        {
+          "tense": "passé 1",
+          "mode": "conditionnel",
+          "answers": [
+            "il aurait fallu"
+          ]
+        },
+        {
+          "tense": "imparfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'il fallût",
+            "il fallût"
+          ]
+        },
+        {
+          "tense": "plus-que-parfait",
+          "mode": "subjonctif",
+          "answers": [
+            "qu'il eût fallu",
+            "il eût fallu"
+          ]
+        },
+        {
+          "tense": "passé 2",
+          "mode": "conditionnel",
+          "answers": [
+            "il eût fallu"
+          ]
+        }
+      ],
+      "infinitif": "falloir",
+      "pronom": "il",
+      "temps": "présent",
+      "mode": "conditionnel",
+      "tenseCode": "present",
+      "modeCode": "conditional",
+      "isCompound": false,
+      "pastParticiple": "fallu",
+      "voice": "active",
+      "conjugaison1": "faudrait",
+      "conjugaison2": "",
+      "conjugaison3": "",
+      "nousForm": null,
+      "radicalReference": {
+        "kind": "memorized-stem",
+        "label": "radical particulier de falloir",
+        "form": "faudr-",
+        "removableEnding": "",
+        "radical": "faudr",
+        "targetEnding": "ait",
+        "referenceMode": "conditionnel",
+        "referenceTense": "présent",
+        "referenceSubject": "",
+        "strategy": "memorize-stem",
+        "validated": true,
+        "paradigmForms": [
+          {
+            "subject": "il",
+            "form": "faudrait",
+            "personId": 6
+          }
+        ]
+      },
+      "saisiePrefixe": "il",
+      "exerciseKind": "conjugation"
+    },
+    "currentVerb": {
+      "id": 11,
+      "infinitif": "falloir",
+      "meaning": "Être nécessaire ou obligatoire.",
+      "participePresent": "-",
+      "participePasse": "fallu",
+      "auxiliaire": "avoir",
+      "groupeConjugaison": 3,
+      "familleConjugaison": "troisieme-oir",
+      "terminaison": "oir",
+      "typePronominal": "aucun",
+      "estImpersonnel": true,
+      "estDefectif": true,
+      "personnesDisponibles": [
+        6
+      ],
+      "typeHInitial": null,
+      "niveauDifficulte": 2,
+      "niveauCecrl": "A2",
+      "rangFrequence": null,
+      "registrePrincipal": "courant",
+      "formeCanonique": "falloir",
+      "statutValidation": "genere",
+      "particularites": [
+        "defectif"
+      ],
+      "niveauxScolaires": [
+        "8H",
+        "9H"
+      ],
+      "parcoursCif": [
+        "CIF4"
+      ],
+      "categoriesSemantiques": [
+        "modalite"
+      ],
+      "pronominalisable": false,
+      "isPronominalForm": false,
+      "baseVerbId": null,
+      "pronominalUseId": null,
+      "pronominalType": null,
+      "pronounFunction": null,
+      "agreementRule": null,
+      "requiredPreposition": null,
+      "complementExample": null,
+      "complementFunctions": [],
+      "anteposableComplementFunctions": []
+    },
+    "currentTense": {
+      "id": 14,
+      "modeId": 5,
+      "code": "present",
+      "name": "présent",
+      "isCompound": false,
+      "selected": true,
+      "example": "Il mangerait une pomme.",
+      "mode": {
+        "id": 5,
+        "code": "conditional",
+        "name": "conditionnel",
+        "order": 50
+      }
+    }
+  }
+}

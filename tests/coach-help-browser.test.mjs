@@ -17,14 +17,17 @@ async function buildChatHarness(directory) {
   const entry = `
     import {createApp,h,reactive,ref,nextTick} from 'vue';
     import Chat from '${root}/app/components/exercise/ChatExercise.vue';
+    import Classic from '${root}/app/components/exercise/ClassicExercise.vue';
     import Panel from '${root}/app/components/coach/CoachHelpPanel.vue';
     import Block from '${root}/app/components/coach/CoachHelpBlockView.vue';
     import Allophone from '${root}/app/components/coach/CoachAllophoneHelpContent.vue';
-    import fixtures from '${root}/tests/fixtures/feedback-2026-11-28.json';
+    import previousFixtures from '${root}/tests/fixtures/feedback-2026-11-28.json';
+    import latestFixtures from '${root}/tests/fixtures/feedback-2026-12-21.json';
+    const fixtures={...previousFixtures,...latestFixtures};
     import {SUPPORTED_LOCALES} from '${root}/shared/i18n/locales.ts';
     import '${root}/app/assets/css/main.css';
     import '${root}/app/assets/css/dark-theme.css';
-    window.testLocale=ref('fr');window.locales=SUPPORTED_LOCALES;window.writes=[];window.errors=[];
+    window.testLocale=ref('fr');window.locales=SUPPORTED_LOCALES;window.writes=[];window.errors=[];window.analytics=[];
     window.addEventListener('error',e=>window.errors.push(e.message));
     window.addEventListener('unhandledrejection',e=>window.errors.push(String(e.reason)));
     window.$fetch=async(url,options)=>{
@@ -34,13 +37,13 @@ async function buildChatHarness(directory) {
       throw new Error('Unexpected request: '+url);
     };
     window.fetch=async()=>{throw new Error('No network writes in the browser test')};
-    const state=reactive({id:879,profile:'tres-condensee',version:0,demo:true});
+    const state=reactive({id:879,profile:'tres-condensee',version:0,demo:true,view:'chat'});
     const replies=['introduction','question','correct','incorrect','encouragement','finish','streak'].map((eventType,i)=>({id:i+1,eventType,content:eventType==='incorrect'?'Essaie encore.':'Continuons !',weight:1,isActive:true}));
     const media=[{id:1,name:'Animation',filePath:'file://${root}/public/coach-media/animations/happy/happy4.webp',mediaType:'animation',category:'success',rightsStatus:'verified',safetyStatus:'approved',isActive:true,altText:'Bravo'}];
     const coach=()=>({id:1,slug:'test',firstName:'Test',lastName:'',gender:'female',themeColor:'#536f9a',avatarPath:'',status:'published',caractereName:'Test',helpApproach:state.profile,replies,media,assignments:[{mediaId:1,eventType:'correct',weight:1,isActive:true},{mediaId:1,eventType:'incorrect',weight:1,isActive:true}],rules:['correct','incorrect','finish'].map(eventType=>({eventType,mediaProbability:1,animationProbability:1,emojiProbability:0,cooldownQuestions:eventType==='incorrect'?1:0}))});
-    window.mountCase=async(id,profile='tres-condensee',locale='fr',demo=true)=>{state.id=id;state.profile=profile;state.demo=demo;window.testLocale.value=locale;state.version++;await nextTick()};
+    window.mountCase=async(id,profile='tres-condensee',locale='fr',demo=true,view='chat')=>{state.id=id;state.profile=profile;state.demo=demo;state.view=view;window.analytics=[];window.testLocale.value=locale;state.version++;await nextTick()};
     window.nextRender=nextTick;
-    const app=createApp({render(){const f=fixtures[state.id];return h(Chat,{key:state.version,questions:[f.currentQuestion],verbs:[f.currentVerb],tenses:[f.currentTense],coach:coach(),exerciseKind:state.id===918?'tense-identification':'conjugation',regenerateQuestions:async()=>{},tourDemo:state.demo})}});
+    const app=createApp({render(){const f=fixtures[state.id];return h(state.view==='classic'?Classic:Chat,{key:state.version,questions:[f.currentQuestion],verbs:[f.currentVerb],tenses:[f.currentTense],coach:coach(),exerciseKind:state.id===918?'tense-identification':'conjugation',regenerateQuestions:async()=>{},tourDemo:state.demo})}});
     app.component('CoachHelpPanel',Panel);app.component('CoachHelpBlockView',Block);app.component('CoachAllophoneHelpContent',Allophone);
     app.config.errorHandler=error=>window.errors.push(String(error));app.mount('#app');window.ready=true;
   `
@@ -62,7 +65,8 @@ async function buildChatHarness(directory) {
           import {useDialogFocus} from '${root}/app/composables/useDialogFocus.ts';
           import {isUiMessage,translateUiMessage} from '${root}/shared/i18n/ui-messages.ts';
           const useLanguagePreferences=()=>({interfaceLocale:window.testLocale,ui:(text,params)=>isUiMessage(text)?translateUiMessage(window.testLocale.value,text,params):text,uiLabel:text=>isUiMessage(text)?translateUiMessage(window.testLocale.value,text):text||''});
-          const useSiteAnalytics=()=>({track(){}});const useLearnerProgress=()=>({recordAttempt:async()=>{},recordQuestionPlan:async()=>{}});
+          const useState=(key,init)=>ref(init());
+          const useSiteAnalytics=()=>({track(event){window.analytics.push(event)}});const useLearnerProgress=()=>({recordAttempt:async()=>{},recordQuestionPlan:async()=>{}});
           const $fetch=(...args)=>window.$fetch(...args);
         `
         return { contents: globals + script.content.replace('export default', 'const __component =') +
@@ -147,5 +151,138 @@ test('aides et saisie réelles dans Chrome : #879, profils, langues, clavier, mo
     assert.deepEqual(await page.evaluate('window.writes'), [])
     assert.deepEqual(await page.evaluate('window.errors'), [])
     console.log(JSON.stringify({ rendered, typing879: true, keyboard: true, mobile320: true, dark: true, noWrites: true, artifacts: directory }))
+  } finally { await page.close(); await browser.close() }
+})
+
+test('feedbacks décembre dans les vrais formulaires : ponctuation, consignes, définition et saisie progressive', { skip: !enabled, timeout: 120_000 }, async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'tatitotu-feedback-december-'))
+  await buildChatHarness(directory)
+  const browser = await launchBrowser()
+  assert.ok(browser.debuggerAddress, browser.unavailable)
+  const page = await connect(browser.debuggerAddress, `file://${directory}`)
+  const ready = view => waitFor(page, view === 'classic' ? "document.querySelector('#exercise-answer')"
+    : "document.querySelector('#chat-answer') && !document.querySelector('.chat-composer button[type=submit]').disabled", 8000)
+  // Le bouton d’envoi reste désactivé tant que le champ est vide : attendre la fin de la question.
+  const mounted = view => view === 'classic' ? waitFor(page, "document.querySelector('#exercise-answer')")
+    : waitFor(page, "document.querySelector('#chat-answer') && document.querySelectorAll('.chat-message--instruction').length >= 2 && !document.querySelector('.chat-composer button[type=submit]').textContent.includes('Question')", 8000)
+  const enter = async () => {
+    await page.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' })
+    await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
+  }
+  const clickInput = async selector => {
+    await page.evaluate(`document.querySelector('${selector}').scrollIntoView({block:'center',behavior:'instant'})`)
+    const point = await waitFor(page, `(()=>{const input=document.querySelector('${selector}');const r=input.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;return y>=0&&y<innerHeight&&document.elementFromPoint(x,y)===input?{x,y}:null})()`)
+    assert.ok(point, `champ accessible au clic : ${selector}`)
+    await page.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: point.x, y: point.y, button: 'left', clickCount: 1 })
+    await page.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: point.x, y: point.y, button: 'left', clickCount: 1 })
+  }
+  try {
+    await page.navigate('/index.html')
+    for (const view of ['chat', 'classic']) {
+      for (const [width, dark] of [[1440, false], [320, false], [320, true]]) {
+        await page.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width < 500 })
+        await page.evaluate(`document.documentElement.dataset.theme='${dark ? 'dark' : 'light'}'`)
+        for (const [id, answer] of [[924, 'Nous avons pris.'], [1007, 'Dors!']]) {
+          await page.evaluate(`mountCase(${id},'tres-condensee','fr',true,'${view}')`)
+          assert.ok(await mounted(view), JSON.stringify(await page.evaluate('window.errors')))
+          const input = view === 'chat' ? '#chat-answer' : '#exercise-answer'
+          const hint = view === 'chat' ? '#chat-answer-guidance' : '#exercise-answer-guidance'
+          assert.match(await page.evaluate(`document.querySelector('${hint}').innerText`), id === 924 ? /pronom sujet et le verbe/u : /sans pronom sujet/u)
+          assert.ok((await page.evaluate(`document.querySelector('${input}').getAttribute('aria-describedby')`)).includes(hint.slice(1)))
+          await clickInput(input)
+          await page.send('Input.insertText', { text: answer })
+          assert.ok(await ready(view))
+          await enter()
+          assert.ok(await waitFor(page, "window.analytics.includes('answer_correct')"), `${view} ${answer}`)
+          assert.equal(await page.evaluate("window.analytics.includes('answer_retry')"), false)
+          assert.doesNotMatch(await page.evaluate('document.body.innerText'), /signe comme une apostrophe|espaces entre les mots/u)
+          assert.equal(await page.evaluate('document.documentElement.scrollWidth > innerWidth'), false, `${view} ${width}px`)
+        }
+        await page.evaluate(`mountCase(920,'tres-condensee','fr',true,'${view}')`)
+        assert.ok(await mounted(view))
+        await clickInput(view === 'chat' ? '#chat-answer' : '#exercise-answer')
+        await page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+        if (view === 'chat' && dark) {
+          assert.equal(await page.evaluate("getComputedStyle(document.querySelector('#chat-answer-guidance')).color"), 'rgb(195, 216, 211)')
+        }
+        const screenshot = await page.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true })
+        await writeFile(join(directory, `consignes-${view}-${width}-${dark ? 'dark' : 'light'}.png`), Buffer.from(screenshot.data, 'base64'))
+      }
+      // #1087 : écrire lentement ou accepter du texte d’un clavier ne doit pas envoyer la réponse.
+      await page.evaluate(`mountCase(1087,'tres-condensee','fr',true,'${view}')`)
+      assert.ok(await mounted(view))
+      const input = view === 'chat' ? '#chat-answer' : '#exercise-answer'
+      await clickInput(input)
+      for (const text of ['Il ', 'fau', 'drait']) {
+        await page.send('Input.insertText', { text })
+        await page.evaluate('new Promise(resolve=>setTimeout(resolve,350))')
+        assert.equal(await page.evaluate("window.analytics.includes('answer_submitted')"), false, `${view} saisie ${text}`)
+      }
+      assert.equal(await page.evaluate(`document.querySelector('${input}').value`), 'Il faudrait')
+      await enter()
+      assert.ok(await waitFor(page, "window.analytics.includes('answer_correct')"))
+      // Reproduction réelle : Chrome peut soumettre le formulaire avec isComposing=true.
+      await page.evaluate(`mountCase(1087,'tres-condensee','fr',true,'${view}')`)
+      assert.ok(await mounted(view))
+      await clickInput(input)
+      await page.evaluate(`window.composingEnterObserved=false;document.querySelector('${input}').addEventListener('keydown',event=>{if(event.key==='Enter'&&event.isComposing)window.composingEnterObserved=true})`)
+      await page.send('Input.imeSetComposition', { text: 'Il faudrait', selectionStart: 11, selectionEnd: 11 })
+      await enter()
+      assert.equal(await page.evaluate('window.composingEnterObserved'), true)
+      assert.equal(await page.evaluate("window.analytics.includes('answer_submitted')"), false, `${view} : pas d’envoi pendant la composition`)
+      assert.equal(await page.evaluate(`document.querySelector('${input}').value`), 'Il faudrait')
+      await page.send('Input.insertText', { text: 'Il faudrait' })
+      await enter()
+      assert.ok(await waitFor(page, "window.analytics.includes('answer_correct')"), `${view} : envoi explicite après composition`)
+    }
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
+    for (const locale of await page.evaluate('window.locales')) {
+      await page.evaluate(`mountCase(920,'tres-condensee',${JSON.stringify(locale)})`)
+      assert.ok(await mounted('chat'))
+      const guidance = await page.evaluate("document.querySelector('#chat-answer-guidance').innerText")
+      assert.match(guidance, /lève-toi/u)
+      if (locale !== 'fr') assert.doesNotMatch(guidance, /Écris|Garde les pronoms/u)
+    }
+    await page.evaluate("mountCase(920,'tres-condensee','fr')")
+    assert.ok(await mounted('chat'))
+    await page.evaluate("document.querySelector('#chat-answer').focus()")
+    await page.send('Input.insertText', { text: 'ayons aimé' })
+    await enter()
+    assert.ok(await waitFor(page, "document.querySelector('.chat-restart-prompt__new')"))
+    await page.evaluate("document.querySelector('.chat-restart-prompt__new').click()")
+    assert.ok(await mounted('chat'))
+    assert.ok(await waitFor(page, "document.body.innerText.includes(\"À l'impératif, la personne est indiquée, mais n'écris pas le pronom.\")"))
+    assert.match(await page.evaluate("document.querySelector('#chat-answer-guidance').innerText"), /sans pronom sujet/u)
+    await page.evaluate("mountCase(976,'tres-condensee','fr')")
+    assert.ok(await mounted('chat'))
+    assert.ok(await waitFor(page, "document.querySelector('.coach-help-definition summary')"))
+    // Le montage finit avant le focus initial, programmé dans requestAnimationFrame.
+    // Attendre ce focus avant de déplacer celui de l’utilisateur vers la définition.
+    assert.ok(await waitFor(page, "document.activeElement === document.querySelector('#chat-answer')"), 'focus initial du chat terminé')
+    await page.evaluate("document.querySelector('.coach-help-definition summary').focus()")
+    await page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+    assert.equal(await page.evaluate("document.activeElement.matches('.coach-help-definition summary')"), true, 'la définition garde le focus clavier')
+    await enter()
+    assert.equal(await page.evaluate("document.querySelector('.coach-help-definition').open"), true)
+    assert.match(await page.evaluate("document.querySelector('.coach-help-definition').innerText"), /Donner naturellement à une personne/u)
+    await page.send('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32, text: ' ' })
+    await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 })
+    assert.equal(await page.evaluate("document.querySelector('.coach-help-definition').open"), false, 'Espace referme la définition')
+    assert.equal(await page.evaluate("document.querySelector('.coach-help-definition p').checkVisibility()"), false, 'la définition repliée est masquée')
+    await enter()
+    assert.equal(await page.evaluate("document.querySelector('.coach-help-definition').open"), true, 'Entrée rouvre la définition')
+    assert.equal(await page.evaluate("window.analytics.includes('answer_submitted')"), false, 'consulter la définition ne soumet aucune réponse')
+    assert.match(await page.evaluate("document.querySelector('.coach-help-content').innerText"), /qu’il chante/u)
+    assert.doesNotMatch(await page.evaluate("document.querySelector('.coach-help-content').innerText"), /que nous chantions/u)
+    await page.evaluate("mountCase(1045,'complete','fr')")
+    assert.ok(await mounted('chat'))
+    await page.evaluate("document.querySelector('#chat-answer').focus()")
+    await page.send('Input.insertText', { text: 'il dormît.' })
+    await enter()
+    assert.ok(await waitFor(page, "document.querySelector('.chat-thread')?.innerText.includes('La consigne demande le sujet') || document.body.innerText.includes('La consigne demande le sujet')"))
+    assert.doesNotMatch(await page.evaluate('document.body.innerText'), /La forme verbale correspond à/u)
+    assert.deepEqual(await page.evaluate('window.writes'), [])
+    assert.deepEqual(await page.evaluate('window.errors'), [])
+    console.log(JSON.stringify({ punctuation: true, persistentGuidance: true, definitionKeyboard: true, slowTyping: true, compositionEnter1087: true, mobile320: true, dark: true, noWrites: true, artifacts: directory }))
   } finally { await page.close(); await browser.close() }
 })

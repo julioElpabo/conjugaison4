@@ -81,7 +81,9 @@ describe('retours utilisateurs : pronoms et évaluation grammaticale', () => {
   it('distingue un autre pronom d’une coquille', () => {
     const issue = subjectPronounIssue('Tu aviez pu', question)
     assert.equal(issue.kind, 'mismatch')
-    assert.match(subjectPronounFeedback(issue), /forme verbale correspond à « vous »/u)
+    // #1045 : distinguer la forme verbale juste du sujet imposé, y compris pour il/elle homographes.
+    assert.equal(subjectPronounFeedback(issue), 'La conjugaison du verbe est correcte. La consigne demande le sujet « vous » : écris ce sujet plutôt que « tu ».')
+    assert.doesNotMatch(subjectPronounFeedback(issue), /La forme verbale correspond à/u)
   })
   it('ne masque pas une erreur dans le verbe, le participe, le temps ou l’accent', () => {
     for (const answer of ['Vos avais pu', 'Vos aviez pue', 'Vos avez pu', 'Vos aviéz pu']) assert.equal(subjectPronounIssue(answer, question), null, answer)

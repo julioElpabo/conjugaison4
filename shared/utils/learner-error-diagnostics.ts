@@ -6,6 +6,7 @@ import {
   isFutureSimpleInsteadOfNearFuture,
   normalizeAnswer,
   validateAnswer,
+  validateConjugationAnswer,
 } from './answer'
 import { auxiliaryLemmaForForm, diagnoseCoachAgreement, diagnoseCoachAnswer } from './coach-feedback'
 import type { AppLocale } from '../i18n/locales'
@@ -207,6 +208,7 @@ export function diagnoseLearnerError(
   question: ExerciseQuestion,
 ): LearnerErrorTag[] {
   if (!question.exerciseKind || question.exerciseKind === 'conjugation') {
+    if (validateConjugationAnswer(answer, question).isCorrect) return []
     const elision = findConjugationElisionIssue(answer, question)
     if (elision) return uniqueTags([tag('orthography.punctuation', 'high', { ...elision, orthographyIssueKind: 'elision' })])
     const spacing = findConjugationSpacingIssue(answer, question)

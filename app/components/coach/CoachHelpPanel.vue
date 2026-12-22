@@ -464,6 +464,10 @@ onBeforeUnmount(() => {
         />
 
         <template v-else>
+          <details v-if="activeProfile.id === 'tres-condensee' && values.definition" class="coach-help-definition">
+            <summary><strong>{{ ui('Définition') }}</strong></summary>
+            <p><strong>{{ values.verb }}</strong> : {{ values.definition }}</p>
+          </details>
           <section v-if="consultVerbId && activeProfile.id !== 'tres-condensee'" class="coach-help-consult">
             <div>
               <strong>{{ ui('Conjugaison complète') }}</strong>

@@ -33,7 +33,7 @@ export function subjectPronounIssue(answer: string, question: { reponses: readon
     const expected = splitSubject(candidate)
     if (!expected || !subjects.has(expected.subject) || expected.subject === learner.subject
         || [expected.subject, learner.subject].every(subject => subject === 'je' || subject === 'j')
-        || normalizeAnswer(learner.rest) !== normalizeAnswer(expected.rest)) continue
+        || normalizeAnswer(learner.rest, { ignoreTerminalPunctuation: true }) !== normalizeAnswer(expected.rest, { ignoreTerminalPunctuation: true })) continue
     if (subjects.has(learner.subject)) return { kind: 'mismatch', learner: learner.subject, expected: question.pronom! }
     if (oneEditApart(learner.subject, expected.subject)) return { kind: 'typo', learner: learner.subject, expected: question.pronom! }
   }
@@ -44,12 +44,12 @@ export function subjectPronounFeedback(issue: SubjectPronounIssue, locale: AppLo
   const values: Record<string, string> = {
     fr: issue.kind === 'typo'
       ? `La conjugaison du verbe est correcte. Vérifie le pronom : écris « ${issue.expected} » plutôt que « ${issue.learner} ».`
-      : `La forme verbale correspond à « ${issue.expected} », mais tu as écrit le pronom « ${issue.learner} ».`,
-    en: `The verb form is correct for “${issue.expected}”. Check the subject pronoun: you wrote “${issue.learner}”.`,
-    de: `Die Verbform passt zu „${issue.expected}“. Prüfe das Subjektpronomen: Du hast „${issue.learner}“ geschrieben.`,
-    it: `La forma verbale è corretta per « ${issue.expected} ». Controlla il pronome soggetto: hai scritto « ${issue.learner} ».`,
-    es: `La forma verbal es correcta para « ${issue.expected} ». Revisa el pronombre sujeto: has escrito « ${issue.learner} ».`,
-    nl: `De werkwoordsvorm past bij “${issue.expected}”. Controleer het onderwerp: je schreef “${issue.learner}”.`,
+      : `La conjugaison du verbe est correcte. La consigne demande le sujet « ${issue.expected} » : écris ce sujet plutôt que « ${issue.learner} ».`,
+    en: `The verb form is correct. The task asks for the subject “${issue.expected}”: use it instead of “${issue.learner}”.`,
+    de: `Die Verbform ist richtig. Die Aufgabe verlangt das Subjekt „${issue.expected}“: Schreibe es statt „${issue.learner}“.`,
+    it: `La forma verbale è corretta. La consegna richiede il soggetto « ${issue.expected} »: scrivilo al posto di « ${issue.learner} ».`,
+    es: `La forma verbal es correcta. La consigna pide el sujeto « ${issue.expected} »: escríbelo en lugar de « ${issue.learner} ».`,
+    nl: `De werkwoordsvorm is juist. De opdracht vraagt het onderwerp “${issue.expected}”: schrijf dat in plaats van “${issue.learner}”.`,
   }
   return values[locale === 'nl-NL' ? 'nl' : locale] || values.fr!
 }

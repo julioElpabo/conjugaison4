@@ -38,6 +38,7 @@ export const FEEDBACK_REGRESSION_FILES = [
   'tests/youth-verbs-20261120.test.mjs',
   'tests/fle-verbs.test.mjs',
   'tests/feedback-20261128.test.mjs',
+  'tests/feedback-20261221.test.mjs',
   'tests/success-media-frequency-migration.test.mjs',
   'tests/literary-identification-help.test.mjs',
   'tests/learn-mode-exercise.test.mjs',

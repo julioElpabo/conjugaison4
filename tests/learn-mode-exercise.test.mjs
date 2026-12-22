@@ -45,7 +45,11 @@ test('le chat rappelle la règle du pronom adaptée au mode après la question',
 
   assert.ok(welcome >= 0 && welcome < mobileHint)
   assert.ok(mobileHint < question && question < reminder)
-  assert.match(chat.slice(question), /eventType === 'introduction' && !isIdentificationExercise\.value[\s\S]*await enqueueCoachBubble/u)
+  // #920 : conserver le rappel après la question, à l’introduction comme au redémarrage.
+  const afterQuestion = chat.slice(question, chat.indexOf('async function submit', question))
+  assert.match(afterQuestion, /if \(!isIdentificationExercise\.value\)[\s\S]*conjugationOpeningReminder\(currentQuestion\.value\)[\s\S]*await enqueueCoachBubble/u)
+  assert.doesNotMatch(afterQuestion, /eventType === 'introduction'/u)
+  assert.match(chat, /await runChatOpening\('restart'\)/u)
   assert.equal(conjugationOpeningReminder({ mode: 'impératif', pronom: 'tu' }), "À l'impératif, la personne est indiquée, mais n'écris pas le pronom.")
   assert.equal(conjugationOpeningReminder({ mode: 'indicatif', pronom: 'tu' }), "N'oublie pas le pronom !")
   assert.match(chat.slice(reminder), /if \(reminder\) await enqueueCoachBubble\(\(\) => \(\{ text: ui\(reminder\) \}\)\)/u)

@@ -24,7 +24,7 @@ const emit = defineEmits<{ discover: [] }>()
         <span aria-hidden="true">✓</span>
         {{ ui('Toujours gratuit et sans publicité') }}
       </p>
-      <a class="zazizozu-discovery__link" href="https://zazizozu.ch/" target="_blank" rel="noopener noreferrer" @click="emit('discover')" @auxclick.middle="emit('discover')">
+      <a class="zazizozu-discovery__link" href="https://zazizozu.ch/?utm_source=tatitotu&amp;utm_medium=referral&amp;utm_campaign=decouverte_zazizozu&amp;utm_content=bandeau" target="_blank" rel="noopener" referrerpolicy="origin" @click="emit('discover')" @auxclick.middle="emit('discover')">
         {{ ui('Découvrir Zazizozu') }} <span aria-hidden="true">→</span>
       </a>
     </div>

@@ -5,6 +5,8 @@ export interface AnswerNormalizationOptions {
   ignoreWhitespace?: boolean
   /** Considère les apostrophes droites et typographiques comme équivalentes. */
   normalizeApostrophes?: boolean
+  /** Ignore seulement les marques de fin de phrase, pour les réponses de conjugaison. */
+  ignoreTerminalPunctuation?: boolean
   /** Forme Unicode appliquée avant la comparaison. NFC par défaut. */
   unicodeForm?: 'NFC' | 'NFD' | 'NFKC' | 'NFKD' | false
 }
@@ -41,6 +43,7 @@ const DEFAULT_OPTIONS: Required<AnswerNormalizationOptions> = {
   ignoreCase: true,
   ignoreWhitespace: true,
   normalizeApostrophes: true,
+  ignoreTerminalPunctuation: false,
   unicodeForm: 'NFC',
 }
 
@@ -72,6 +75,10 @@ export function normalizeAnswer(
 
   if (resolved.normalizeApostrophes) {
     normalized = normalized.replace(APOSTROPHE_VARIANTS, "'")
+  }
+
+  if (resolved.ignoreTerminalPunctuation) {
+    normalized = normalized.replace(/[.!?…\s]+$/u, '')
   }
 
   if (resolved.ignoreCase) {
@@ -146,7 +153,7 @@ export function validateAnswer(
 
 /** Tolère les espaces supplémentaires, sans effacer les frontières entre les mots. */
 export function normalizeConjugationSpacing(value: string, options: AnswerNormalizationOptions = {}) {
-  return normalizeAnswer(value, { ...options, ignoreWhitespace: false })
+  return normalizeAnswer(value, { ignoreTerminalPunctuation: true, ...options, ignoreWhitespace: false })
     .replace(/\s+/gu, ' ')
     .replace(/\s*'\s*/gu, "'")
 }
@@ -156,8 +163,9 @@ export function findConjugationSpacingIssue(answer: unknown, question: { reponse
   const learner = normalizeConjugationSpacing(answer, options)
   const candidates = question.reponses.filter((value): value is string => typeof value === 'string')
   if (candidates.some(value => normalizeConjugationSpacing(value, options) === learner)) return null
-  const expected = candidates.find(value => normalizeAnswer(value, { ...options, ignoreWhitespace: true })
-    === normalizeAnswer(answer, { ...options, ignoreWhitespace: true }))
+  const spacingOptions = { ignoreTerminalPunctuation: true, ...options, ignoreWhitespace: true }
+  const expected = candidates.find(value => normalizeAnswer(value, spacingOptions)
+    === normalizeAnswer(answer, spacingOptions))
   if (!expected) return null
   const learnerWords = learner.split(' ')
   const expectedWords = normalizeConjugationSpacing(expected, options).split(' ')
@@ -255,13 +263,14 @@ export function validateConjugationAnswer(
   },
   options: AnswerNormalizationOptions = {},
 ): AnswerValidationResult {
-  const result = validateAnswer(answer, question.reponses, options)
+  const result = validateAnswer(answer, question.reponses, { ignoreTerminalPunctuation: true, ...options })
   const checked = result.isCorrect && findConjugationSpacingIssue(answer, question, options)
     ? { ...result, isCorrect: false, reason: 'incorrect-word-spacing' as const, matchedAnswer: null }
     : result
   const pronoun = normalizedSubjectPronoun(question.pronom)
   if (!pronoun || !conjugationRequiresSubjectPronoun(question)) return checked
   if (result.isCorrect && answerContainsSubjectPronoun(answer, pronoun)) return checked
+  if (checked.reason === 'incorrect-word-spacing') return checked
   if (result.isCorrect || answerMatchesWithoutSubjectPronoun(answer, question.reponses, pronoun)) {
     return {
       ...result,
@@ -292,7 +301,7 @@ export function isFutureSimpleInsteadOfNearFuture(
   question: { futureSimpleAnswers?: readonly string[] },
 ) {
   return Boolean(question.futureSimpleAnswers?.length)
-    && validateAnswer(answer, question.futureSimpleAnswers || []).isCorrect
+    && validateAnswer(answer, question.futureSimpleAnswers || [], { ignoreTerminalPunctuation: true }).isCorrect
 }
 
 export function findConjugationConfusions(
@@ -308,7 +317,7 @@ export function findConjugationConfusions(
 ) {
   const pronoun = normalizedSubjectPronoun(question.pronom)
   return (question.conjugationConfusions || []).filter(candidate => (
-    validateAnswer(answer, candidate.answers).isCorrect
+    validateAnswer(answer, candidate.answers, { ignoreTerminalPunctuation: true }).isCorrect
     || Boolean(pronoun && answerMatchesWithoutSubjectPronoun(answer, candidate.answers, pronoun))
   ))
 }

@@ -36,7 +36,17 @@ export function condensedConjugationExample(mode: string, tense: string, verb: E
   let form = ''
   let example = ''
   const phrase = (value: string) => `${subject === 'je' && /^[aeiouyéèê]/u.test(value) ? 'j’' : `${subject} `}${value}`
-  if (key === 'indicatif:passe simple') {
+  if (key === 'subjonctif:present') {
+    const pluralReference = index === 3 || index === 4
+    const stem = pluralReference ? source.present[3].slice(0, -3) : source.present[5].slice(0, -3)
+    const ending = ['e', 'es', 'e', 'ions', 'iez', 'ent'][index]!
+    const referenceSubject = pluralReference ? 'nous' : 'ils'
+    const referenceForm = pluralReference ? source.present[3] : source.present[5]
+    const start = /^[aeiouy]/u.test(subject) ? 'qu’' : 'que '
+    return { infinitive: model, group: source.group,
+      example: `${referenceSubject} ${referenceForm} → ${stem}- + -${ending} = ${start}${phrase(`${stem}${ending}`)}` }
+  }
+  if (key === 'indicatif:passe simple' || key === 'subjonctif:imparfait') {
     const series = /int$/u.test(pastSimpleReference) || /(?:venir|tenir)$/u.test(infinitive) ? 'in'
       : /ut$/u.test(pastSimpleReference) ? 'u'
         : /a$/u.test(pastSimpleReference) || verb.groupeConjugaison === 1 || infinitive === 'aller' ? 'a' : 'i'
@@ -50,9 +60,16 @@ export function condensedConjugationExample(mode: string, tense: string, verb: E
       : series === 'u' ? (infinitive === 'courir' ? ['boire', 'b'] : ['courir', 'cour'])
         : series === 'in' ? (infinitive.endsWith('tenir') ? ['venir', 'v'] : ['tenir', 't'])
           : infinitive === 'finir' ? ['grandir', 'grand'] : ['finir', 'fin']
-    const ending = endings[index]!
+    const subjunctive = key === 'subjonctif:imparfait'
+    const ending = (subjunctive ? {
+      a: ['asse', 'asses', 'ât', 'assions', 'assiez', 'assent'],
+      i: ['isse', 'isses', 'ît', 'issions', 'issiez', 'issent'],
+      u: ['usse', 'usses', 'ût', 'ussions', 'ussiez', 'ussent'],
+      in: ['insse', 'insses', 'înt', 'inssions', 'inssiez', 'inssent'],
+    }[series] : endings)[index]!
+    const start = subjunctive ? /^[aeiouy]/u.test(subject) ? 'qu’' : 'que ' : ''
     return { infinitive: name!, group: series === 'a' ? 1 : series === 'i' ? 2 : 3,
-      example: `il ${stem}${endings[2]} → ${stem}- + -${ending} = ${phrase(`${stem}${ending}`)}` }
+      example: `il ${stem}${endings[2]} → ${stem}- + -${ending} = ${start}${phrase(`${stem}${ending}`)}` }
   }
   const simple = compoundSimpleTense(mode, tense)
   if (simple && !['participe', 'gerondif', 'infinitif'].includes(normalize(mode))) {

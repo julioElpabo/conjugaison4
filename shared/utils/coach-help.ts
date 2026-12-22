@@ -201,7 +201,16 @@ function escapedCoachText(value: string): string {
     .replaceAll("'", '&#39;')
 }
 
-function concealedRequestedFormsHtml(html: string, question: ExerciseQuestion): string {
+const hiddenReferenceInstructions = withDutchVariants({
+  fr: 'La forme demandée sert aussi de forme repère. Consulte le verbe pour la mémoriser, puis essaie de l’écrire de mémoire.',
+  en: 'The requested form is also a reference form. Look up the verb to memorise it, then try writing it from memory.',
+  de: 'Die verlangte Form ist zugleich eine Grundform zum Lernen. Schlage das Verb nach, präge dir die Form ein und schreibe sie dann aus dem Gedächtnis.',
+  it: 'La forma richiesta è anche una forma di riferimento. Consulta il verbo per memorizzarla, poi prova a scriverla a memoria.',
+  es: 'La forma pedida también es una forma de referencia. Consulta el verbo para memorizarla y después intenta escribirla de memoria.',
+  nl: 'De gevraagde vorm is ook een basisvorm. Zoek het werkwoord op om de vorm te leren en probeer die daarna uit het hoofd te schrijven.',
+})
+
+function concealedRequestedFormsHtml(html: string, question: ExerciseQuestion, locale: AppLocale): string {
   const forms = [...new Set([
     question.conjugaison1?.trim(),
     question.conjugaison2?.trim(),
@@ -223,7 +232,12 @@ function concealedRequestedFormsHtml(html: string, question: ExerciseQuestion): 
     /<strong>(Tu|Nous|Vous)\s+<kbd>forme à trouver<\/kbd><\/strong>/gu,
     '<strong>$1</strong> : <kbd>forme à retrouver</kbd>',
   )
-  return concealed.replace(
+  return concealed.replace(/<blockquote>([\s\S]*?)<\/blockquote>/gu, (element, content: string) => {
+    const heading = content.match(/<strong>Forme repère(?: du futur)?<\/strong>/u)?.[0]
+    return heading && content.includes('<kbd>forme à trouver</kbd>') && /Apprends|Mémorise/u.test(content)
+      ? `<blockquote>${heading}<p>${escapedCoachText(hiddenReferenceInstructions[locale])}</p></blockquote>`
+      : element
+  }).replace(
     /<(p|li)>Apprends cette forme comme un modèle\s*:\s*(?:<br>\s*)?<strong><kbd>forme à trouver<\/kbd><\/strong><\/\1>/gu,
     '<$1>Cette forme est à apprendre par cœur. Consulte le verbe pour la retrouver, puis essaie de l’écrire de mémoire.</$1>',
   ).replace(
@@ -1199,6 +1213,7 @@ export function coachHelpQuestionVariables(
     completeAdviceHelp: concealedRequestedFormsHtml(
       buildCompleteConjugationAdviceHtml(question, verb, tense),
       question,
+      locale,
     ) + adviceExampleHtml,
     condensedVerbGroupHelp: `<details><summary>${translateUiMessage(locale, 'Groupe du verbe')}</summary>${buildCondensedVerbGroupHtml(verb, {
       mode: question.mode || tense?.mode?.name,

@@ -42,6 +42,8 @@ import {
 } from '~~/shared/utils/coach-conversation'
 import { diagnoseCoachAgreement, diagnoseCoachAnswer } from '~~/shared/utils/coach-feedback'
 import { subjectPronounIssue, subjectPronounFeedback } from '~~/shared/utils/subject-pronoun-feedback'
+import { conjugationInputGuidance } from '~~/shared/utils/conjugation-input-guidance'
+import { preventSubmitWhileComposing } from '~~/shared/utils/exercise-input'
 import { coachHelpProgressionNotice } from '~~/shared/utils/coach-help-progression'
 import { allophoneAdviceHelpBlocks, conjugationOpeningReminder, identificationHelpTitle, identificationTenseHelpBlock } from '~~/shared/utils/coach-learning-guidance'
 import {
@@ -256,6 +258,8 @@ const CHAT_MESSAGES_AFTER_HELP_DELAY_MS = 1000
 useDialogFocus(dialog, handleEscapeClose, input)
 
 const currentQuestion = computed(() => props.questions[currentIndex.value])
+const currentInputGuidance = computed(() => currentQuestion.value && !isIdentificationExercise.value
+  ? conjugationInputGuidance(currentQuestion.value, interfaceLocale.value) : '')
 const currentSubjectMustBeTyped = computed(() => Boolean(
   currentQuestion.value && !isIdentificationExercise.value
   && conjugationRequiresSubjectPronoun(currentQuestion.value),
@@ -1301,7 +1305,7 @@ async function runChatOpening(eventType: Extract<CoachEvent, 'introduction' | 'r
   if (version !== conversationVersion) return
   await askCurrentQuestion()
   if (version !== conversationVersion) return
-  if (eventType === 'introduction' && !isIdentificationExercise.value) {
+  if (!isIdentificationExercise.value) {
     const reminder = currentQuestion.value ? conjugationOpeningReminder(currentQuestion.value) : ''
     if (reminder) await enqueueCoachBubble(() => ({ text: ui(reminder) }))
   }
@@ -2016,6 +2020,7 @@ onBeforeUnmount(() => {
         </div>
 
         <form v-if="!finished" class="chat-composer" @submit.prevent="submit">
+          <p v-if="currentInputGuidance" id="chat-answer-guidance" class="chat-composer__guidance">{{ currentInputGuidance }}</p>
           <div v-if="usesCifFleSupport && !isInfinitiveIdentificationExercise" class="chat-composer__help-actions" role="group" :aria-label="ui('Aide pour cette question')">
             <button type="button" :disabled="waitingForNext || posingQuestion || deliveringFeedback || revealedQuestionIndexes.has(currentIndex)" @click="revealCurrentAnswer">{{ ui('Voir la réponse') }}</button>
           </div>
@@ -2025,8 +2030,10 @@ onBeforeUnmount(() => {
               id="chat-answer"
               ref="chat-answer"
               v-model="answer"
+              @keydown.enter="preventSubmitWhileComposing"
               type="text"
               autocomplete="off"
+              :aria-describedby="currentInputGuidance ? 'chat-answer-guidance' : undefined"
               :aria-label="ui('Ta réponse')"
               :disabled="waitingForNext"
               :placeholder="currentSubjectMustBeTyped ? currentAnswerPlaceholder : chatAnswerPlaceholder"
@@ -3695,10 +3702,23 @@ onBeforeUnmount(() => {
 
 .chat-composer {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 16px;
   border-top: 1px solid #d4e1e6;
   background: white;
+}
+
+.chat-composer__guidance {
+  flex: 0 0 100%;
+  margin: 0;
+  color: var(--text-muted, #405853);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+:global(:root[data-theme='dark'] .chat-composer__guidance) {
+  color: #c3d8d3;
 }
 .chat-composer__help-actions{display:flex;grid-column:1/-1;flex-wrap:wrap;gap:7px}.chat-composer__help-actions button{min-height:34px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--coach-color,#295f72) 35%,#c7d6d9);border-radius:999px;color:color-mix(in srgb,var(--coach-color,#295f72) 78%,#233b43);background:color-mix(in srgb,var(--coach-color,#295f72) 7%,white);font-size:.78rem}.chat-composer__help-actions button:hover,.chat-composer__help-actions button:focus-visible{background:color-mix(in srgb,var(--coach-color,#295f72) 14%,white)}
 

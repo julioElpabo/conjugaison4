@@ -549,9 +549,9 @@ const activeSection = computed(() => {
     <footer v-if="!embeddedConsultation" class="site-footer">
       <a
         class="site-footer__zazizozu"
-        href="https://zazizozu.ch/"
+        href="https://zazizozu.ch/?utm_source=tatitotu&amp;utm_medium=referral&amp;utm_campaign=decouverte_zazizozu&amp;utm_content=pied_de_page"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener" referrerpolicy="origin"
         :aria-label="ui('Découvrir Zazizozu')"
         @click="rememberZazizozuClick"
         @auxclick.middle="rememberZazizozuClick"

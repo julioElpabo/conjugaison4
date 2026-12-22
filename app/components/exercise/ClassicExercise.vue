@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { questionExerciseKind } from '~~/shared/utils/exercise-kinds'
+import { conjugationInputGuidance } from '~~/shared/utils/conjugation-input-guidance'
+import { preventSubmitWhileComposing } from '~~/shared/utils/exercise-input'
 import InfinitiveCoachHelp from '../coach/InfinitiveCoachHelp.vue'
 import { INFINITIVE_AMBIGUITY_NOTICE, infinitiveIdentificationHint, infinitiveIdentificationFeedback } from '~~/shared/utils/infinitive-identification'
 import { subjunctiveIdentificationExample } from '~~/shared/utils/identification-ambiguity'
@@ -132,6 +134,8 @@ const providedAnswerPrefix = computed(() => currentQuestion.value && activeExerc
   ? providedSubjunctiveInputPrefix(currentQuestion.value)
   : '')
 const activeExerciseKind = computed(() => questionExerciseKind(currentQuestion.value, props.exerciseKind))
+const currentInputGuidance = computed(() => currentQuestion.value && activeExerciseKind.value === 'conjugation'
+  ? conjugationInputGuidance(currentQuestion.value, interfaceLocale.value) : '')
 const infinitiveHelpOpen = ref(false)
 watch(currentIndex, () => { infinitiveHelpOpen.value = false })
 const isInfinitiveIdentificationExercise = computed(() => activeExerciseKind.value === 'infinitive-identification')
@@ -802,6 +806,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div v-if="!isFinished && currentQuestion" class="exercise-question">
+          <p v-if="currentInputGuidance" id="exercise-answer-guidance" class="question-instruction">{{ currentInputGuidance }}</p>
           <p v-if="isIdentificationExercise" class="question-instruction">
             {{ currentQuestion.instruction }}
           </p>
@@ -814,6 +819,7 @@ onBeforeUnmount(() => {
                   id="exercise-answer"
                   ref="answer-input"
                   v-model="answer"
+                  @keydown.enter="preventSubmitWhileComposing"
                   type="text"
                   autocomplete="off"
                   :placeholder="currentSubjectMustBeTyped ? currentAnswerPlaceholder : undefined"
@@ -821,7 +827,7 @@ onBeforeUnmount(() => {
                   :disabled="feedback !== 'idle'"
                   :class="{ 'is-valid': feedback === 'correct', 'is-invalid': feedback === 'incorrect', 'is-being-read': speakingKey === 'current-feedback' }"
                   :aria-invalid="feedback === 'incorrect'"
-                  :aria-describedby="feedback !== 'idle' ? 'answer-feedback' : undefined"
+                  :aria-describedby="['exercise-answer-guidance', feedback !== 'idle' ? 'answer-feedback' : ''].filter(Boolean).join(' ')"
                 >
               </div>
               <button v-if="feedback === 'idle'" class="primary-button" type="submit" :disabled="!answer.trim()">{{ ui('Vérifier') }}</button>
@@ -857,6 +863,7 @@ onBeforeUnmount(() => {
                     id="exercise-answer"
                     ref="answer-input"
                     v-model="answer"
+                    @keydown.enter="preventSubmitWhileComposing"
                     type="text"
                     autocomplete="off"
                     :placeholder="currentSubjectMustBeTyped ? currentAnswerPlaceholder : undefined"
@@ -868,7 +875,7 @@ onBeforeUnmount(() => {
                       'is-being-read': speakingKey === 'current-feedback'
                     }"
                     :aria-invalid="feedback === 'incorrect' || retryMessageVisible"
-                    :aria-describedby="feedback !== 'idle' ? 'answer-feedback' : missingPronounMessageVisible ? 'answer-missing-pronoun' : retryMessageVisible ? 'answer-retry' : undefined"
+                    :aria-describedby="['exercise-answer-guidance', feedback !== 'idle' ? 'answer-feedback' : missingPronounMessageVisible ? 'answer-missing-pronoun' : retryMessageVisible ? 'answer-retry' : ''].filter(Boolean).join(' ')"
                   >
                   <span v-if="currentQuestion.complementPosition === 'before'" class="completion-sentence__terminal-mark">{{ complementSentenceTerminalMark(currentQuestion) }}</span>
                 </div>
@@ -983,6 +990,7 @@ onBeforeUnmount(() => {
                   id="exercise-answer"
                   ref="answer-input"
                   v-model="answer"
+                  @keydown.enter="preventSubmitWhileComposing"
                   type="text"
                   autocomplete="off"
                   :placeholder="currentSubjectMustBeTyped ? currentAnswerPlaceholder : answerPlaceholder"
@@ -993,7 +1001,7 @@ onBeforeUnmount(() => {
                     'is-being-read': speakingKey === 'current-feedback'
                   }"
                   :aria-invalid="feedback === 'incorrect' || retryMessageVisible"
-                  :aria-describedby="feedback !== 'idle' ? 'answer-feedback' : missingPronounMessageVisible ? 'answer-missing-pronoun' : retryMessageVisible ? 'answer-retry' : undefined"
+                  :aria-describedby="[currentInputGuidance ? 'exercise-answer-guidance' : '', feedback !== 'idle' ? 'answer-feedback' : missingPronounMessageVisible ? 'answer-missing-pronoun' : retryMessageVisible ? 'answer-retry' : ''].filter(Boolean).join(' ') || undefined"
                 >
               </div>
               <button v-if="feedback === 'idle'" class="primary-button" type="submit" :disabled="!answer.trim()"> {{ ui('Vérifier') }} </button>
